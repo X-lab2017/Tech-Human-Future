@@ -344,7 +344,8 @@ document.addEventListener('keydown',e=>{
 });
 $('copy').onclick=async()=>{
  if(!cur)return;
- const i=near(cur.v,point*1000,v=>v[0]),row=near(cur.par,i),ln=cur.lines[row];
+ // TXT paragraph timestamps are truncated to whole seconds.
+ const row=near(cur.par,Math.floor(point),i=>Math.floor(cur.v[i][0]/1000)),ln=cur.lines[row];
  const uri=PIE.repo+'/blob/main/transcripts/'+cur.date.slice(0,4)+'/'+cur.n+'.txt#L'+ln;
  const replay=(PIE.site||'https://www.x-lab.info/Tech-Human-Future/')+'listen.html?ep='+encodeURIComponent(cur.n)+'&t='+Math.floor(point);
  const citation=['《后互联网时代的乱弹》'+cur.full+'，'+cur.date+'，'+time(point),replay,uri,cur.homepage].join('\n');
