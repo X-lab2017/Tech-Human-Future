@@ -2,15 +2,17 @@
 
 自由轻松聊科技、人与未来的谈话节目。
 
+**[进入听众知识库，搜历年文稿、回听原音](https://www.x-lab.info/Tech-Human-Future/)**
+
 [节目主页](https://wav.pub/p/pie)　·　[订阅 RSS](https://proxy.wavpub.com/pie.xml)　·　[听单](#跟着一个问题听)　·　[主题](#按兴趣找节目)　·　[历年节目单](#按年份找节目)
 
 ## 最新一期　第245期 人类公敌
 
-2026-12-26　·　01:40:40　·　[打开节目页](https://wav.pub/e/WPTK_xgr5peE7EavUArUw)　·　[读文字稿](transcripts/2026/245.txt)　·　[查看字幕](subtitles/2026/245.srt)
+2026-12-26　·　01:40:40　·　[边听边读](https://www.x-lab.info/Tech-Human-Future/listen.html?ep=245&t=0)　·　[打开节目页](https://wav.pub/e/WPTK_xgr5peE7EavUArUw)　·　[读文字稿](transcripts/2026/245.txt)　·　[查看字幕](subtitles/2026/245.srt)
 
 [芯片出口法案](transcripts/2026/245.txt#L23)　/　[国家认同](transcripts/2026/245.txt#L77)　/　[长臂管辖](transcripts/2026/245.txt#L107)　/　[政策回应](transcripts/2026/245.txt#L145)　/　[编程语言与测试](transcripts/2026/245.txt#L171)　/　[验证和类型系统](transcripts/2026/245.txt#L223)　/　[Anthropic 争议](transcripts/2026/245.txt#L267)　/　[开源定义与使用限制](transcripts/2026/245.txt#L287)　/　[许可兼容与诉讼](transcripts/2026/245.txt#L329)　/　[网络流行语](transcripts/2026/245.txt#L371)　/　[手机换代的比喻](transcripts/2026/245.txt#L409)　/　[AI 使用与判断力](transcripts/2026/245.txt#L431)
 
-首次来听，可以从[创刊第一期](transcripts/2022/1.txt)开始。想在电脑上搜一句话，可[下载完整资料包](https://github.com/X-lab2017/Tech-Human-Future/archive/refs/heads/main.zip)，解压后双击根目录的 **index.html**。文字和检索可离线使用，回听原音需要联网。
+首次来听，可以从[第一期](transcripts/2022/1.txt)开始。想离线阅读，可[下载完整资料包](https://github.com/X-lab2017/Tech-Human-Future/archive/refs/heads/main.zip)，解压后双击根目录的 **index.html**。文字和检索可离线使用，回听原音需要联网。
 
 ## 跟着一个问题听
 

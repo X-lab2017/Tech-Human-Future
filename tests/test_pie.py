@@ -75,6 +75,20 @@ class Archive(unittest.TestCase):
         self.assertEqual(9,len(list((pie.ROOT/"originals/books").glob("*.srt"))))
         self.assertTrue(pie.read_guides(eps))
 
+    def test_listening_links(self):
+        import re
+        eps = {e["id"]: e for e in pie.all_rows(pie.read_index())}
+        files = [pie.ROOT/"README.md", *(pie.ROOT/"guides").glob("*.md"),
+                 *(pie.ROOT/"topics").glob("*.md"), *(pie.ROOT/"transcripts").glob("*/README.md")]
+        links = re.compile(re.escape(pie.SITE) + r"listen\.html\?ep=(\w+)&t=(\d+)")
+        reached = set()
+        for page in files:
+            for key, sec in links.findall(page.read_text("utf-8")):
+                self.assertIn(key, eps)
+                self.assertLess(int(sec), eps[key]["duration"])
+                reached.add(key)
+        self.assertEqual(reached, set(eps))
+
     def test_local_links(self):
         import re
         for f in pie.ROOT.rglob("*.md"):

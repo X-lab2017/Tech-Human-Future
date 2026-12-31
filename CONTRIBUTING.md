@@ -47,6 +47,17 @@ python3 tools/pie.py check
 
 对照期号、时间和原音确定改动。保留 `originals/`，在 `subtitles/` 与 `transcripts/` 同步修订，更新对应年度目录的摘要与统计，另记修改前后文字、时间和核对依据。再运行 build 和 check，检索修正后的用词。仍有争议的专名先保留原文与时间，不替说话人补全意见。
 
-## 门户文件
+## 更新在线门户
 
-门户直接使用根目录的 `index.html`、`listen.html`、`assets/` 和 `.nojekyll`。只有静态文件，不依赖后端和私钥。若仓库托管整站，发布分支需与主分支的相应文件保持一致。
+门户直接使用根目录的 `index.html`、`listen.html`、`assets/` 和 `.nojekyll`。只有静态文件，不依赖后端和私钥。[听众知识库](https://www.x-lab.info/Tech-Human-Future/) 由 GitHub Pages 提供。每周更新时先提交到 main，核对提交包含的文件，再将 gh-pages 快进到同一个提交。两个分支有分歧时先核对差异，不强推。
+
+在已经提交并推送到 main 的工作副本中，可以用以下命令同步。命令先检查本地提交确实是主分支最新版本，再检查发布分支能否快进。
+
+```bash
+git fetch origin main gh-pages &&
+test "$(git rev-parse HEAD)" = "$(git rev-parse origin/main)" &&
+git merge-base --is-ancestor origin/gh-pages origin/main &&
+git push origin HEAD:refs/heads/gh-pages
+```
+
+发布后访问首页，确认最新一期的日期和标题。找一句本期特有的短语，核对搜索命中、文稿位置和原音。再打开[第一期 00:51:11](https://www.x-lab.info/Tech-Human-Future/listen.html?ep=1&t=3071)，确认旧链接依然有效。
