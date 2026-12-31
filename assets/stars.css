@@ -19,7 +19,7 @@ button:active:not(.star):not(:disabled) {filter:brightness(1.2)}
 a {text-decoration:none}
 [hidden] {display:none!important}
 svg {flex:none;width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
-.sr {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.sr {position:absolute;top:0;left:0;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 header,nav,.heading,#brand,#finder,nav>*,.upper,#modes,#modes button,#random,#clock,#context,#subbar,#subbar button,#tools button,.eyebrow,.trow,.counts,.connect,.listTitle,.listTitle button,.hitmeta,.hitmeta button,.hittitle,.hittitle span,.feature small,.listen,.chips,.chips button,.trackItem,.chain,.dlgHead,.query,#options button,.secondary,.guide h3,.pairNote {display:flex;align-items:center}
 header {height:var(--bar);padding:0 2.25vw;gap:22px;justify-content:space-between;position:relative;z-index:4;background:linear-gradient(110deg,#0a1626,#081322 50%,#0a1525);border-bottom:1px solid var(--line)}
 #brand {gap:10px;white-space:nowrap}
@@ -131,8 +131,9 @@ mark {background:none;color:var(--gold)}
 .listen span {font:13px var(--mono);margin-left:auto}
 .chips,.chain {flex-wrap:wrap;gap:8px;margin-top:14px}
 .chips button,.chain button,.categories button {border-radius:18px;border:1px solid var(--line);padding:7px 10px;font-size:13px;gap:7px;color:#c4d4e7}
-.chain svg {width:13px;color:var(--gold)}
-.chain button {color:var(--aqua);border-color:#3889786b}
+.chain {gap:5px}
+.chain svg {width:12px;color:var(--gold)}
+.chain button {padding:6px 8px;color:var(--aqua);border-color:#3889786b}
 .trackItem {width:100%;border-top:1px solid var(--line);font:12px var(--mono);color:#829eb9;gap:10px;padding:13px 9px;text-align:left}
 .trackItem span {font-family:sans-serif}
 .trackItem b {font:500 14px/1.6 sans-serif;color:var(--paper);margin-right:auto}
