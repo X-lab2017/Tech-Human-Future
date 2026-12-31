@@ -144,10 +144,10 @@
     ox=(ox+W/2-x)*k+x-W/2;oy=(oy+H/2-y)*k+y-H/2;
     scale*=k;limit();dirty=true;hideTip();invalidate();
   }
-  function hideTip(){tip.hidden=true;hover=-1;}
+  function hideTip(){tip.hidden=true;hover=-1;probe=null;plane.style.cursor='';}
   function highlight(i){
     if(pt.size||i<0)return;
-    hover=i;invalidate();
+    hideTip();hover=i;invalidate();
     if(!nodes[i]?.hint)return;
     const p=position(nodes[i]);
     tip.textContent=nodes[i].hint;tip.hidden=false;
@@ -238,6 +238,78 @@
       }
     });
   }
+  // Keep each term in its own catalog group. The spiral layout is illustrative:
+  // distance inside a cloud is not an extra claim about the relationship.
+  let probe=null;
+  function clusters(small,rand){
+    const cols=W<700?3:4,rows=Math.ceil(scene.items.length/cols);
+    const top=small?92:119,bottom=small?93:90;
+    const dx=(W-(small?23:38))/cols,dy=(H-top-bottom)/rows;
+    nodes=scene.items.map((g,i)=>{
+      const row=Math.floor(i/cols),col=i%cols;
+      const x=(col+.5+(row%2?.045:-.045)+(rand()-.5)*.12)*dx+6;
+      const y=top+(row+.42+(col%2?.065:-.065)+(rand()-.5)*.11)*dy;
+      const p=makeNode(x,y,g,i);
+      p.x=clamp(p.x,7+p.btn.offsetWidth/2,W-p.btn.offsetWidth/2-(y>H-240?(small?42:64):6));
+      p.radius=Math.min(dx*.49,dy*.66)*(.77+.25*Math.sqrt(Math.min(1,g.stars.length/195)));
+      const turn=rand()*1.05-.525,ct=Math.cos(turn),st=Math.sin(turn);
+      const rad=p.radius;
+      // One prerendered layer per group, reused while panning and zooming.
+      const halo=rad+22;
+      p.cloud=document.createElement('canvas');p.halo=halo;
+      const ctx=context(p.cloud,2*halo,2*halo,2);ctx.translate(halo,halo);
+      ctx.globalCompositeOperation='lighter';
+      ctx.save();ctx.rotate(turn);ctx.scale(1,.56);
+      glow(ctx,0,0,rad*1.17,g.color,.21);
+      ctx.restore();
+      p.points=g.stars.map((v,k)=>{
+        const r=Math.sqrt((k+.5)/g.stars.length);
+        const a=r*5.3+(k%3)*tau/3+.66*(rand()+rand()+rand()-1.5);
+        const u=Math.cos(a)*rad*r,vv=Math.sin(a)*rad*r*.63;
+        const x=u*ct-vv*st,y=u*st+vv*ct;
+        const size=(6.7+Math.log(1+v.eps)*3.8)*(small?.72:1);
+        star(ctx,x,y,g.color,size);
+        return {x:p.x+x,y:p.y+y,info:v};
+      });
+      return p;
+    });
+    for(const g of nodes){
+      for(const [j,pairs] of g.lines){
+        if(j<=g.i)continue;
+        const active=g.i===scene.current||j===scene.current;
+        if(!active && (scene.current>=0 || Math.hypot(g.x-nodes[j].x,g.y-nodes[j].y)>Math.max(dx,dy)*1.62))continue;
+        link(g.i,j,active?.24+.058*Math.log(1+pairs):.06+.029*Math.log(1+pairs),.12*(rand()-.5),active);
+      }
+    }
+  }
+  function closestPoint(e){
+    if(scene?.kind!=='wide'||enter||e.target.closest('button'))return;
+    const {x,y}=local(e);let closest,dist=e.pointerType==='mouse'?9:14;
+    for(const n of nodes){
+      const center=position(n);
+      if(Math.hypot(center.x-x,center.y-y)>n.radius*scale+dist)continue;
+      for(const point of n.points){
+        const p=position(point),d=Math.hypot(p.x-x,p.y-y);
+        if(d<dist){dist=d;closest={...p,info:point.info,color:n.color};}
+      }
+    }
+    return closest;
+  }
+  plane.addEventListener('pointermove',e=>{
+    if(scene?.kind!=='wide'||pt.size||e.pointerType!=='mouse'||e.target.closest('button'))return;
+    const spot=closestPoint(e);
+    if(spot?.info===probe?.info)return;
+    hideTip();invalidate();
+    if(!spot)return;
+    probe=spot;plane.style.cursor='pointer';
+    tip.textContent=spot.info.label;tip.hidden=false;
+    tip.style.left=clamp(spot.x,9+tip.offsetWidth/2,W-9-tip.offsetWidth/2)+'px';
+    tip.style.top=Math.max(38,spot.y-32)+'px';
+  });
+  plane.addEventListener('pointerleave',()=>{hideTip();invalidate();});
+  plane.addEventListener('click',e=>{
+    if(!drag && !e.target.closest('button'))closestPoint(e)?.info.click();
+  });
   function layout(){
     if(!scene||!W||!H)return;
     const small=W<=620,rand=random(391);
@@ -253,6 +325,7 @@
       backgroundSize=dimensions;
     }
     if(scene.kind==='map')mapNodes(cx,cy,rx,ry,small,rand);
+    else if(scene.kind==='wide')clusters(small,rand);
     else story(cx,cy,rx,ry,small);
     // Small satellites are other matched neighbors. They carry no extra edges.
     if(scene.kind==='map'){
@@ -308,10 +381,18 @@
         star(c,o*o*A.x+2*z*o*x+z*z*B.x,o*o*A.y+2*z*o*y+z*z*B.y,lit?warm:bb.color,(lit?21:13)*f);
       }
     });
+    if(scene.kind==='wide'){
+      nodes.forEach((n,i)=>{
+        const p=points[i],h=n.halo*scale*m;
+        c.globalAlpha=t*(hover<0||i===hover?1:.6);
+        c.drawImage(n.cloud,p.x-h,p.y-h,2*h,2*h);
+      });
+      if(probe){c.globalAlpha=1;star(c,probe.x,probe.y,probe.color,43);}
+    }
     nodes.forEach((n,i)=>{
       const p=points[i],isLit=i===hover||n.anchor;
       c.globalAlpha=hover>=0&&!isLit?.6:1;
-      const size=(n.hero?126:n.anchor?88:(i<7?56:41))*f*(1+.067*Math.sin(time*1.8+i))*(hover===i?1.26:1);
+      const size=(scene.kind==='wide'?(!n.stars.length?0:n.anchor?64:29):n.hero?126:n.anchor?88:(i<7?56:41))*f*(1+.067*Math.sin(time*1.8+i))*(hover===i?1.26:1);
       star(c,p.x,p.y,n.color,size);
       if(isLit){
         c.globalAlpha=.6;c.strokeStyle=n.color;c.lineWidth=.9;

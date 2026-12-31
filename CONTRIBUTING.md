@@ -45,7 +45,7 @@ python3 tools/pie.py check
 
 ## 维护乱弹星图
 
-打开 [乱弹星图](https://www.x-lab.info/Tech-Human-Future/stars.html)，可以[从第一期出发](https://www.x-lab.info/Tech-Human-Future/stars.html#ep=1)，也可以[回到第 44 期谈知识网络的片段](https://www.x-lab.info/Tech-Human-Future/stars.html#trail=1&step=5)。链接记录词条、年份或当前步骤，可直接分享。
+打开 [乱弹星图](https://www.x-lab.info/Tech-Human-Future/stars.html)，可以[浏览星图全景](https://www.x-lab.info/Tech-Human-Future/stars.html#view=all)、[从第一期出发](https://www.x-lab.info/Tech-Human-Future/stars.html#ep=1)，也可以[回到第 44 期谈知识网络的片段](https://www.x-lab.info/Tech-Human-Future/stars.html#trail=1&step=5)。链接记录词条、年份或当前步骤，可直接分享。
 
 - 新一期执行 `add` 后自动进入单期星图。已有词表会匹配分段文稿。未写编辑提问时，页面暂用首个章节。修改以下资料后，运行 `build`、`check` 和上文的单元测试，随提交更新 `assets/stars/` 中的生成文件。
 - [词表](catalog/star-terms.json) 每行依次为规范名、类别、匹配表达式。按 NFKC 归一化并转为小写。可用竖线列别名，分支以中英文或数字开头，可加英文词边界。每词每段取首次匹配，位置重叠的不连线。共现用于发现原文，不能由此推定立场、身份或因果。星图仅标注部分邻近词，完整列表从“关联词”进入。

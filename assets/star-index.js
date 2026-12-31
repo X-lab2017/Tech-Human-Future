@@ -94,5 +94,42 @@
     }
     return [];
   }
-  Object.assign(sky,{words,byName,shows,byEp,initialize,neighbors,bridge,excluded});
+  // One point per term and one group per catalog class. Count distinct word pairs,
+  // independently of how often a pair reappeared in the same program.
+  const horizons=new Map();
+  function overview(year=''){
+    if(horizons.has(year))return horizons.get(year);
+    const groups=sky.groups.map((name,id)=>({name,id,members:[],links:new Map()}));
+    let pairs=0,terms=0;
+    function unite(i,j,a,b,eps){
+      let link=groups[i].links.get(j);
+      if(!link){
+        link={group:j,n:0,score:-1};
+        groups[i].links.set(j,link);
+      }
+      link.n++;
+      const score=eps*((excluded.has(a.name)||excluded.has(b.name)) ? .01 : 1);
+      if(score>link.score)Object.assign(link,{a,b,eps,score});
+    }
+    for(const w of sky.active){
+      const eps=year?new Set(w.hits.filter(h=>h.year===year).map(h=>h.e)).size:w.eps.size;
+      if(!eps)continue;
+      groups[w.group].members.push({w,eps});
+      terms++;
+      for(const [b,edge] of w.edges){
+        if(b.id<=w.id)continue;
+        const count=year?new Set(edge.rows.filter(h=>h.year===year).map(h=>h.e)).size:edge.eps.size;
+        if(!count)continue;
+        pairs++;
+        if(w.group===b.group)continue;
+        unite(w.group,b.group,w,b,count);
+        unite(b.group,w.group,b,w,count);
+      }
+    }
+    for(const g of groups)g.members.sort((a,b)=>b.eps-a.eps);
+    const result={groups,terms,pairs,shows:shows.filter(s=>!year||s.year===year).length};
+    horizons.set(year,result);
+    return result;
+  }
+  Object.assign(sky,{overview,words,byName,shows,byEp,initialize,neighbors,bridge,excluded});
 })();

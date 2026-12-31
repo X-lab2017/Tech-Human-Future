@@ -274,3 +274,27 @@ dialog::backdrop {background:#020917ad;backdrop-filter:blur(8px)}
   #tools {right:4px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* Overview labels sit below each group so that its individual points remain selectable. */
+#space[data-mode="wide"] .star {
+  min-width:0;max-width:155px;font-size:14px;line-height:1.38;white-space:nowrap;
+  padding:3px 7px;transform:translate(-50%,14px);border-radius:6px;background:#05152aa6;
+  border:1px solid #bed8ee21
+}
+#space[data-mode="wide"] .star.active {border-color:var(--lit);background:#081628}
+#space[data-mode="wide"] .star:after {display:none}
+#space[data-mode="wide"] .star.long {font-size:13px}
+#space[data-mode="wide"]+#detail h2 .dot {display:inline-block;vertical-align:middle}
+.cross {display:block;width:100%;padding:14px 0;text-align:left;border-bottom:1px solid var(--line)}
+.cross small,.cross b,.cross em {display:flex;align-items:center;gap:7px}
+.cross small {font-size:12px;color:var(--sub);line-height:1.5}
+.cross b {font-weight:500;margin-top:5px;font-size:14px}
+.cross em {margin-left:auto;color:var(--aqua);font:12px var(--mono);white-space:nowrap}
+.cross svg {width:14px}
+@media(max-width:1070px){
+  #space[data-mode="wide"] .star {font-size:12px}
+  #space[data-mode="wide"] .star.long {font-size:11px}
+}
+@media(max-width:620px){
+  #space[data-mode="wide"] .star {padding:2px 3px;font-size:11.5px;transform:translate(-50%,8px);max-width:26vw;white-space:normal}
+  #space[data-mode="wide"] .star.long {font-size:10.5px}
+}

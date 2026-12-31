@@ -69,6 +69,49 @@
   const pathControls=(a,b)=>'<button class="endpoint" data-find="a" aria-label="选择起点">起点 <strong>'+title(a)+'</strong></button>'+
     '<button class="swap" data-swap title="交换起点和终点" aria-label="交换起点和终点">'+icon('switch')+'</button>'+
     '<button class="endpoint" data-find="b" aria-label="选择终点">终点 <strong>'+title(b)+'</strong></button>';
+  function yearBar(){
+    return [''].concat(sky.years).map(y=>'<button data-year="'+y+'" aria-pressed="'+(focusYear===y)+'">'+(y||'全部年份')+'</button>').join('');
+  }
+  function showWide(){
+    const {groups,terms,pairs,shows}=sky.overview(focusYear);
+    const selected=groups.find(g=>String(g.id)===state.group);
+    const items=groups.map(g=>({
+      label:g.name,title:g.name+'，'+g.members.length+' 个词条',hint:g.name+' · '+g.members.length+' 个词条',
+      color:Cosmos.palette[g.id]||Cosmos.aqua,click:()=>go({view:'all',group:g.id,year:focusYear}),
+      stars:g.members.map(({w,eps})=>({label:w.name+' · '+eps+' 期',click:()=>walk(w,null,focusYear)})),
+      lines:[...g.links].map(([j,l])=>[j,l.n])
+    }));
+    Cosmos.set({kind:'wide',items,current:selected?.id??-1});
+    html('clock',yearBar());
+    html('context','<span class="lineKey"></span>'+(selected?'连线表示跨类共现':'点星群选分类，点星星读原文'));
+    html('subbar','<button data-mode="map">'+icon('back')+'词条漫游</button>'+
+      (selected?'<button data-wide>'+icon('map')+'星图全景</button>':'<button data-find="all">'+icon('grid')+'全部词条</button>'));
+    const top='<div class="eyebrow">'+icon('map')+'星图全景　/　'+(focusYear||'历年节目')+'</div>';
+    if(!selected){
+      html('detail',top+'<h2>'+num(terms)+' 颗星</h2>'+
+        '<p class="counts"><b>'+shows+'</b> 期节目 <span>·</span><b>'+num(pairs)+'</b> 对词同段出现</p>'+
+        '<p class="desc">每颗星代表一个词条。选一片星群，看看两类话题在哪些节目里相遇。放大后，也可以直接点星星。</p>'+
+        '<div class="subsection"><h3>探索 '+groups.length+' 个分类</h3>'+
+        groups.map(g=>'<button class="trackItem" data-scope="'+g.id+'">'+dot({group:g.id})+'<b>'+escape(g.name)+'</b><span>'+g.members.length+' 词</span>'+icon('right')+'</button>').join('')+'</div>'+disclaimer());
+      return;
+    }
+    const {members,name,id,links}=selected;
+    const relations=[...links.values()].sort((a,b)=>b.n-a.n);
+    html('detail',top+'<h2 class="question">'+dot({group:id})+'　'+escape(name)+'</h2>'+
+      '<p class="counts"><b>'+members.length+'</b> 个词条 <span>·</span> 与 <b>'+links.size+'</b> 类有同段共现</p>'+
+      '<div id="classWords"></div><button class="secondary" data-members>展开全部词条 '+icon('right')+'</button>'+
+      '<div class="subsection"><h3>跨类相遇</h3><p class="desc">按共现的词对数排列。选一组例子，回到两者同段出现的地方。</p>'+
+      relations.map(({group,n,a,b,eps})=>'<button class="cross" data-cross="'+a.id+','+b.id+'"><small>'+dot({group})+escape(groups[group].name)+' · '+num(n)+' 对</small><b>'+title(a)+' × '+title(b)+'<em>'+eps+' 期 '+icon('right')+'</em></b></button>').join('')+'</div>'+disclaimer());
+    let expanded=false;
+    const toggle=document.querySelector('[data-members]');
+    function fill(){
+      html('classWords',chips(members.slice(0,expanded?members.length:8).map(v=>v.w)));
+      toggle.hidden=members.length<=8;
+      toggle.innerHTML=(expanded?'收起':'展开 '+members.length+' 个词条')+icon('right');
+    }
+    toggle.onclick=()=>{expanded=!expanded;fill();};
+    fill();
+  }
   function showMap(){
     const ep=focus.kind==='episode';
     const hits=focus.hits.filter(h=>!focusYear||h.year===focusYear);
@@ -85,12 +128,12 @@
         click:()=>walk(w,focus,focusYear)});
     }
     Cosmos.set({kind:'map',items:nodes,year:focusYear,episode:focus.e});
-    html('subbar',breadcrumb()+'<button data-find="all">'+icon('grid')+'全部词条'+(from?'':' · '+num(sky.active.length))+'</button>');
+    html('subbar',(from?breadcrumb():'<button data-wide>'+icon('map')+'星图全景</button>')+'<button data-find="all">' +icon('grid')+'全部词条'+(from?'':' · '+num(sky.active.length))+'</button>');
     const no=neighbors.length===0;
     html('context','<span class="lineKey"></span>'+(no?'没有找到符合条件的连线':ep?'本期提及的词条':('同一段落提及'))+
       (no?'':'<button data-near>'+neighbors.length+' 个关联词 '+icon('right')+'</button>'));
     html('clock',ep?'<button class="homeBtn" data-mode="map">'+icon('back')+'回到词条星图</button>':
-      [''].concat(sky.years).map(y=>'<button data-year="'+y+'" aria-pressed="'+(focusYear===y)+'">'+(y||'全部年份')+'</button>').join(''));
+      yearBar());
     const groups=ep?'单期星图':sky.groups[focus.group];
     const episodeTop=ep?'<div class="eyebrow">'+icon('bars')+PIE.label(focus.e)+' · '+focus.e.date+'</div><h2>'+escape(focus.e.title)+'</h2>'+
       '<p class="desc">'+escape(focus.q||focus.e.ch[0][1])+'</p>'+listen(focus.e.n,focus.t||0,'听这一段'):'';
@@ -245,13 +288,13 @@
     focusYear=focus.kind==='term' && sky.years.includes(state.year)?state.year:'';
     trail=clampStep(state.trail,book.length)+1;
     step=clampStep(state.step,book[trail-1].stops.length);
-    mode=state.trail?'trail':a?.hits.length && b?.hits.length && a!==b?'path':'map';
+    mode=state.trail?'trail':a?.hits.length && b?.hits.length && a!==b?'path':state.view==='all'?'wide':'map';
     const space=$('space');space.dataset.mode=mode;
-    document.querySelectorAll('#modes button').forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.mode===mode)));
-    if(mode==='map')showMap();else if(mode==='trail')showTrail();else showPath(a,b);
-    const name=mode==='map'?focus.label:mode==='trail'?book[trail-1].title:a.label+' → '+b.label;
+    document.querySelectorAll('#modes button').forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.mode===(mode==='wide'?'map':mode))));
+    if(mode==='map')showMap();else if(mode==='wide')showWide();else if(mode==='trail')showTrail();else showPath(a,b);
+    const name=mode==='wide'?(sky.groups.find((_,i)=>String(i)===state.group)||'星图全景'):mode==='map'?focus.label:mode==='trail'?book[trail-1].title:a.label+' → '+b.label;
     document.title=name+' · 乱弹星图 · 后互联网时代的乱弹';
-    $('announce').textContent=name+'。'+(mode==='map'?'已切换星图。':'第 '+(step+1)+' 步。');
+    $('announce').textContent=name+'。'+(mode==='map'||mode==='wide'?'已切换星图。':'第 '+(step+1)+' 步。');
     $('detail').scrollTop=0;
     if(window.scrollY)window.scrollTo({top:0,behavior:'instant'});
   }
@@ -333,7 +376,7 @@
   function help(){
     openDialog('怎样逛这片星空？','<div class="guide">'+
       '<h3>'+icon('map')+'星图漫游</h3><p>点亮一颗星，查看它在哪些节目出现。亮线连向同一段里提到的其他词条，细线补充邻近词条的共现。选择年份只看当年的段落。单期星图中，亮线表示本期提到的词，细线表示本期同段提到的词。想找更多，点「关联词」。</p>'+
-      '<p>拖动平移，滚轮或双指缩放，准星按钮复位。用 Tab 选择星点，方向键移动，按 / 搜索。点击中央星点可转到详情。</p>'+
+      '<p>拖动平移，滚轮或双指缩放，准星按钮复位。用 Tab 选择星点，方向键移动，按 / 搜索。点击中央星点可转到详情。</p><h3>'+icon('spark')+'星图全景</h3><p>每片星群是一类词条，提及期数越多，星点越亮。星群间的连线来自跨类词对的同段共现。星点的位置、星云和底色仅用于排布和装饰。</p>'+
       '<h3>'+icon('route')+'跨期追问</h3><p>编辑导读按时间串起多期节目，有明确回顾，也有整理者提出的联系。选择片段即可跳回当时的文稿和原音。</p>'+
       '<h3>'+icon('path')+'星际寻路</h3><p>点起点和终点，沿节目里同段提过的词找一条最短路径。步数相同时优先选较具体、共同提到的期数较多的连接。部分泛词不作中转。词语相遇并不说明两者存在因果关系。</p>'+
       '<h3>资料与校订</h3><p>涵盖 '+sky.shows.length+' 期节目。词条由词表匹配，可能有同名、漏识和转写误差。书籍可能涉及改编作品，计数按文字稿段落去重。请在引用前核对原音。</p>'+
@@ -366,7 +409,11 @@
       else if(d.mode==='path')openPath(...puzzles[0]);
       else walk(data.get(defaultTerm));
     }else if('view'in d)Cosmos.view(d.view);
-    else if('term'in d)walk(sky.words[+d.term]);
+    else if('wide'in d || 'scope'in d)go({view:'all',group:d.scope,year:focusYear});
+    else if('cross'in d){
+      const [a,b]=d.cross.split(',').map(i=>sky.words[+i]);walk(a,b,focusYear);
+    }
+    else if('term'in d)walk(sky.words[+d.term],null,mode==='wide'?focusYear:'');
     else if('cat'in d){group=d.cat;filterList();}
     else if('pick'in d){
       const w=sky.words[+d.pick];
@@ -374,7 +421,7 @@
       else if(searchKind==='b')openPath(state.a,w.name);
       else if(searchKind==='near')walk(w,focus,focusYear);
       else walk(w);
-    }else if('year'in d)walk(focus,from,d.year);
+    }else if('year'in d){if(mode==='wide')go({view:'all',group:state.group,year:d.year});else walk(focus,from,d.year);}
     else if('episode'in d)walk(sky.byEp.get(d.episode));
     else if('trail'in d)openTrail(+d.trail);
     else if('step'in d)chooseStep(+d.step);
