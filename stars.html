@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#071222">
+<meta name="referrer" content="no-referrer">
+<title>乱弹星图 · 后互联网时代的乱弹</title>
+<meta name="description" content="沿着节目里的人、书、技术和问题漫游。看两件事能隔几步相遇，点亮星星，回到那一段原声。">
+<link rel="stylesheet" href="assets/stars.css">
+<script defer src="assets/catalog.js"></script>
+<script defer src="assets/core.js"></script>
+<script defer src="assets/stars/index.js"></script>
+<script defer src="assets/star-index.js"></script>
+<script defer src="assets/cosmos.js"></script>
+<script defer src="assets/stars.js"></script>
+</head>
+<body>
+<header>
+  <div class="heading">
+    <a id="brand" href="stars.html" aria-label="乱弹星图起点">
+      <svg class="mark" viewBox="0 0 48 48" aria-hidden="true">
+        <circle cx="24" cy="24" r="17" stroke-width="1.4" stroke-dasharray="46 5 6 7 35 8"/>
+        <ellipse cx="24" cy="24" rx="23" ry="7.4" transform="rotate(-37 24 24)" stroke-width="1.2"/>
+        <path fill="currentColor" stroke="none" d="M24 10Q25 23 36 24Q25 25 24 38Q23 25 12 24Q23 23 24 10"/>
+        <circle cx="37.2" cy="13.5" r="2.9" fill="currentColor" stroke="none"/>
+      </svg>
+      <h1>乱弹星图</h1>
+    </a>
+    <a class="parent" href="index.html">后互联网时代的乱弹</a>
+  </div>
+  <button id="finder" aria-label="搜索星图" aria-haspopup="dialog"><i data-i="search"></i><span>搜词条、问题或期号</span><kbd>/</kbd></button>
+  <nav aria-label="星图工具"><button id="help" aria-label="读图指南"><i data-i="help"></i><span>读图指南</span></button><button id="share" aria-label="分享当前星图"><i data-i="share"></i><span>分享</span></button><a href="index.html" aria-label="返回首页"><i data-i="home"></i><span>首页</span></a></nav>
+</header>
+<main>
+  <section id="space" aria-label="节目知识星图">
+    <div id="plot" tabindex="0" aria-label="星图画布，用方向键移动，加减键缩放，Tab 键选择星点">
+      <canvas id="nebula" aria-hidden="true"></canvas>
+      <canvas id="orbits" aria-hidden="true"></canvas>
+      <div id="pins"></div>
+    </div>
+    <div class="upper">
+      <div id="modes" role="group" aria-label="探索方式">
+        <button data-mode="map" aria-pressed="true"><i data-i="map"></i>星图漫游</button>
+        <button data-mode="trail"><i data-i="route"></i>跨期追问</button>
+        <button data-mode="path"><i data-i="path"></i>星际寻路</button>
+      </div>
+      <button id="random" title="随机探索" aria-label="随机探索"><i data-i="dice"></i><span>随便逛逛</span></button>
+    </div>
+    <div id="subbar"></div>
+    <div id="tools" role="group" aria-label="画布工具">
+      <button data-view="in" title="放大" aria-label="放大"><i data-i="plus"></i></button>
+      <button data-view="out" title="缩小" aria-label="缩小"><i data-i="minus"></i></button>
+      <button data-view="reset" title="复位" aria-label="复位"><i data-i="center"></i></button>
+    </div>
+    <div class="lower"><div id="context"></div><div id="clock"></div></div>
+    <div id="tip" hidden></div>
+    <div id="loading" role="status">正在连接节目中的星点…</div>
+    <noscript>请启用 JavaScript，或<a href="index.html">回到听众首页</a>。</noscript>
+  </section>
+  <aside id="detail" aria-label="星点详情与回听" tabindex="-1"></aside>
+</main>
+<dialog id="popup" aria-labelledby="popTitle">
+  <div class="dlgHead"><h2 id="popTitle"></h2><button aria-label="关闭" id="close"><i data-i="x"></i></button></div>
+  <div id="popBody"></div>
+</dialog>
+<div id="toast" role="status" hidden></div>
+<span id="announce" class="sr" role="status"></span>
+</body></html>
