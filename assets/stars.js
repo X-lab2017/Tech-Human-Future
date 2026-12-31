@@ -78,7 +78,7 @@
     const items=groups.map(g=>({
       label:g.name,title:g.name+'，'+g.members.length+' 个词条',hint:g.name+' · '+g.members.length+' 个词条',
       color:Cosmos.palette[g.id]||Cosmos.aqua,click:()=>go({view:'all',group:g.id,year:focusYear}),
-      stars:g.members.map(({w,eps})=>({label:w.name+' · '+eps+' 期',click:()=>walk(w,null,focusYear)})),
+      stars:g.members.map(({w,eps})=>({eps,label:w.name+' · '+eps+' 期',click:()=>walk(w,null,focusYear)})),
       lines:[...g.links].map(([j,l])=>[j,l.n])
     }));
     Cosmos.set({kind:'wide',items,current:selected?.id??-1});
