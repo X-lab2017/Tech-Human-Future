@@ -268,7 +268,7 @@ def markdown(indexes,eps,guides,root=ROOT):
     lead=eps[-1]
     y=lead['date'][:4]
     main=[f"# {SHOW}","","自由轻松聊科技、人与未来的谈话节目。","",
-          f"**[进入听众知识库，搜历年文稿、回听原音]({SITE})**　·　**[探索乱弹星图]({SITE}stars.html)**","",f"[节目主页](https://wav.pub/p/pie)　·　[订阅 RSS]({feed})　·　[听单](#跟着一个问题听)　·　[主题](#按兴趣找节目)　·　[历年节目单](#按年份找节目)","",
+          f"**[进入听众知识库，搜历年文稿、回听原音]({SITE})**　·　**[探索乱弹星图]({SITE}stars.html)**　·　**[乱弹声纹 · 数据肖像]({SITE}soundprint.html)**","",f"[节目主页](https://wav.pub/p/pie)　·　[订阅 RSS]({feed})　·　[听单](#跟着一个问题听)　·　[主题](#按兴趣找节目)　·　[历年节目单](#按年份找节目)","",
           f"## 最新一期　{md(name(lead))}","",f"{lead['date']}　·　{clock(lead['duration'])}　·　[边听边读]({listen(lead)})　·　[打开节目页]({lead['homepage']})　·　[读文字稿]({paths(lead)[2]})　·　[查看字幕]({paths(lead)[1]})",""]
     if len(lead["chapters"])>1:
         main+=["　/　".join(f"[{md(t['label'])}]({link(lead,t['start'],'')})" for t in lead["chapters"]),""]

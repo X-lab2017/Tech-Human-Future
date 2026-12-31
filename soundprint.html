@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f9f7f0">
+<meta name="referrer" content="no-referrer">
+<title>乱弹声纹 · 后互联网时代的乱弹</title>
+<meta name="description" content="拨动一张由每期节目组成的唱片，看谈话怎样生长，发现藏在标题之外的讨论。为喜欢的一期带走一张声纹票根。">
+<link rel="stylesheet" href="assets/soundprint.css">
+<script defer src="assets/catalog.js"></script>
+<script defer src="assets/core.js"></script>
+<script defer src="assets/stars/index.js"></script>
+<script defer src="assets/star-index.js"></script>
+<script defer src="assets/sound-facts.js"></script>
+<script defer src="assets/sound-stats.js"></script>
+<script defer src="assets/sound-art.js"></script>
+<script defer src="assets/soundprint.js"></script>
+</head>
+<body id="top">
+<header><div class="wrap row">
+  <a href="index.html" class="brand"><i aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></i>后互联网时代的乱弹</a>
+  <div class="nav"><a href="index.html">听众首页</a><a href="stars.html">乱弹星图</a><a href="#notes">读图说明</a><button class="share" data-share>分享 <span>↗</span></button></div>
+</div></header>
+<div id="wait" role="status">正在绘制每一期的声纹…</div>
+<noscript>打开这份交互图册需要 JavaScript。也可以直接读<a href="https://github.com/X-lab2017/Tech-Human-Future">节目文字稿</a>。</noscript>
+<main hidden>
+<div class="hero wrap">
+  <div class="lead">
+    <p class="stamp"><i></i> TECH &nbsp;·&nbsp; HUMAN &nbsp;·&nbsp; FUTURE　 /　 <span id="dates"></span></p>
+    <h1>乱弹声纹<span>。</span></h1>
+    <p class="deck">一档播客的数据肖像</p>
+    <p class="invitation">从第一期开始，一口气听完，要花多久？</p>
+    <p id="timeValue" aria-live="polite"></p>
+    <div class="row speeds"><div id="speed" class="seg" role="group" aria-label="收听倍速"></div><span id="hrs"></span></div>
+    <div id="summary"></div>
+  </div>
+  <figure class="record">
+    <div class="platter">
+      <div id="vinyl" tabindex="0" role="slider" aria-label="按日期选择节目，用方向键切换，回车读稿"></div>
+      <div id="label" aria-hidden="true"></div>
+    </div>
+    <figcaption>
+      <div class="now"><button data-spin="-1" aria-label="上一期">‹</button><a id="album"></a><button data-spin="1" aria-label="下一期">›</button></div>
+      <p>沿唱片拨动，选择一期。每根刻线代表一期，越长聊得越久。</p>
+    </figcaption>
+  </figure>
+</div>
+<nav id="contents" aria-label="数据章节"><div class="wrap">
+  <a href="#top" class="toTop" aria-label="回到唱片">◉ <span>乱弹声纹</span></a>
+  <a href="#rhythm">01　周历</a><a href="#weave">02　长卷</a><a href="#tides">03　潮汐</a><a href="#titles">04　标题之外</a><a href="#pairs">05　词语相遇</a><a href="#once">06　一面之缘</a><a href="#ticket">07　我的票根</a>
+</div><i></i></nav>
+<section id="rhythm" class="wrap section">
+  <div class="kicker">01 <i></i> 节目的周历</div>
+  <div class="row heading"><h2>从周一，走到周末。</h2><div id="kind" class="seg" role="group" aria-label="节目类型"></div></div>
+  <p class="narrative" id="calendarIntro"></p>
+  <div class="duet">
+    <div>
+      <h3>哪天见面？<small>按发布日期计，单位为期</small></h3>
+      <div id="days"></div>
+    </div>
+    <div>
+      <h3>一聊多久？<small>每点一期，竖线为当年中位数</small></h3>
+      <div id="swarm"></div>
+    </div>
+  </div>
+  <div id="dayEpisode" class="pickerRow"></div>
+  <p class="note">点星期格查看这一天发布的节目，也可选右图的圆点。早期时长按末条字幕估算。</p>
+</section>
+<div class="nocturne"><section id="weave" class="wrap section">
+  <div class="kicker">02 <i></i> 谈话的纹理</div>
+  <div class="row heading"><h2>把每一期，织进时间。</h2><div class="seg" id="scale" role="group" aria-label="长卷时间轴"></div></div>
+  <p id="fabricLead" class="narrative"></p>
+  <div id="palette" role="group" aria-label="选择词条类别"></div>
+  <div class="cloth">
+    <div id="ordinates"></div>
+    <div id="pan"><div id="loom">
+      <canvas id="tapestry" tabindex="0" role="group" aria-label="按日期和播出进度探索文字稿，方向键移动，回车读稿"></canvas>
+      <i id="vx"></i><i id="vy"></i><b id="lens"></b>
+      <div id="era"></div>
+    </div></div>
+  </div>
+  <div id="weaveInfo" class="pickerRow"></div>
+  <p class="note">移动指针或轻点色块，回到这一格里的第一个匹配段落。浅色空格表示没有匹配，深色空白表示节目已经结束。窄屏可横向滑动。</p>
+</section></div>
+<section id="tides" class="wrap section">
+  <div class="kicker">03 <i></i> 话题潮汐</div>
+  <h2>有的词年年都在，有的词突然涌来。</h2>
+  <p class="narrative" id="tidalLead"></p>
+  <div id="measure" class="seg" role="group" aria-label="计量方式"></div>
+  <div class="duet dataSplit">
+    <div><div id="heat"></div><p class="note" id="heatNote"></p></div>
+    <div class="compare">
+      <h3>挑两个词，看看它们的轨迹。</h3>
+      <div class="termPick" id="compareTerms"></div>
+      <div id="lineGraph"></div><div id="compareData"></div>
+      <p class="note">选曲线上的年份浏览当年节目。换词可查全部已命中的星图词条。</p>
+    </div>
+  </div>
+</section>
+<div class="wash"><section id="titles" class="wrap section">
+  <div class="kicker">04 <i></i> 标题之外</div>
+  <h2>只看标题，会错过多少？</h2>
+  <div class="row flex controls"><div class="termPick" id="hiddenTerm"></div><div id="window" class="seg" role="group" aria-label="复现时间窗"></div></div>
+  <p class="narrative" id="hideText"></p>
+  <div id="hiddenLegend" class="legend"></div>
+  <div id="dots"></div>
+  <div class="pickerRow" id="dotEpisode"></div>
+  <p class="note" id="hiddenNote"></p>
+</section></div>
+<section id="pairs" class="wrap section">
+  <div class="kicker">05 <i></i> 词语相遇</div>
+  <h2>同一期有多远，同一段有多近？</h2>
+  <p class="narrative" id="pairLead"></p>
+  <div class="duet dataSplit">
+    <div>
+      <div class="legend"><span><i class="dot teal"></i>同段出现的期数</span><span><i class="dot coral"></i>同一期出现的期数</span></div>
+      <div id="bridges"></div>
+      <p class="note">每行共用同一条刻度。点一行看对应的段落，或任意选择两个词。</p>
+    </div>
+    <div class="compare"><div class="termPick" id="pairTerms"></div><div id="pairResult"></div>
+      <details><summary>打散参照值怎么算？</summary><p>在每期中保留两个词各自出现的段数，假设它们独立、均匀地落在本期各段。将两个段数相乘，除以本期总段数，再把各期的结果相加。实际计数排除词形嵌套的重叠命中。段长不同，话题也有连续性，参照值只帮助寻找值得回听的材料。</p></details>
+    </div>
+  </div>
+</section>
+<div class="onceBg"><section id="once" class="wrap section">
+  <div class="kicker">06 <i></i> 一面之缘</div>
+  <h2>只在一期遇见你。</h2>
+  <p class="narrative" id="coincidence"></p>
+  <div class="duet dataSplit">
+    <div><div id="freq"></div><p class="note">每个小圆点代表一个词条，按它出现过的期数分组。点选一组，从中抽取一个词。</p></div>
+    <article id="draw"><div class="row"><button id="bucket" type="button"></button><button class="spin" id="shuffle">换一个词　↻</button></div><div id="found"></div></article>
+  </div>
+</section></div>
+<section id="ticket" class="wrap section">
+  <div class="kicker">07 <i></i> 我的声纹票根</div>
+  <h2>把喜欢的一期，带回去。</h2>
+  <p class="narrative">选一期节目，或选一个对你特别的日子，找到离它最近的一期。每根短线代表一分钟，长度随匹配的词条与段落组合数而变化。扫码就能回到当时的谈话。</p>
+  <div class="tickets">
+    <label>节目<select id="ticketEpisode"></select></label>
+    <label>纪念日<input type="date" id="day"></label>
+    <button id="lucky" class="outline">随机一期　↻</button>
+  </div>
+  <div id="keepsake"><span id="distance"></span><a id="ticketLink"><canvas id="ticketCanvas" role="img"></canvas></a></div>
+  <div class="actions"><button class="action" id="save">保存票根 PNG　↓</button><button class="outline" data-share="ticket">复制票根链接　↗</button><a id="ticketPlay"></a></div>
+  <p class="note">票根上的问题是编辑导读，色彩沿用长卷图例。纪念日只在当前页面参与匹配，分享链接里只记录期号。</p>
+</section>
+<section id="notes" class="wrap">
+  <h2>读图说明</h2><div id="method"></div>
+  <div class="more"><a href="stars.html#view=all">去乱弹星图 ↗</a><a href="index.html">听众首页 ↗</a><a href="https://github.com/X-lab2017/Tech-Human-Future/blob/main/catalog/README.md">资料来源 ↗</a><a href="https://github.com/X-lab2017/Tech-Human-Future">数据与代码 ↗</a><a href="#top">回到唱片 ↑</a></div>
+</section>
+</main>
+<dialog id="searchModal" aria-labelledby="modalTitle"><div class="row"><h2 id="modalTitle">选择词条</h2><button id="close" aria-label="关闭">×</button></div>
+  <input id="lookupWord" type="search" aria-label="查找词条" autocomplete="off" placeholder="输入中文、英文或别名">
+  <div id="classTabs"></div><div id="optionList"></div>
+</dialog>
+<dialog id="manual"><div class="row"><h2>复制链接</h2><button aria-label="关闭" id="closeCopy">×</button></div><input aria-label="分享链接" id="copyField" readonly></dialog>
+<div id="toast" role="status" hidden></div>
+</body>
+</html>

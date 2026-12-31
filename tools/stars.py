@@ -94,3 +94,12 @@ def generate(root, episodes, paragraphs, encode, require):
                for (name, c, _), freq in zip(terms, forms)]
     )
     yield "assets/stars/index.js", b"PIE.sky=" + encode(meta).rstrip() + b";\n"
+
+    # The data portrait reuses the exact paragraph index above. Title matches
+    # are independent of body counts and use the same normalization and aliases.
+    facts = {}
+    for ep in episodes:
+        label = normalize(ep["title"])
+        title_terms = [i for i, pattern in enumerate(compiled[2]) if pattern.search(label)]
+        facts[ep["id"]] = [ep["hanzi"], ep["cues"], ep.get("duration_basis") == "srt", title_terms]
+    yield "assets/sound-facts.js", b"PIE.facts=" + encode(facts).rstrip() + b";\n"

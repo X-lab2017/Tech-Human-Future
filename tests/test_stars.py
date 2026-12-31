@@ -32,8 +32,8 @@ class StarMap(unittest.TestCase):
             for name, data in [("terms", [["社区", "组织", "社区"]]),
                                ("questions", [["3", 6, "谁来维护？"]]), ("trails", [])]:
                 (root/f"catalog/star-{name}.json").write_bytes(pie.encode(data))
-            eps = [dict(id="3", date="2026-12-28", duration=8),
-                   dict(id="4", date="2027-01-03", duration=9)]
+            eps = [dict(id="3", title="开源社区", hanzi=2, cues=1, date="2026-12-28", duration=8),
+                   dict(id="4", title="语音交流", hanzi=2, cues=1, date="2027-01-03", duration=9)]
 
             def build():
                 return dict(stars.generate(root, eps, lambda e, r: [(5, 1, "社区")],
@@ -44,6 +44,16 @@ class StarMap(unittest.TestCase):
             eps[0]["duration"] = 6
             with self.assertRaisesRegex(ValueError, "星图位置错误"):
                 build()
+
+    def test_portrait_metadata(self):
+        facts = payload(pie.ROOT/"assets/sound-facts.js")
+        episodes = pie.all_rows(pie.read_index())
+        self.assertEqual(set(facts), {e["id"] for e in episodes})
+        for ep in episodes:
+            count, cues, estimated, titles = facts[ep["id"]]
+            self.assertEqual((count, cues), (ep["hanzi"], ep["cues"]))
+            self.assertEqual(estimated, ep.get("duration_basis") == "srt")
+            self.assertEqual(titles, sorted(set(titles)))
 
     def test_links_to_the_actual_portal(self):
         root = pie.ROOT/"assets"

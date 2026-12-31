@@ -2,7 +2,7 @@
 
 自由轻松聊科技、人与未来的谈话节目。
 
-**[进入听众知识库，搜历年文稿、回听原音](https://www.x-lab.info/Tech-Human-Future/)**　·　**[探索乱弹星图](https://www.x-lab.info/Tech-Human-Future/stars.html)**
+**[进入听众知识库，搜历年文稿、回听原音](https://www.x-lab.info/Tech-Human-Future/)**　·　**[探索乱弹星图](https://www.x-lab.info/Tech-Human-Future/stars.html)**　·　**[乱弹声纹 · 数据肖像](https://www.x-lab.info/Tech-Human-Future/soundprint.html)**
 
 [节目主页](https://wav.pub/p/pie)　·　[订阅 RSS](https://proxy.wavpub.com/pie.xml)　·　[听单](#跟着一个问题听)　·　[主题](#按兴趣找节目)　·　[历年节目单](#按年份找节目)
 

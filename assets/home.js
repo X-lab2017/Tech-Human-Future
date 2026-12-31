@@ -55,3 +55,13 @@ $('year').onchange=()=>render();
 $('order').onclick=()=>{desc=!desc;$('order').textContent=desc?'最新在前':'最早在前';render()};
 $('more').onclick=()=>{limit+=24;render(false)};
 render();
+
+// Miniature of the listening portrait. Each line is one episode.
+if($('printCover')){
+ const years=[...new Set(D.map(e=>e.date.slice(0,4)))],max=Math.max(...D.map(e=>e.d));
+ const tones=['#e45737','#f0a133','#64a084','#087a7b','#35578a','#984879','#917041'];
+ $('printCover').innerHTML=D.map((e,i)=>{
+   const c=tones[years.indexOf(e.date.slice(0,4))%tones.length];
+   return '<path transform="rotate('+(i*360/D.length)+' 130 130)" d="M130 78V'+(78-67*e.d/max)+'" style="stroke:'+c+';stroke-width:1.2"/>';
+ }).join('')+'<circle cx="130" cy="130" r="48" style="fill:#143637;stroke:none"/><circle cx="130" cy="130" r="31" style="stroke:#5e8a79;stroke-width:1"/><circle cx="130" cy="130" r="7" style="fill:#ed653e;stroke:none"/>';
+}

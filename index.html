@@ -5,14 +5,14 @@
 <meta name="referrer" content="no-referrer">
 <title>后互联网时代的乱弹 · 听众知识库</title>
 <meta name="description" content="自由轻松聊科技、人与未来。按问题串听历年节目，读文字稿，搜一句话，回到原音。">
-<link rel="stylesheet" href="assets/home.css?v=stars1">
-<script src="assets/catalog.js" defer></script><script src="assets/core.js" defer></script><script src="assets/home.js" defer></script>
+<link rel="stylesheet" href="assets/home.css?v=print1">
+<script src="assets/catalog.js" defer></script><script src="assets/core.js" defer></script><script src="assets/home.js?v=print1" defer></script>
 <script src="assets/cosmos.js" defer></script>
 </head>
 <body>
 <header><nav class="bound">
 <a class="logo" href="index.html"><i class="sound" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></i> 后互联网时代的乱弹</a>
-<div class="links"><a href="#guides">主题听单</a><a class="skyLink" href="stars.html">乱弹星图</a><a href="#archive">历年节目</a><a href="https://wav.pub/p/pie" target="_blank" rel="noopener">订阅节目</a></div>
+<div class="links"><a href="#guides">主题听单</a><a class="skyLink" href="stars.html">乱弹星图</a><a href="soundprint.html" class="soundLink">乱弹声纹</a><a href="#archive">历年节目</a><a href="https://wav.pub/p/pie" target="_blank" rel="noopener">订阅节目</a></div>
 </nav></header>
 <main>
  <section class="lead bound">
@@ -25,11 +25,16 @@
   </div>
   <article id="latest"></article>
  </section>
- <div class="bound">
+ <div class="bound gateways">
   <a class="starGate" href="stars.html">
     <canvas id="starCover" aria-hidden="true"></canvas>
-    <div><h2>乱弹星图</h2><p>沿着一个词，听见几年前的另一场讨论。</p></div>
+    <div><h2>乱弹星图</h2><p>沿着一个词，听见另一场讨论。</p></div>
     <span>探索星图 <svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span>
+  </a>
+  <a class="starGate printGate" href="soundprint.html">
+    <svg id="printCover" viewBox="0 0 260 260" aria-hidden="true"></svg>
+    <div><h2>乱弹声纹</h2><p>拨动唱片，看见节目里的数据。</p></div>
+    <span>翻开图册 <svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span>
   </a>
  </div>
  <section class="bound guides" id="guides"><div class="section-title"><h2>跟着一个问题听</h2><span>跨期听单</span></div><div id="routes"></div></section>
