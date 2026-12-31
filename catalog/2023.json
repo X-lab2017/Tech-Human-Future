@@ -1,0 +1,1422 @@
+{
+  "year": 2023,
+  "show": "后互联网时代的乱弹",
+  "rss": "https://proxy.wavpub.com/pie.xml",
+  "zone": "Asia/Shanghai",
+  "groups": {
+    "ai": "人工智能与算力",
+    "software": "软件工程与开源",
+    "education": "教育与科研",
+    "business": "企业与产业",
+    "engineering": "科学与工程",
+    "society": "网络与社会",
+    "world": "国际关系与公共政策",
+    "culture": "文化与生活"
+  },
+  "episodes": [
+    {
+      "id": "45",
+      "title": "知网、ChatBCG和东野圭吾",
+      "label": "第45期 知网、ChatBCG和东野圭吾",
+      "date": "2023-01-01",
+      "duration": 5106,
+      "homepage": "https://wav.pub/e/WPDL_tyXuyRxLKRpnWgKTTxugxLyhzncLhWwjzkxmLjeXUKhpxarnrvRmQsrLNM-15",
+      "audio": "https://media.wavpub.com/import/adVrdrBARMwbEByf.mp3",
+      "source_url": "https://github.com/joqk12345/Podcast-Subtitle/blob/c494fc162d12383adb4ee5c7e0a0b59468497acf/pie-srt/v2/adVrdrBARMwbEByf.mp3.srt",
+      "original_sha256": "d3bd39d2c285c0d3541cd22f08fef45f6e259469be1cf68798937bae752caa21",
+      "srt_sha256": "fd093af23b5b831378318f90423b87c6347f822eef2af0b02637c8781fba5452",
+      "source_note": "字幕整理 · 时长据字幕末条估算",
+      "cues": 701,
+      "hanzi": 22505,
+      "chapters": [
+        {
+          "start": 0,
+          "label": "知网、ChatBCG和东野圭吾",
+          "group": "culture",
+          "kind": "episode"
+        }
+      ],
+      "txt_sha256": "67210c0b00e6587d7cd8566a194eba6da81f029742280956f4de42132a056015",
+      "paragraphs": 200,
+      "upstream_blob": "7a7fdacd4c4a681bf0d94af47deadbfbd4533590",
+      "duration_basis": "srt"
+    },
+    {
+      "id": "46",
+      "title": "教育、市场和AI",
+      "label": "第46期 教育、市场和AI",
+      "date": "2023-01-08",
+      "duration": 6438,
+      "homepage": "https://wav.pub/e/WPDL_ytgvkbLgmdjMsjNMEbeZwhyVBGPcTLSThjTQDXDASUzbccutBSKuuNpsgM-d7",
+      "audio": "https://media.wavpub.com/import/sGDepSaPXkjdsrDK.mp3",
+      "source_url": "https://github.com/joqk12345/Podcast-Subtitle/blob/c494fc162d12383adb4ee5c7e0a0b59468497acf/pie-srt/v2/sGDepSaPXkjdsrDK.mp3.srt",
+      "original_sha256": "d235fca610bbaa10cab7e4d4aebf47824752667ff64dc69502f57c6475e59e6f",
+      "srt_sha256": "294f33b13207de668bd99cc758c6b95d32640f3eb54d4fdab251e56b19e68365",
+      "source_note": "字幕整理 · 时长据字幕末条估算",
+      "cues": 892,
+      "hanzi": 28011,
+      "chapters": [
+        {
+          "start": 0,
+          "label": "教育、市场和AI",
+          "group": "education",
+          "kind": "episode"
+        }
+      ],
+      "txt_sha256": "aa6a6ba4610cca305c05204021f05b309cfecb07d6fd5cd49b8629eb964af143",
+      "paragraphs": 249,
+      "upstream_blob": "bf072755c0e77a1d5febb4450c80162041eb4e2b",
+      "duration_basis": "srt"
+    },
+    {
+      "id": "47",
+      "title": "给大家拜个早年",
+      "label": "第47期 给大家拜个早年",
+      "date": "2023-01-15",
+      "duration": 5583,
+      "homepage": "https://wav.pub/e/WPDL_zDyKSXSdkWwqwjezuXJqwQuxYxxHgeDVCZfqexczZkyAnunzwLtTCBJCUj-92",
+      "audio": "https://media.wavpub.com/import/GxFcRfwuXZYghdKL.mp3",
+      "source_url": "https://github.com/joqk12345/Podcast-Subtitle/blob/c494fc162d12383adb4ee5c7e0a0b59468497acf/pie-srt/v2/GxFcRfwuXZYghdKL.mp3.srt",
+      "original_sha256": "e94f32dda0fed3b79e02e4b0743329b72e52c88555c790f77520732d00d7b2b9",
+      "srt_sha256": "82a31007d3e6ac47c86092016640dbe485fe073dab5cd4397fa364a8b0915b2e",
+      "source_note": "字幕整理 · 时长据字幕末条估算",
+      "cues": 775,
+      "hanzi": 24983,
+      "chapters": [
+        {
+          "start": 0,
+          "label": "给大家拜个早年",
+          "group": "culture",
+          "kind": "episode"
+        }
+      ],
+      "txt_sha256": "d29dd910ef012cd577596d3afe7a16b021a77795a2b9db6238e54a03a71b71b6",
+      "paragraphs": 209,
+      "upstream_blob": "e0716d5871fb6322735af747a3e8b1203bcdeef7",
+      "duration_basis": "srt"
+    },
+    {
+      "id": "48",
+      "title": "真有毫无意义的工作吗",
+      "label": "第48期 真有毫无意义的工作吗",
+      "date": "2023-01-29",
+      "duration": 6166,
+      "homepage": "https://wav.pub/e/WPDL_cWrxEMHprMYsSrVCALTpKSDujaPqVVXyfCHtJtxjMaHGkQjKZkaNFRBaVy-23",
+      "audio": "https://media.wavpub.com/import/NvJjaELEAWeUpKvS.mp3",
+      "source_url": "https://github.com/joqk12345/Podcast-Subtitle/blob/c494fc162d12383adb4ee5c7e0a0b59468497acf/pie-srt/v2/NvJjaELEAWeUpKvS.mp3.srt",
+      "original_sha256": "3025ceddd723565e39ab6ec4a95d4d586c589244ebb801b8f03e0dcbb3673dfd",
+      "srt_sha256": "812de3707766643cab240e2609ac7304d24f2b4eb4fd8f29ea3d9af1d7af5400",
+      "source_note": "字幕整理 · 时长据字幕末条估算",
+      "cues": 924,
+      "hanzi": 28609,
+      "chapters": [
+        {
+          "start": 0,
+          "label": "真有毫无意义的工作吗",
+          "group": "business",
+          "kind": "episode"
+        }
+      ],
+      "txt_sha256": "6c2fec77c18f1cde42d63b22e62906e3c58fd75190fa7c2e9ad3d082be5146f6",
+      "paragraphs": 260,
+      "upstream_blob": "523172e97e0e5b8ac71a1caa02f147b35a41e36a",
+      "duration_basis": "srt"
+    },
+    {
+      "id": "49",
+      "title": "没有球的元宵节毫无意义",
+      "label": "第49期 没有球的元宵节毫无意义",
+      "date": "2023-02-05",
+      "duration": 5625,
+      "homepage": "https://wav.pub/e/WPDL_UgxtLpqZDTYjMaUDzwBzAkKsrmZHeghyWzznTGjVbzyLRuSUyZpnrJDrZF-fe",
+      "audio": "https://media.wavpub.com/import/QDmHGxZHWhBnsfKx.mp3",
+      "source_url": "https://github.com/joqk12345/Podcast-Subtitle/blob/c494fc162d12383adb4ee5c7e0a0b59468497acf/pie-srt/v2/QDmHGxZHWhBnsfKx.mp3.srt",
+      "original_sha256": "75fd071db1aafe5c69c853d455fe22b3bfd9a988ee3b2a35b1393eece4c2c618",
+      "srt_sha256": "27e2df3c8c04fe5c922f5c9f79e2f2c753ab48b1e99bd9591b373a8512dac845",
+      "source_note": "字幕整理 · 时长据字幕末条估算",
+      "cues": 750,
+      "hanzi": 25774,
+      "chapters": [
+        {
+          "start": 0,
+          "label": "没有球的元宵节毫无意义",
+          "group": "culture",
+          "kind": "episode"
+        }
+      ],
+      "txt_sha256": "e04d3c6699e2d06e6b1dca4e98fc01225aac683bac2da50d7dfb1c82a21623d1",
+      "paragraphs": 227,
+      "upstream_blob": "59c9424b21ff65b2ec874ef773ea08201a038b1a",
+      "duration_basis": "srt"
+    },
+    {
+      "id": "50",
+      "title": "流浪地球2背后的工业化和工程管理",
+      "label": "第50期 流浪地球2背后的工业化和工程管理",
+      "date": "2023-02-12",
+      "duration": 5749,
+      "homepage": "https://wav.pub/e/WPDL_EVDRytawsHDjReaKGkkLnHcyLEZGYNwLRUbcjjrShTypCxkAsDRQCNKXkc-aa",
+      "audio": "https://media.wavpub.com/import/FCMZHmyUtTfvjkJM.mp3",
+      "source_url": "https://github.com/joqk12345/Podcast-Subtitle/blob/c494fc162d12383adb4ee5c7e0a0b59468497acf/pie-srt/v2/FCMZHmyUtTfvjkJM.mp3.srt",
+      "original_sha256": "3175722c617437efb9cb8607a93b5d06617ba2d62f023632b9eaff8dabf3cbb9",
+      "srt_sha256": "4150c0cd420613229c54b5b8a5709d1ab7d148457b4ba1966e68e6fbae5faab3",
+      "source_note": "字幕整理 · 时长据字幕末条估算",
+      "cues": 842,
+      "hanzi": 26054,
+      "chapters": [
+        {
+          "start": 0,
+          "label": "流浪地球2背后的工业化和工程管理",
+          "group": "engineering",
+          "kind": "episode"
+        }
+      ],
+      "txt_sha256": "d2fc9ecdd1ea585f515439047801e1d9fdbcfad7b01da0866b537ef4ea5f6cce",
+      "paragraphs": 230,
+      "upstream_blob": "59a0e6dd151b28de36e8aa0c1ef2186f473ccbe0",
+      "duration_basis": "srt"
+    },
+    {
+      "id": "51",
+      "title": "ChatGPT展示的未来",
+      "label": "第51期 ChatGPT展示的未来",
+      "date": "2023-02-20",
+      "duration": 6802,
+      "homepage": "https://wav.pub/e/WPDL_hFzrTMWUKYGsngRsxXggHqKjujkbHuuRKMTkJFRJeehLZfbBtcBkaDBgbd-fb",
+      "audio": "https://media.wavpub.com/import/FkLkWPySrWUnYUSx.mp3",
+      "source_url": "https://github.com/joqk12345/Podcast-Subtitle/blob/c494fc162d12383adb4ee5c7e0a0b59468497acf/pie-srt/v2/FkLkWPySrWUnYUSx.mp3.srt",
+      "original_sha256": "158c9067da1f0e09687fe38af6f6aac71cc78816506e27632e0fd757cf04e13d",
+      "srt_sha256": "79c24f33ee3fecc4c64e16a291f1c85ea71e85c243ac78336306a697fab9b675",
+      "source_note": "字幕整理 · 时长据字幕末条估算",
+      "cues": 1078,
+      "hanzi": 30086,
+      "chapters": [
+        {
+          "start": 0,
+          "label": "ChatGPT展示的未来",
+          "group": "ai",
+          "kind": "episode"
+        }
+      ],
+      "txt_sha256": "e716843b9fd61df4884be2059598a4adf23b41771d38737eb8fa215708ab3a02",
+      "paragraphs": 274,
+      "upstream_blob": "c42b90ff544d78d20429fb2dec2759a2f620068c",
+      "duration_basis": "srt"
+    },
+    {
+      "id": "52",
+      "title": "大变与大争之世来了吗",
+      "label": "第52期 大变与大争之世来了吗",
+      "date": "2023-02-26",
+      "duration": 4545,
+      "homepage": "https://wav.pub/e/WPDL_CCFcNRJaNjcydLPuqfAXXykatbSKZahjVGpfRQVtHghaqNpNtkGSTkhXXW-b8",
+      "audio": "https://media.wavpub.com/import/JBNrQbXgAKVgRYeg.mp3",
+      "source_url": "https://github.com/joqk12345/Podcast-Subtitle/blob/c494fc162d12383adb4ee5c7e0a0b59468497acf/pie-srt/v2/JBNrQbXgAKVgRYeg.mp3.srt",
+      "original_sha256": "17e88a71cc226d6fd603510528f6c14bc39a40b21d4be8331d66c4de98a21fff",
+      "srt_sha256": "ba105e5c3cb4d82b01954a25a059c878790ec84b95e70091836a744715d0fa63",
+      "source_note": "字幕整理 · 时长据字幕末条估算",
+      "cues": 695,
+      "hanzi": 20927,
+      "chapters": [
+        {
+          "start": 0,
+          "label": "大变与大争之世来了吗",
+          "group": "world",
+          "kind": "episode"
+        }
+      ],
+      "txt_sha256": "dcbb6877ea9730712fe833f0b2ea2c6ba7db02fd98aae19a9bc8f7f534c9f6a0",
+      "paragraphs": 180,
+      "upstream_blob": "92b403def08b6728d180cc7e688018d2f644eac4",
+      "duration_basis": "srt"
+    },
+    {
+      "id": "53",
+      "title": "又到每年两会时",
+      "label": "第53期 又到每年两会时",
+      "date": "2023-03-05",
+      "duration": 5258,
+      "homepage": "https://wav.pub/e/WPDL_tmgYnUUDDKgbZFTFzsnJtcrkVLqUJqXaFHeCcMYVyHMMZMvADTyqUChzbH-a9",
+      "audio": "https://media.wavpub.com/import/yVghNDpNhkNWPNGb.mp3",
+      "source_url": "https://github.com/joqk12345/Podcast-Subtitle/blob/c494fc162d12383adb4ee5c7e0a0b59468497acf/pie-srt/v2/yVghNDpNhkNWPNGb.mp3.srt",
+      "original_sha256": "7ee7e785e1950f6342e7095d918d0b16b3fbdfaaf056ec609f3121e3e22eb32b",
+      "srt_sha256": "4bfe2e84d638d2c450298c1afd023a4b8e1d64d463abbdf68609c9d1f1350c27",
+      "source_note": "字幕整理 · 时长据字幕末条估算",
+      "cues": 887,
+      "hanzi": 24299,
+      "chapters": [
+        {
+          "start": 0,
+          "label": "又到每年两会时",
+          "group": "world",
+          "kind": "episode"
+        }
+      ],
+      "txt_sha256": "2e083039bae8de38122dba9b8234069ab25354a48e9dd61c950e139c12ae46bb",
+      "paragraphs": 217,
+      "upstream_blob": "567f0d96ad4ede718f69edd635ed6e6cda0b3778",
+      "duration_basis": "srt"
+    },
+    {
+      "id": "54",
+      "title": "预测未来还是创造未来",
+      "label": "第54期 预测未来还是创造未来",
+      "date": "2023-03-12",
+      "duration": 4666,
+      "homepage": "https://wav.pub/e/WPDL_fJWCgcmwHhSuKsggTjrTKaBkBtSEgsWFcaaHuawCJcRUySBakDsYRRKFdn-b7",
+      "audio": "https://media.wavpub.com/import/sEFpxaXGsmHUPMBH.mp3",
+      "source_url": "https://github.com/joqk12345/Podcast-Subtitle/blob/c494fc162d12383adb4ee5c7e0a0b59468497acf/pie-srt/v2/sEFpxaXGsmHUPMBH.mp3.srt",
+      "original_sha256": "e3d1b1c921eeda9a1dae4c5d7d33569217a8518b6ab53281a0290aa467460fdf",
+      "srt_sha256": "b838e8e07c0f7aa1bf94b4404167ebc3654c9e8d462be3b725c1dfa1477f6199",
+      "source_note": "字幕整理 · 时长据字幕末条估算",
+      "cues": 583,
+      "hanzi": 21329,
+      "chapters": [
+        {
+          "start": 0,
+          "label": "预测未来还是创造未来",
+          "group": "society",
+          "kind": "episode"
+        }
+      ],
+      "txt_sha256": "dc3bf481175e0685205de4b50ae54d6f0fe28ffdc400117249fe36117f8e6698",
+      "paragraphs": 163,
+      "upstream_blob": "865947d9e526c9dc4b637fdb3ba5b0b82723b3b2",
+      "duration_basis": "srt"
+    },
+    {
+      "id": "55",
+      "title": "越学习越快乐",
+      "label": "第55期 越学习越快乐",
+      "date": "2023-03-19",
+      "duration": 4692,
+      "homepage": "https://wav.pub/e/WPDL_naBSBLrLfLVWrwrLYTmdwMPxeBaWJzSbSFdQSKtYhpEaQTXuRcFzVhzxTV-9a",
+      "audio": "https://media.wavpub.com/import/qRwQNkPxzwTWcTQG.mp3",
+      "source_url": "https://github.com/joqk12345/Podcast-Subtitle/blob/c494fc162d12383adb4ee5c7e0a0b59468497acf/pie-srt/v2/qRwQNkPxzwTWcTQG.mp3.srt",
+      "original_sha256": "37b98e397d10146360e0d3993d4fee061343ec6be7d4e66d9d73c528f9942a1c",
+      "srt_sha256": "def29c92956cdfad86658339ada328866d386f14b1f1486d37bbc1635ec29a25",
+      "source_note": "字幕整理 · 时长据字幕末条估算",
+      "cues": 753,
+      "hanzi": 21134,
+      "chapters": [
+        {
+          "start": 0,
+          "label": "越学习越快乐",
+          "group": "education",
+          "kind": "episode"
+        }
+      ],
+      "txt_sha256": "f4afe0ac4d175a2017b303270549f4d5d2f4f11a63a659bf90cbe41a1ba01fcb",
+      "paragraphs": 187,
+      "upstream_blob": "4d74863c16e6596d3c41e8a4ded36d8921cc576c",
+      "duration_basis": "srt"
+    },
+    {
+      "id": "SP1",
+      "title": "一周年活动实录",
+      "label": "特别篇 · 一周年活动实录",
+      "date": "2023-03-27",
+      "duration": 8174,
+      "homepage": "https://wav.pub/e/WPDL_XVMyEKEyqRmXmfuNzUHztdUyBCYQhuUARftJVCrAaFjjyHYXUrjfVFJNUR-ec",
+      "audio": "https://media.wavpub.com/import/QtDNGycdSgfVyTqW.mp3",
+      "source_url": "https://github.com/joqk12345/Podcast-Subtitle/blob/c494fc162d12383adb4ee5c7e0a0b59468497acf/pie-srt/v2/QtDNGycdSgfVyTqW.mp3.srt",
+      "original_sha256": "82a53ba736e5ce029077ca91a2b7a526df9da938ea2b9200330abcfe1a603cd3",
+      "srt_sha256": "3fda033a19b8558e17ed672fd718ae7d36509de7a4134b31ce743547fa950437",
+      "source_note": "字幕整理 · 时长据字幕末条估算",
+      "cues": 1232,
+      "hanzi": 36974,
+      "chapters": [
+        {
+          "start": 0,
+          "label": "一周年活动实录",
+          "group": "society",
+          "kind": "episode"
+        }
+      ],
+      "txt_sha256": "0e8cd8a58b3518f4b7330d37630a9095166ee79968681fb2636430447858232c",
+      "paragraphs": 348,
+      "upstream_blob": "39c0860644476ceef5f7f6fceeee547676940d8f",
+      "duration_basis": "srt"
+    },
+    {
+      "id": "56",
+      "title": "摩尔老师走好 摩尔定律永生",
+      "label": "第56期 摩尔老师走好 摩尔定律永生",
+      "date": "2023-04-02",
+      "duration": 4826,
+      "homepage": "https://wav.pub/e/WPDL_zuBEZtJqDzxxewSPjutGTaNxPbPbEKZfPtFcHWfMDCSGskgzuSGFymksak-0b",
+      "audio": "https://media.wavpub.com/import/rvJDZaXYxBrNhuJS.mp3",
+      "source_url": "https://github.com/joqk12345/Podcast-Subtitle/blob/c494fc162d12383adb4ee5c7e0a0b59468497acf/pie-srt/v2/rvJDZaXYxBrNhuJS.mp3.srt",
+      "original_sha256": "b688b0504f3fe3797017b92eeb6b26bafb1fee638e6ccac00b03e64cd91d6ff8",
+      "srt_sha256": "5031e79b75604c27fabb59b04e4a642479900f6ac8bea27a68092ab90940782f",
+      "source_note": "字幕整理 · 时长据字幕末条估算",
+      "cues": 742,
+      "hanzi": 22644,
+      "chapters": [
+        {
+          "start": 0,
+          "label": "摩尔老师走好 摩尔定律永生",
+          "group": "engineering",
+          "kind": "episode"
+        }
+      ],
+      "txt_sha256": "22a1880ac79c34ed7b77529aa8e0d0151b2f2542985e4dcdd8c7e1a0f2407e43",
+      "paragraphs": 187,
+      "upstream_blob": "21e9c54b9e73e8190f00934f13912f3b3b60d22a",
+      "duration_basis": "srt"
+    },
+    {
+      "id": "57",
+      "title": "好学韭菜的防割指南",
+      "label": "第57期 好学韭菜的防割指南",
+      "date": "2023-04-09",
+      "duration": 6568,
+      "homepage": "https://wav.pub/e/WPDL_PvwuYUNmesXvtTJBPsAhuBmKFVVhHrvZXVaJHmKwZwZtwfEETKAjuyxMyr-2b",
+      "audio": "https://media.wavpub.com/import/DyGWRLBFMgxERXFJ.mp3",
+      "source_url": "https://github.com/joqk12345/Podcast-Subtitle/blob/c494fc162d12383adb4ee5c7e0a0b59468497acf/pie-srt/v2/DyGWRLBFMgxERXFJ.mp3.srt",
+      "original_sha256": "9bb80d2ee4e5025bef4e6adaed086284baafb2ae35d0a5222f6fe7bfc27b7f5d",
+      "srt_sha256": "b1e53f6e2632f4afdd8824e7be231f726959ad93ddd016b6178aad081fe37da6",
+      "source_note": "字幕整理 · 时长据字幕末条估算",
+      "cues": 925,
+      "hanzi": 30158,
+      "chapters": [
+        {
+          "start": 0,
+          "label": "好学韭菜的防割指南",
+          "group": "education",
+          "kind": "episode"
+        }
+      ],
+      "txt_sha256": "eb6a87918ec26b336043b8a1069ce357ae4436222eb78071f9d02bff3d138f8f",
+      "paragraphs": 261,
+      "upstream_blob": "d7a2b2f5814a44dd38f2ff2a3faa9cd6e10229b1",
+      "duration_basis": "srt"
+    },
+    {
+      "id": "58",
+      "title": "人工智能该怎么帮我们",
+      "label": "第58期 人工智能该怎么帮我们",
+      "date": "2023-04-16",
+      "duration": 6720,
+      "homepage": "https://wav.pub/e/WPDL_hYqhuysRYGLBKyzUktkaKWzVGannBUvKfgvzbhjGKxLBhcLKYrhgGxxSzd-93",
+      "audio": "https://cdn2.wavpub.com/hosting.wavpub.cn/wp-content/uploads/sites/28/2023/04/pie-ep58.mp3",
+      "source_url": "https://github.com/joqk12345/Podcast-Subtitle/blob/c494fc162d12383adb4ee5c7e0a0b59468497acf/pie-srt/v2/pie-ep58.mp3.srt",
+      "original_sha256": "0e37504337eb0889a07fd9fb20c0e3e6c80dd9bb7d09e5151ca8eaf01d9ad0e5",
+      "srt_sha256": "0808145edef27951a1524003b7394e9e530d6007b2e6322b07f0380e9c031c86",
+      "source_note": "字幕整理 · 时长据字幕末条估算",
+      "cues": 1064,
+      "hanzi": 30841,
+      "chapters": [
+        {
+          "start": 0,
+          "label": "人工智能该怎么帮我们",
+          "group": "ai",
+          "kind": "episode"
+        }
+      ],
+      "txt_sha256": "3ca5f12678a142e353055227a7ad3cd9aeb70b424db60531fef8809915bd779f",
+      "paragraphs": 267,
+      "upstream_blob": "72663258a7f27739cc091d2ba60e8523905f7195",
+      "duration_basis": "srt"
+    },
+    {
+      "id": "59",
+      "title": "科普的又一春来了",
+      "label": "第59期 科普的又一春来了",
+      "date": "2023-04-23",
+      "duration": 5459,
+      "homepage": "https://wav.pub/e/WPDL_sKBbuwsTVWKFxzaXnxNNgsWvzehxCQsWeNfeaNcYBNtrXPjLUpcFsVvwsq-7b",
+      "audio": "https://cdn2.wavpub.com/hosting.wavpub.cn/wp-content/uploads/sites/28/2023/04/pie-ep59.mp3",
+      "source_url": "https://github.com/joqk12345/Podcast-Subtitle/blob/c494fc162d12383adb4ee5c7e0a0b59468497acf/pie-srt/v2/pie-ep59.mp3.srt",
+      "original_sha256": "857ae517a7ec605dd32447550e42d276c9c6d866ebae42c592d9adb50c483063",
+      "srt_sha256": "9769eb41d5d3c4c4c9673d210e2545e476c6a9a73084aced18342b6db86e3fb1",
+      "source_note": "字幕整理 · 时长据字幕末条估算",
+      "cues": 822,
+      "hanzi": 24586,
+      "chapters": [
+        {
+          "start": 0,
+          "label": "科普的又一春来了",
+          "group": "education",
+          "kind": "episode"
+        }
+      ],
+      "txt_sha256": "5c50535a2e0b027114e6e9418c1a9d71926ca7133dca0c287b6d08552dbef1da",
+      "paragraphs": 207,
+      "upstream_blob": "6bce577b92add98e65be57703b4a86e867757d6a",
+      "duration_basis": "srt"
+    },
+    {
+      "id": "60",
+      "title": "互联网广告的那些事",
+      "label": "第60期 互联网广告的那些事",
+      "date": "2023-04-29",
+      "duration": 5401,
+      "homepage": "https://wav.pub/e/WPDL_UGxkWfkzDXPsSbZWrPAbTgfbqMcHEDSaRTwAsQcrJnpKQnHrtJSmqqMnmj-86",
+      "audio": "https://cdn2.wavpub.com/hosting.wavpub.cn/wp-content/uploads/sites/28/2023/04/pie-ep60.mp3",
+      "source_url": "https://github.com/joqk12345/Podcast-Subtitle/blob/c494fc162d12383adb4ee5c7e0a0b59468497acf/pie-srt/v2/pie-ep60.mp3.srt",
+      "original_sha256": "04f53562a9d29fd719627c321ab1e37194457cde3ac4a3fb6e279a01b1168081",
+      "srt_sha256": "75ea42f6c4785ba88bfdc8a1d06d05aa289acfbc8898edff735d51e272ffb24e",
+      "source_note": "字幕整理 · 时长据字幕末条估算",
+      "cues": 714,
+      "hanzi": 25456,
+      "chapters": [
+        {
+          "start": 0,
+          "label": "互联网广告的那些事",
+          "group": "business",
+          "kind": "episode"
+        }
+      ],
+      "txt_sha256": "2d0a46003741dee59198148fa2e24a7e0b9eedb7861d9e1a6f0aefabcabb8cd3",
+      "paragraphs": 211,
+      "upstream_blob": "2b1aa9eb08b1ee3e891158c5a1ec9c203d60f8fe",
+      "duration_basis": "srt"
+    },
+    {
+      "id": "61",
+      "title": "操作系统怎么才算“国产”",
+      "label": "第61期 操作系统怎么才算“国产”",
+      "date": "2023-05-07",
+      "duration": 7163,
+      "homepage": "https://wav.pub/e/WPDL_sWPXLZgcUFVEtZkHqafAzcmWqSvwJRJZzJXEdRYwAyuXqZChXdcNEXLBQU-4a",
+      "audio": "https://cdn2.wavpub.com/cdn.wavpub.com/media/audio/pie-ep61.mp3",
+      "source_url": "https://github.com/joqk12345/Podcast-Subtitle/blob/c494fc162d12383adb4ee5c7e0a0b59468497acf/pie-srt/v2/pie-ep61.mp3.srt",
+      "original_sha256": "c70388ee59193c2c65786b716174f2c83a9f0b145399d7c1bc400769cd39d0f0",
+      "srt_sha256": "d95b5007a0e8b387e96cfc78600b76bdf3b0cb9caaed381e79c3165a12138075",
+      "source_note": "字幕整理 · 时长据字幕末条估算",
+      "cues": 1039,
+      "hanzi": 33209,
+      "chapters": [
+        {
+          "start": 0,
+          "label": "操作系统怎么才算“国产”",
+          "group": "software",
+          "kind": "episode"
+        }
+      ],
+      "txt_sha256": "e0c18e343cdf391c9a5df483371652cee6593eae9a5447122d562cbcefdc6c18",
+      "paragraphs": 282,
+      "upstream_blob": "297897b4fd39dd2146aab99107ceda1c082d1da6",
+      "duration_basis": "srt"
+    },
+    {
+      "id": "62",
+      "title": "智能家居和开会难",
+      "label": "第62期 智能家居和开会难",
+      "date": "2023-05-14",
+      "duration": 5004,
+      "homepage": "https://wav.pub/e/WPDL_PBzfUVRSTVFcsUEWxJxKnuuyKmWTdcysFKSNWNWUerSkbvZFdhgtnQkwAn-89",
+      "audio": "https://cdn2.wavpub.com/hosting.wavpub.cn/wp-content/uploads/sites/28/2023/05/pie-ep62.mp3",
+      "source_url": "https://github.com/joqk12345/Podcast-Subtitle/blob/c494fc162d12383adb4ee5c7e0a0b59468497acf/pie-srt/v2/pie-ep62.mp3.srt",
+      "original_sha256": "d53ea84a419f80774cd361c83fa0c7247c785eabcd97a8428fda34a23c99cb4b",
+      "srt_sha256": "76643f3834a8327277f822b6e6b56b37e83651bfc80217644f51f3e82c2b4c34",
+      "source_note": "字幕整理 · 时长据字幕末条估算",
+      "cues": 726,
+      "hanzi": 23192,
+      "chapters": [
+        {
+          "start": 0,
+          "label": "智能家居和开会难",
+          "group": "engineering",
+          "kind": "episode"
+        }
+      ],
+      "txt_sha256": "4a8cf733c876bec37c439f4fef308a4cc33fbeacb4583e7be844da3b396d5334",
+      "paragraphs": 196,
+      "upstream_blob": "261245d8ebd7bc4ebb1390e69c981a320af39a41",
+      "duration_basis": "srt"
+    },
+    {
+      "id": "63",
+      "title": "AIGC基准测试和输入法历史",
+      "label": "第63期 AIGC基准测试和输入法历史",
+      "date": "2023-05-21",
+      "duration": 5237,
+      "homepage": "https://wav.pub/e/WPDL_rQrySXNAPCSFKQevxXBXbFjGkYMVXpBwXNucWrBbgvNZevDsehJWCmWFrw-22",
+      "audio": "https://cdn2.wavpub.com/hosting.wavpub.cn/wp-content/uploads/sites/28/2023/05/pie-ep63.mp3",
+      "source_url": "https://github.com/joqk12345/Podcast-Subtitle/blob/c494fc162d12383adb4ee5c7e0a0b59468497acf/pie-srt/v2/pie-ep63.mp3.srt",
+      "original_sha256": "933cbef132de2e89b7173a88dd0e5c3e8d1346c0e7531240525b86cb7ac8d0f3",
+      "srt_sha256": "721fc39d0e1706b0b6aa078982781a1beebb67782c9a51307dcd32c94b708205",
+      "source_note": "字幕整理 · 时长据字幕末条估算",
+      "cues": 822,
+      "hanzi": 23679,
+      "chapters": [
+        {
+          "start": 0,
+          "label": "AIGC基准测试和输入法历史",
+          "group": "ai",
+          "kind": "episode"
+        }
+      ],
+      "txt_sha256": "e227b0529d02b1460cf5c2b1a3d99884fe2ea1c8dbe215ab1eec8076e9c66eea",
+      "paragraphs": 211,
+      "upstream_blob": "43f22991c1c41460ea2f8ff30ba35ffff683e1f8",
+      "duration_basis": "srt"
+    },
+    {
+      "id": "64",
+      "title": "航天·航空·产品观",
+      "label": "第64期 航天·航空·产品观",
+      "date": "2023-05-29",
+      "duration": 5549,
+      "homepage": "https://wav.pub/e/WPDL_sULhRkpqRFANJgbtVMwfNTSGUJNtUdyDqNykFjWBjnhxqPMrJzTcGKuWfP-af",
+      "audio": "https://cdn2.wavpub.com/hosting.wavpub.cn/wp-content/uploads/sites/28/2023/05/pie-ep64.mp3",
+      "source_url": "https://github.com/joqk12345/Podcast-Subtitle/blob/c494fc162d12383adb4ee5c7e0a0b59468497acf/pie-srt/v2/pie-ep64.mp3.srt",
+      "original_sha256": "a9d2ab27ad8909875900851420172f799f0c0786fac1d48419ba13b5d7e1690d",
+      "srt_sha256": "7bbe3b91f871ebab2614340816294d2f0e785d634c7e62a8d70b520c79894749",
+      "source_note": "字幕整理 · 时长据字幕末条估算",
+      "cues": 585,
+      "hanzi": 26075,
+      "chapters": [
+        {
+          "start": 0,
+          "label": "航天·航空·产品观",
+          "group": "engineering",
+          "kind": "episode"
+        }
+      ],
+      "txt_sha256": "e6077978baacceb3a3671a0933a05ee4151b9b686c0fc65cfd67d6539c614cbb",
+      "paragraphs": 191,
+      "upstream_blob": "21ad1bc78cdef51dc68f572e319f3509448f5c3f",
+      "duration_basis": "srt"
+    },
+    {
+      "id": "65",
+      "title": "AIGC的应用场景",
+      "label": "第65期 AIGC的应用场景",
+      "date": "2023-06-05",
+      "duration": 5526,
+      "homepage": "https://wav.pub/e/WPDL_svVhUFkPgkJnAbxkhjFcpcuRpcFwzKAUGKLncPUpUnXQxCXzmWtNUBNxQq-8e",
+      "audio": "https://cdn2.wavpub.com/hosting.wavpub.cn/wp-content/uploads/sites/28/2023/06/pie-ep65.mp3",
+      "source_url": "https://github.com/joqk12345/Podcast-Subtitle/blob/c494fc162d12383adb4ee5c7e0a0b59468497acf/pie-srt/v2/pie-ep65.mp3.srt",
+      "original_sha256": "5f1e7a2aa4d08cdf9d3a0ce4d053159689a79a0adfb5e468d5ede60865386d64",
+      "srt_sha256": "b80c616ad59de68aef06729a42c570d242572dc33a6c9384527ca49cd14c2792",
+      "source_note": "字幕整理 · 时长据字幕末条估算",
+      "cues": 562,
+      "hanzi": 24931,
+      "chapters": [
+        {
+          "start": 0,
+          "label": "AIGC的应用场景",
+          "group": "ai",
+          "kind": "episode"
+        }
+      ],
+      "txt_sha256": "ea3ed4f9e9dccaf3845154fa436e4dd9c17f04c6677208c2ba9c4c65404744af",
+      "paragraphs": 181,
+      "upstream_blob": "ec174e25ee9b6fa36a6f74aac9614e022bb28edd",
+      "duration_basis": "srt"
+    },
+    {
+      "id": "66",
+      "title": "野生名号鉴定",
+      "label": "第66期 野生名号鉴定",
+      "date": "2023-06-10",
+      "duration": 7063,
+      "homepage": "https://wav.pub/e/WPDL_YWEaYvJTmZtJqNDTynKVyjZXhVnruQfvcXyQSqJghATgrYUwjGLFYXRwLs-9c",
+      "audio": "https://cdn2.wavpub.com/hosting.wavpub.cn/wp-content/uploads/sites/28/2023/06/pie-ep66.mp3",
+      "source_url": "https://github.com/joqk12345/Podcast-Subtitle/blob/c494fc162d12383adb4ee5c7e0a0b59468497acf/pie-srt/v2/pie-ep66.mp3.srt",
+      "original_sha256": "a12d5f529f6fc351c3824874bff9c9c76bc0e2e70d2afb6eb6b09155f2279b37",
+      "srt_sha256": "2704b9e3898b58de50f3c8ae71de246997ecfb677ec704f516c1aef095389f9c",
+      "source_note": "字幕整理 · 时长据字幕末条估算",
+      "cues": 629,
+      "hanzi": 32327,
+      "chapters": [
+        {
+          "start": 0,
+          "label": "野生名号鉴定",
+          "group": "society",
+          "kind": "episode"
+        }
+      ],
+      "txt_sha256": "dcbda124d26cb9df51ae84a3fcb48e044cd4e17b6a4737ec27e0f556cdc9f38e",
+      "paragraphs": 227,
+      "upstream_blob": "31ad90460670340abb5bf9bb732195bf692b5396",
+      "duration_basis": "srt"
+    },
+    {
+      "id": "67",
+      "title": "预防掉进数据陷阱",
+      "label": "第67期 预防掉进数据陷阱",
+      "date": "2023-06-18",
+      "duration": 5321,
+      "homepage": "https://wav.pub/e/WPDL_DgvwSKNdVmpYhVMfXaXATxQfVbvuevReVmsMMMvftSwpsyLPuWsmqqgFNP-84",
+      "audio": "https://cdn2.wavpub.com/hosting.wavpub.cn/wp-content/uploads/sites/28/2023/06/pie-ep67.mp3",
+      "source_url": "https://github.com/joqk12345/Podcast-Subtitle/blob/c494fc162d12383adb4ee5c7e0a0b59468497acf/pie-srt/v2/pie-ep67.mp3.srt",
+      "original_sha256": "fd00039b9cc930fb45d39f0da5490d2bcfe73a1efa5a4c45af6064125f301ccf",
+      "srt_sha256": "d643c03c13300001c2c1a0a9a3b23da86e1178bacb0853f6411612f317a571f1",
+      "source_note": "字幕整理 · 时长据字幕末条估算",
+      "cues": 548,
+      "hanzi": 24531,
+      "chapters": [
+        {
+          "start": 0,
+          "label": "预防掉进数据陷阱",
+          "group": "education",
+          "kind": "episode"
+        }
+      ],
+      "txt_sha256": "2dd1f8254143951d7ef93dadff26f20be6624bd27820083a0069983d34ea0920",
+      "paragraphs": 176,
+      "upstream_blob": "ac7ccf197bf2a835059387ef3318a88d8ec91b4d",
+      "duration_basis": "srt"
+    },
+    {
+      "id": "68",
+      "title": "编程语言与盗版",
+      "label": "第68期 编程语言与盗版",
+      "date": "2023-06-25",
+      "duration": 7005,
+      "homepage": "https://wav.pub/e/WPDL_pWRqvAakvVakEeRgvzBkYKUwtEWfWjmCKFLrGfkftwdQrwMwAnSnBGkYHZ-53",
+      "audio": "https://cdn2.wavpub.com/hosting.wavpub.cn/wp-content/uploads/sites/28/2023/06/pie-ep68.mp3",
+      "source_url": "https://github.com/joqk12345/Podcast-Subtitle/blob/c494fc162d12383adb4ee5c7e0a0b59468497acf/pie-srt/v2/pie-ep68.mp3.srt",
+      "original_sha256": "1e890d60d5bfd20e64b24361bf73089f590abc85034bb61e268e9745d5d90ac7",
+      "srt_sha256": "eb2d852f233ff5e5738d99f851b52ff3e2a4fd3320cc501324e2f0c265218651",
+      "source_note": "字幕整理 · 时长据字幕末条估算",
+      "cues": 537,
+      "hanzi": 32903,
+      "chapters": [
+        {
+          "start": 0,
+          "label": "编程语言与盗版",
+          "group": "software",
+          "kind": "episode"
+        }
+      ],
+      "txt_sha256": "1c0e1229be202466f93fd4e942b78263e6b15305b60a28af4ae2cda3a76b5582",
+      "paragraphs": 225,
+      "upstream_blob": "00076eff169d72e50964893bd42820a7ada7d2d9",
+      "duration_basis": "srt"
+    },
+    {
+      "id": "69",
+      "title": "工程思维与社群教育",
+      "label": "第69期 工程思维与社群教育",
+      "date": "2023-07-01",
+      "duration": 5496,
+      "homepage": "https://wav.pub/e/WPDL_pzCcCQSeUxfcWgyvmeWXpDNcSGNNtwSDVvZBjGQpNmWhEabbCtRALzMUvk-21",
+      "audio": "https://cdn2.wavpub.com/hosting.wavpub.cn/wp-content/uploads/sites/28/2023/07/pie-ep69.mp3",
+      "source_url": "https://github.com/joqk12345/Podcast-Subtitle/blob/c494fc162d12383adb4ee5c7e0a0b59468497acf/pie-srt/v2/pie-ep69.mp3.srt",
+      "original_sha256": "137997fcf0e1df6332d4312d108f0cad9cf42dd784ca514c7363ff54bc7cb079",
+      "srt_sha256": "1fb67d78ca645e979368c016111c35465201c00c23e040122b90e3cfdae6f302",
+      "source_note": "字幕整理 · 时长据字幕末条估算",
+      "cues": 418,
+      "hanzi": 24970,
+      "chapters": [
+        {
+          "start": 0,
+          "label": "工程思维与社群教育",
+          "group": "education",
+          "kind": "episode"
+        }
+      ],
+      "txt_sha256": "f9b6f3fac1a7b261808e05144114aeb0c56aa39c4ef0190f64bcb4ecfc5591a6",
+      "paragraphs": 185,
+      "upstream_blob": "25a24d3d70076a2fb8385a57e8932bf87908fa89",
+      "duration_basis": "srt"
+    },
+    {
+      "id": "70",
+      "title": "重新上路的互联网金融与高等教育",
+      "label": "第70期 重新上路的互联网金融与高等教育",
+      "date": "2023-07-09",
+      "duration": 5966,
+      "homepage": "https://wav.pub/e/WPDL_chdFXDedHAGsDmwECXXcqRudJAYzpzQxbnEdZXXpVrAFcBYUNkmQNryKBd-6a",
+      "audio": "https://cdn2.wavpub.com/hosting.wavpub.cn/wp-content/uploads/sites/28/2023/07/pie-ep70.mp3",
+      "source_url": "https://github.com/joqk12345/Podcast-Subtitle/blob/c494fc162d12383adb4ee5c7e0a0b59468497acf/pie-srt/v2/pie-ep70.mp3.srt",
+      "original_sha256": "15857612e60f8d4f0f5c761471fe03cc2d4563676e9d27d274e1be8e5790d480",
+      "srt_sha256": "8916650889edba00c9846593ed441deccf13778cc12ca17b58a05605cc6fe2c2",
+      "source_note": "字幕整理 · 时长据字幕末条估算",
+      "cues": 513,
+      "hanzi": 27791,
+      "chapters": [
+        {
+          "start": 0,
+          "label": "重新上路的互联网金融与高等教育",
+          "group": "business",
+          "kind": "episode"
+        }
+      ],
+      "txt_sha256": "65479c02eb374770bb6edbb72bcc2c3a8e8327c83bb0eb1304f3e5d7a183b30e",
+      "paragraphs": 196,
+      "upstream_blob": "37cd17a68259126bc1e5c6d9e426069a715523b3",
+      "duration_basis": "srt"
+    },
+    {
+      "id": "71",
+      "title": "读书会与颜宁之问",
+      "label": "第71期 读书会与颜宁之问",
+      "date": "2023-07-16",
+      "duration": 7006,
+      "homepage": "https://wav.pub/e/WPDL_mwvdHpXgLXVnaYbbRTsTXgrmyPNKLwANDXqXvbvDXTpjHNHkhddzfMEFSE-b0",
+      "audio": "https://cdn2.wavpub.com/hosting.wavpub.cn/wp-content/uploads/sites/28/2023/07/pie-ep71.mp3",
+      "source_url": "https://github.com/joqk12345/Podcast-Subtitle/blob/c494fc162d12383adb4ee5c7e0a0b59468497acf/pie-srt/v2/pie-ep71.mp3.srt",
+      "original_sha256": "47b3f458dab62290b46953ed70c511175c71de2c9f10ae35f70715239da41c9d",
+      "srt_sha256": "b84a74212d2ab8583bcf5d2f035be676f3c8e4e7ee108ffd855d4c8fda059792",
+      "source_note": "字幕整理 · 时长据字幕末条估算",
+      "cues": 540,
+      "hanzi": 30914,
+      "chapters": [
+        {
+          "start": 0,
+          "label": "读书会与颜宁之问",
+          "group": "education",
+          "kind": "episode"
+        }
+      ],
+      "txt_sha256": "73c63a73c581b9a54b84fd6bb62cee504056afc5d07e9544ca196e22893f693a",
+      "paragraphs": 214,
+      "upstream_blob": "96ee6f4fea659c49ee0f675e87e928dd1f45a7ae",
+      "duration_basis": "srt"
+    },
+    {
+      "id": "72",
+      "title": "有组织科研和数字化转型",
+      "label": "第72期 有组织科研和数字化转型",
+      "date": "2023-07-23",
+      "duration": 5588,
+      "homepage": "https://wav.pub/e/WPDL_yQHhGaEmTTRbBgANehNsEvGyPAapEuAYEcVEvbFUCQpYAvBvEcrYHWGVaP-d6",
+      "audio": "https://cdn2.wavpub.com/hosting.wavpub.cn/wp-content/uploads/sites/28/2023/07/pie-ep72.mp3",
+      "source_url": "https://github.com/joqk12345/Podcast-Subtitle/blob/c494fc162d12383adb4ee5c7e0a0b59468497acf/pie-srt/v2/pie-ep72.mp3.srt",
+      "original_sha256": "5da275ab84e0f01d315e94a9d6b8977339f79ad7e4e12831caa2c6f997e5a1d8",
+      "srt_sha256": "21b7e8caf38e48efb8d981fdd7fbdd2d71323e2728d933b3661df1113a42aa2b",
+      "source_note": "字幕整理 · 时长据字幕末条估算",
+      "cues": 480,
+      "hanzi": 25355,
+      "chapters": [
+        {
+          "start": 0,
+          "label": "有组织科研和数字化转型",
+          "group": "education",
+          "kind": "episode"
+        }
+      ],
+      "txt_sha256": "ee07bb9e104d358488f9ef8e5b58429eee373c18a1224247696055e1a1dc37cc",
+      "paragraphs": 177,
+      "upstream_blob": "b0ef09f65611c6c9635b3a6b9af757d13cdf2020",
+      "duration_basis": "srt"
+    },
+    {
+      "id": "73",
+      "title": "外星人与教育家",
+      "label": "第73期 外星人与教育家",
+      "date": "2023-07-30",
+      "duration": 5782,
+      "homepage": "https://wav.pub/e/WPDL_PGHdJYFxxHLtubagbGLSxxyzdhwzdSBusPZEcveTsCWTnSubwbpHQQLQWG-eb",
+      "audio": "https://cdn2.wavpub.com/hosting.wavpub.cn/wp-content/uploads/sites/28/2023/07/pie-ep73.mp3",
+      "source_url": "https://github.com/joqk12345/Podcast-Subtitle/blob/c494fc162d12383adb4ee5c7e0a0b59468497acf/pie-srt/v2/pie-ep73.mp3.srt",
+      "original_sha256": "dafb3266ced247bf48441afecb80ff29197f1d7e51229072eb64d6873e9ebe3e",
+      "srt_sha256": "4af7ec034cd51f2f0481d7893499e0b33e289e259c8c856afac03656a0637125",
+      "source_note": "字幕整理 · 时长据字幕末条估算",
+      "cues": 493,
+      "hanzi": 26672,
+      "chapters": [
+        {
+          "start": 0,
+          "label": "外星人与教育家",
+          "group": "education",
+          "kind": "episode"
+        }
+      ],
+      "txt_sha256": "b81d4ca90ccba5fe168d879868a47bcc2d0a0531ec2d5d028e4d08d40b98e1ad",
+      "paragraphs": 198,
+      "upstream_blob": "820cc680246ed8b0dd2c1942f9059e5d6f0c41b8",
+      "duration_basis": "srt"
+    },
+    {
+      "id": "74",
+      "title": "常温超导大事件的背后",
+      "label": "第74期 常温超导大事件的背后",
+      "date": "2023-08-06",
+      "duration": 6059,
+      "homepage": "https://wav.pub/e/WPDL_ZxEbsXzvDBMAxvYEuEwkCfBNHbWhCmanTBcYbpqqSTBuqcrGHpjsVEnvYr-a2",
+      "audio": "https://cdn2.wavpub.com/hosting.wavpub.cn/wp-content/uploads/sites/28/2023/08/pie-ep74.mp3",
+      "source_url": "https://github.com/joqk12345/Podcast-Subtitle/blob/c494fc162d12383adb4ee5c7e0a0b59468497acf/pie-srt/v2/pie-ep74.mp3.srt",
+      "original_sha256": "f5a1cb5f895e3234e2d73aa68142d44b9cd46f0b4f959b8e7880278ed4d7777c",
+      "srt_sha256": "1d69f973342ef91d2ced4b7ccf63badb44082bca3ecc9499e396080159636a78",
+      "source_note": "字幕整理 · 时长据字幕末条估算",
+      "cues": 377,
+      "hanzi": 27267,
+      "chapters": [
+        {
+          "start": 0,
+          "label": "常温超导大事件的背后",
+          "group": "engineering",
+          "kind": "episode"
+        }
+      ],
+      "txt_sha256": "18985124ac057541ab02f0e8539b1bd577e1e66afdf2e0b4ae787338df779d3a",
+      "paragraphs": 182,
+      "upstream_blob": "17876c08b0b5af1081601187cf070dd68a5bba86",
+      "duration_basis": "srt"
+    },
+    {
+      "id": "75",
+      "title": "科技媒体最好有点追求",
+      "label": "第75期 科技媒体最好有点追求",
+      "date": "2023-08-14",
+      "duration": 5805,
+      "homepage": "https://wav.pub/e/WPDL_zxsHEBKksAwxYPVxzrEgmzwFfsuNVDjJAbMqjbQtpxSGPLUnLZbVFcVNcg-2f",
+      "audio": "https://cdn2.wavpub.com/hosting.wavpub.cn/wp-content/uploads/sites/28/2023/08/pie-ep75.mp3",
+      "source_url": "https://github.com/joqk12345/Podcast-Subtitle/blob/c494fc162d12383adb4ee5c7e0a0b59468497acf/pie-srt/v2/pie-ep75.mp3.srt",
+      "original_sha256": "b4b9d570d57508a30658059e7002d1bb34ac152abb6ae680898d2e70ad32b78d",
+      "srt_sha256": "8330a802e64f8ab8f1ee71f8fbe9638915c836dd171fdffcc95a1cbb8abac0b0",
+      "source_note": "字幕整理 · 时长据字幕末条估算",
+      "cues": 746,
+      "hanzi": 25468,
+      "chapters": [
+        {
+          "start": 0,
+          "label": "科技媒体最好有点追求",
+          "group": "society",
+          "kind": "episode"
+        }
+      ],
+      "txt_sha256": "58fe4af996e62cdf82109a967dfbb8fd4a8ca777b5762016f8370ed0f626b0ad",
+      "paragraphs": 203,
+      "upstream_blob": "931fe345a0588b71e4b0d848e80997fb52f83a5d",
+      "duration_basis": "srt"
+    },
+    {
+      "id": "76",
+      "title": "行业毒瘤和毒瘤行业",
+      "label": "第76期 行业毒瘤和毒瘤行业",
+      "date": "2023-08-20",
+      "duration": 4967,
+      "homepage": "https://wav.pub/e/WPDL_wXHeVDhqzGgQmzhDPJXmbLMQnWTGjmLdhECZXjvnznVzArspupKAQUvWVP-85",
+      "audio": "https://cdn2.wavpub.com/hosting.wavpub.cn/wp-content/uploads/sites/28/2023/08/pie-ep76.mp3",
+      "source_url": "https://github.com/joqk12345/Podcast-Subtitle/blob/c494fc162d12383adb4ee5c7e0a0b59468497acf/pie-srt/v2/pie-ep76.mp3.srt",
+      "original_sha256": "5e3ba47a7768fe86c87a91c4934e5edc27991825f70f31403cb8ce62b6aae547",
+      "srt_sha256": "a238f790737e82d067907ec08f1b49b3ddf920a05a4cc0cf93d110ea22c937cb",
+      "source_note": "字幕整理 · 时长据字幕末条估算",
+      "cues": 378,
+      "hanzi": 22657,
+      "chapters": [
+        {
+          "start": 0,
+          "label": "行业毒瘤和毒瘤行业",
+          "group": "business",
+          "kind": "episode"
+        }
+      ],
+      "txt_sha256": "1042ba86739fbf8d0ccb4f349ad0d2623dc8be51a19e61581ebd75f5507a4805",
+      "paragraphs": 150,
+      "upstream_blob": "9aaf89c5d68a50e770fa56a0dbc942a401042dc8",
+      "duration_basis": "srt"
+    },
+    {
+      "id": "77",
+      "title": "关于真理和正义的战役",
+      "label": "第77期 关于真理和正义的战役",
+      "date": "2023-08-27",
+      "duration": 6645,
+      "homepage": "https://wav.pub/e/WPDL_EusetgNjxjyDnWrDbbFmjqKHbCkcxaNNBuPyJqhzSfDJcQyxZCdLAaCUuf-ff",
+      "audio": "https://cdn2.wavpub.com/hosting.wavpub.cn/wp-content/uploads/sites/28/2023/08/pie-ep77.mp3",
+      "source_url": "https://github.com/joqk12345/Podcast-Subtitle/blob/c494fc162d12383adb4ee5c7e0a0b59468497acf/pie-srt/v2/pie-ep77.mp3.srt",
+      "original_sha256": "3190b4b75ab525a85489cd38592582f48967ad763357d488932e51762b8c93b5",
+      "srt_sha256": "6f732d37f7802c5d5e1c4b836aad42638cf0b8cd046286c88bd59f49c3f00eb0",
+      "source_note": "字幕整理 · 时长据字幕末条估算",
+      "cues": 365,
+      "hanzi": 30786,
+      "chapters": [
+        {
+          "start": 0,
+          "label": "关于真理和正义的战役",
+          "group": "society",
+          "kind": "episode"
+        }
+      ],
+      "txt_sha256": "83c20dd1fcc5283b5501202871bce7a57e87f4d32513a0ef6f0fee035a37bcbd",
+      "paragraphs": 209,
+      "upstream_blob": "efb892ceeb8c4b3ff095b0c4fb5d18b2df251deb",
+      "duration_basis": "srt"
+    },
+    {
+      "id": "78",
+      "title": "华为的“偷袭”",
+      "label": "第78期 华为的“偷袭”",
+      "date": "2023-09-03",
+      "duration": 5686,
+      "homepage": "https://wav.pub/e/WPDL_pZbdHxVfsmCBfuPZdDpVeSvRMDXBQDrmqfefNaVqAsLLaAsmBkfDXMugrt-16",
+      "audio": "https://cdn2.wavpub.com/hosting.wavpub.cn/wp-content/uploads/sites/28/2023/09/pie-ep78.mp3",
+      "source_url": "https://github.com/joqk12345/Podcast-Subtitle/blob/c494fc162d12383adb4ee5c7e0a0b59468497acf/pie-srt/v2/pie-ep78.mp3.srt",
+      "original_sha256": "a946f2cfd1372c7966cfd6e5eecb2851552d97db09bfc1a0e08c2f774b35b64f",
+      "srt_sha256": "17501444f58fc898dfc6035a24ae2171f0cf47c6c51cffd069f44cd4513eb65b",
+      "source_note": "字幕整理 · 时长据字幕末条估算",
+      "cues": 531,
+      "hanzi": 25064,
+      "chapters": [
+        {
+          "start": 0,
+          "label": "华为的“偷袭”",
+          "group": "business",
+          "kind": "episode"
+        }
+      ],
+      "txt_sha256": "12423f707914c210cd6ce051ef154d132f9cf8da8da513a54b507e6bce78e715",
+      "paragraphs": 181,
+      "upstream_blob": "c9ae88bdde8c38f02fc0a757f08d223e73df9c81",
+      "duration_basis": "srt"
+    },
+    {
+      "id": "79",
+      "title": "教师节聊聊老师们的苦恼",
+      "label": "第79期 教师节聊聊老师们的苦恼",
+      "date": "2023-09-10",
+      "duration": 5496,
+      "homepage": "https://wav.pub/e/WPDL_dJeDsFsxhwEVCTcDVkbjnaEKATMHMFJaDQaHXBLnQTyrLbFXbCJAxLAUYB-27",
+      "audio": "https://cdn2.wavpub.com/hosting.wavpub.cn/wp-content/uploads/sites/28/2023/09/pie-ep79.mp3",
+      "source_url": "https://github.com/joqk12345/Podcast-Subtitle/blob/c494fc162d12383adb4ee5c7e0a0b59468497acf/pie-srt/v2/pie-ep79.mp3.srt",
+      "original_sha256": "63620977825b90b737802bce96963937064671e9f80991a673c054f90c4f4988",
+      "srt_sha256": "ab02049e54aa22a3cd340a98cd4fb43711bb0c6ebcd61ace075280e3358afaae",
+      "source_note": "字幕整理 · 时长据字幕末条估算",
+      "cues": 474,
+      "hanzi": 24440,
+      "chapters": [
+        {
+          "start": 0,
+          "label": "教师节聊聊老师们的苦恼",
+          "group": "education",
+          "kind": "episode"
+        }
+      ],
+      "txt_sha256": "b09ad726d60f5fc3301e792df65863bdf3b0e806c887c36b76d8ed6abafd13bb",
+      "paragraphs": 177,
+      "upstream_blob": "9ccaca44883c5d9a685170a2fd4597e7de5c39d0",
+      "duration_basis": "srt"
+    },
+    {
+      "id": "80",
+      "title": "数字教育的新探索",
+      "label": "第80期 数字教育的新探索",
+      "date": "2023-09-17",
+      "duration": 7295,
+      "homepage": "https://wav.pub/e/WPDL_mffWUehFyXQkuECdrraaheSEVCkCadWtsnaGAhTyFBAgjvkEFuaGhWgZQB-66",
+      "audio": "https://cdn2.wavpub.com/hosting.wavpub.cn/wp-content/uploads/sites/28/2023/09/pie-ep80.mp3",
+      "source_url": "https://github.com/joqk12345/Podcast-Subtitle/blob/c494fc162d12383adb4ee5c7e0a0b59468497acf/pie-srt/v2/pie-ep80.mp3.srt",
+      "original_sha256": "e9e7511eb696759b0a092b8a593c6fecb10ed214bbf918d94741558f0c59e4e2",
+      "srt_sha256": "43dfce69711a93ef9690e2001c006709d8296a1eadee361c1519098c0087a633",
+      "source_note": "字幕整理 · 时长据字幕末条估算",
+      "cues": 612,
+      "hanzi": 33911,
+      "chapters": [
+        {
+          "start": 0,
+          "label": "数字教育的新探索",
+          "group": "education",
+          "kind": "episode"
+        }
+      ],
+      "txt_sha256": "dc1ba21a8be6a3410b8a31430ea9abf92a7dda82a31f303fa6ae2cb07e54d274",
+      "paragraphs": 230,
+      "upstream_blob": "205a5ae786e74599cb54ace4b68cc52ec3f1399d",
+      "duration_basis": "srt"
+    },
+    {
+      "id": "81",
+      "title": "程序员的自我修养",
+      "label": "第81期 程序员的自我修养",
+      "date": "2023-09-25",
+      "duration": 5835,
+      "homepage": "https://wav.pub/e/WPDL_mcQZzaMEguFVyzznEfPdKXEzTytyrUjSqQMftUZBSpckqfSbMFYaZPysUk-94",
+      "audio": "https://cdn2.wavpub.com/hosting.wavpub.cn/wp-content/uploads/sites/28/2023/09/pie-ep81.mp3",
+      "source_url": "https://github.com/joqk12345/Podcast-Subtitle/blob/c494fc162d12383adb4ee5c7e0a0b59468497acf/pie-srt/v2/pie-ep81.mp3.srt",
+      "original_sha256": "48253802c4daa996304822d4cd74a330a6056590bc50f3029af9c21c022970e8",
+      "srt_sha256": "fa9eebe31bc0a55244f6bd0f85531e3b0034ca278d33f2939ca4cdee6d770583",
+      "source_note": "字幕整理 · 时长据字幕末条估算",
+      "cues": 435,
+      "hanzi": 26564,
+      "chapters": [
+        {
+          "start": 0,
+          "label": "程序员的自我修养",
+          "group": "software",
+          "kind": "episode"
+        }
+      ],
+      "txt_sha256": "fe67f39f0c356057e3dd09929c6c5da978c9e319bf5b89d3b2bb211c5fc7a301",
+      "paragraphs": 186,
+      "upstream_blob": "2923c8eb4591cc6208b41c2488f5c07621dee44d",
+      "duration_basis": "srt"
+    },
+    {
+      "id": "82",
+      "title": "你穿越了吗",
+      "label": "第82期 你穿越了吗",
+      "date": "2023-09-30",
+      "duration": 5533,
+      "homepage": "https://wav.pub/e/WPDL_bvyVmqDWKXvcbNCuuXaqwzCEbBeKWkxgrVMJnYaFKKKYcKDQyLUUkbgPbh-b2",
+      "audio": "https://cdn2.wavpub.com/hosting.wavpub.cn/wp-content/uploads/sites/28/2023/09/pie-ep82.mp3",
+      "source_url": "https://github.com/joqk12345/Podcast-Subtitle/blob/c494fc162d12383adb4ee5c7e0a0b59468497acf/pie-srt/v2/pie-ep82.mp3.srt",
+      "original_sha256": "bc06c0e4daea468edb7b24efb08e174bff14935ef05f0bfd7d17577afd0aa181",
+      "srt_sha256": "d0bb8c975e8d7e78fd3759c3d778b8eab2ff00366b072b77e8df672b67f5b1d5",
+      "source_note": "字幕整理 · 时长据字幕末条估算",
+      "cues": 544,
+      "hanzi": 25908,
+      "chapters": [
+        {
+          "start": 0,
+          "label": "你穿越了吗",
+          "group": "culture",
+          "kind": "episode"
+        }
+      ],
+      "txt_sha256": "936f3a16cd53db4d2d02a6fa823ec618f3316052e8f2e44524badbaa1a39d959",
+      "paragraphs": 182,
+      "upstream_blob": "300aa8f568e774549b9e46697e92adfb7a4f85a8",
+      "duration_basis": "srt"
+    },
+    {
+      "id": "83",
+      "title": "双节吃瓜会",
+      "label": "第83期 双节吃瓜会",
+      "date": "2023-10-07",
+      "duration": 5168,
+      "homepage": "https://wav.pub/e/WPDL_rQkkzqWWnQrUufvbHcBqCqqneHncCGjXesdASdBnKuvLXAskrUKjUXuCUV-8a",
+      "audio": "https://cdn2.wavpub.com/hosting.wavpub.cn/wp-content/uploads/sites/28/2023/10/pie-ep83.mp3",
+      "source_url": "https://github.com/joqk12345/Podcast-Subtitle/blob/c494fc162d12383adb4ee5c7e0a0b59468497acf/pie-srt/v2/pie-ep83.mp3.srt",
+      "original_sha256": "350a35faf8e9e04a5739619469c389c1dca7ba862c3f53d6c1f71d4e0f248170",
+      "srt_sha256": "4f0064fc2dd84ab24d054b1a97752309256eba8017dc5fbd790f9b3b2e31982c",
+      "source_note": "字幕整理 · 时长据字幕末条估算",
+      "cues": 393,
+      "hanzi": 24167,
+      "chapters": [
+        {
+          "start": 0,
+          "label": "双节吃瓜会",
+          "group": "society",
+          "kind": "episode"
+        }
+      ],
+      "txt_sha256": "9155effabc5b8b4571c56f98f062fa10425929173a7753bffe9ae83261c607fc",
+      "paragraphs": 169,
+      "upstream_blob": "a226c06093dfc91bfb56cad09a459609eb0150cf",
+      "duration_basis": "srt"
+    },
+    {
+      "id": "84",
+      "title": "愿世界和平",
+      "label": "第84期 愿世界和平",
+      "date": "2023-10-15",
+      "duration": 8100,
+      "homepage": "https://wav.pub/e/WPDL_SZbhvysmshTcFTBMZmXgrZTMYRBxmSGhYFXTsLsjLRnbdhkQsrAYwALxhC-80",
+      "audio": "https://cdn2.wavpub.com/hosting.wavpub.cn/wp-content/uploads/sites/28/2023/10/pie-ep84.mp3",
+      "source_url": "https://github.com/joqk12345/Podcast-Subtitle/blob/c494fc162d12383adb4ee5c7e0a0b59468497acf/pie-srt/v2/pie-ep84.mp3.srt",
+      "original_sha256": "80d437b8bee2ed807309527b0ba4fe41001340612ca0a3bcbd9a089baf994ea6",
+      "srt_sha256": "feb12a23f2eb75ba6b54461d5f886fe858b9801f442441c92c01341f31cc5e6c",
+      "source_note": "字幕整理 · 时长据字幕末条估算",
+      "cues": 824,
+      "hanzi": 37574,
+      "chapters": [
+        {
+          "start": 0,
+          "label": "愿世界和平",
+          "group": "world",
+          "kind": "episode"
+        }
+      ],
+      "txt_sha256": "757d7050a4edb98304f24276f2d627b355b00b800cead9409a0cb80a581e4f78",
+      "paragraphs": 272,
+      "upstream_blob": "e50352bd488cbd06538fe1fb54e66280aa5154ed",
+      "duration_basis": "srt"
+    },
+    {
+      "id": "85",
+      "title": "更多选择更多快乐",
+      "label": "第85期 更多选择更多快乐",
+      "date": "2023-10-22",
+      "duration": 5477,
+      "homepage": "https://wav.pub/e/WPDL_nzyxmUAtgUxTJcNfskaMMrXQCjJUndxscdVztszUtpBcUnEVjNcqEytgHE-ca",
+      "audio": "https://cdn2.wavpub.com/hosting.wavpub.cn/wp-content/uploads/sites/28/2023/10/pie-ep85.mp3",
+      "source_url": "https://github.com/joqk12345/Podcast-Subtitle/blob/c494fc162d12383adb4ee5c7e0a0b59468497acf/pie-srt/v2/pie-ep85.mp3.srt",
+      "original_sha256": "b4ebdd5f460b00712e6a3a7fbacd0988af380b46849d4cad1b0e3b2905403e67",
+      "srt_sha256": "7731e2ffc6e01e6e15577457b2b74f0cb7bb846e883b5825c1a7ba64b4ee2d89",
+      "source_note": "字幕整理 · 时长据字幕末条估算",
+      "cues": 486,
+      "hanzi": 24765,
+      "chapters": [
+        {
+          "start": 0,
+          "label": "更多选择更多快乐",
+          "group": "business",
+          "kind": "episode"
+        }
+      ],
+      "txt_sha256": "c0894984727f3246bff92c698466e768628c627c549066df7d43e59feba95240",
+      "paragraphs": 173,
+      "upstream_blob": "86936c2622269c1fa861fc3afe706c45e315e493",
+      "duration_basis": "srt"
+    },
+    {
+      "id": "86",
+      "title": "庄与王的年末大会乱弹",
+      "label": "第86期 庄与王的年末大会乱弹",
+      "date": "2023-10-30",
+      "duration": 5700,
+      "homepage": "https://wav.pub/e/WPDL_GHWFYwXfeCGGAJZMVDwYuYsAdFdbhsDGKPggTaqxVwNkWkNQeDwbddJBUx-4b",
+      "audio": "https://cdn2.wavpub.com/hosting.wavpub.cn/wp-content/uploads/sites/28/2023/10/pie-ep86.mp3",
+      "source_url": "https://github.com/joqk12345/Podcast-Subtitle/blob/c494fc162d12383adb4ee5c7e0a0b59468497acf/pie-srt/v2/pie-ep86.mp3.srt",
+      "original_sha256": "66e12a38ac33b57e1beb1bad4d0d7fa33398b81b2ff3dee469fda1fe9fab4888",
+      "srt_sha256": "e02e72aa88c538e404947bbb925a5c7995165fb76a2f1f07761880117c3b1556",
+      "source_note": "字幕整理 · 时长据字幕末条估算",
+      "cues": 632,
+      "hanzi": 26063,
+      "chapters": [
+        {
+          "start": 0,
+          "label": "庄与王的年末大会乱弹",
+          "group": "software",
+          "kind": "episode"
+        }
+      ],
+      "txt_sha256": "13d7060fe4b4d582c7efae82fa192955dc8c099082dee64e58b2accc954ad72c",
+      "paragraphs": 181,
+      "upstream_blob": "465677736b697c990e66cf72f2555f731216d4cd",
+      "duration_basis": "srt"
+    },
+    {
+      "id": "87",
+      "title": "集中吐槽热门文章",
+      "label": "第87期 集中吐槽热门文章",
+      "date": "2023-11-05",
+      "duration": 5973,
+      "homepage": "https://wav.pub/e/WPDL_nQSCkhbzKytGdprSKmVTzqTEwMNVCxYzHELegMDJXKDsgcbTNYtSLwaRky-57",
+      "audio": "https://cdn2.wavpub.com/hosting.wavpub.cn/wp-content/uploads/sites/28/2023/11/pie-ep87.mp3",
+      "source_url": "https://github.com/joqk12345/Podcast-Subtitle/blob/c494fc162d12383adb4ee5c7e0a0b59468497acf/pie-srt/v2/pie-ep87.mp3.srt",
+      "original_sha256": "1372030f19714e6158a35b88c03036546be1369d04f2a348f95715b5a6e8cafa",
+      "srt_sha256": "0efc02d82ca0feacd6da64e8fe615a1409b9e21a65037d9a8a7f6104e743b49d",
+      "source_note": "字幕整理 · 时长据字幕末条估算",
+      "cues": 655,
+      "hanzi": 27443,
+      "chapters": [
+        {
+          "start": 0,
+          "label": "集中吐槽热门文章",
+          "group": "society",
+          "kind": "episode"
+        }
+      ],
+      "txt_sha256": "00a11c95f06a0e0e6037dd8204ff99a02e121750530bcd365924895c72b95e0e",
+      "paragraphs": 193,
+      "upstream_blob": "8455688ab9b17a0b86b89b560acd3d880dcbaf12",
+      "duration_basis": "srt"
+    },
+    {
+      "id": "88",
+      "title": "技术人活该发不了财",
+      "label": "第88期 技术人活该发不了财",
+      "date": "2023-11-12",
+      "duration": 6056,
+      "homepage": "https://wav.pub/e/WPDL_ppaCSbsKWzdsTkpBzSbSNsawrskqXUpYcTsrrCPZdzqhzTHagEhxLYLJKj-8a",
+      "audio": "https://cdn2.wavpub.com/hosting.wavpub.cn/wp-content/uploads/sites/28/2023/11/pie-ep88.mp3",
+      "source_url": "https://github.com/joqk12345/Podcast-Subtitle/blob/c494fc162d12383adb4ee5c7e0a0b59468497acf/pie-srt/v2/pie-ep88.mp3.srt",
+      "original_sha256": "57b12df62baca6b8ebe73ebaccb3610980d982b6bc378d7b0c9f53c2d2ed8a0b",
+      "srt_sha256": "93ad71ca7544798e7f1154cf9268a9af00982e6858d2fcc76110de84c97bac33",
+      "source_note": "字幕整理 · 时长据字幕末条估算",
+      "cues": 467,
+      "hanzi": 27928,
+      "chapters": [
+        {
+          "start": 0,
+          "label": "技术人活该发不了财",
+          "group": "business",
+          "kind": "episode"
+        }
+      ],
+      "txt_sha256": "0a2875273ec7d1fc3b821c8fb8f273c456fe5bcdad9562483c2267b94464a904",
+      "paragraphs": 189,
+      "upstream_blob": "438a87d04e8745fe7f3f6aebe1f51b3e6fef81f9",
+      "duration_basis": "srt"
+    },
+    {
+      "id": "89",
+      "title": "基础在民间，未来在青年",
+      "label": "第89期 基础在民间，未来在青年",
+      "date": "2023-11-18",
+      "duration": 5659,
+      "homepage": "https://wav.pub/e/WPDL_zWsngknyYbEBsrvKhHQyaJLvFMVGwDZbvXAREfTkRQNyXGdYxnwEsLdScW-57",
+      "audio": "https://cdn2.wavpub.com/hosting.wavpub.cn/wp-content/uploads/sites/28/2023/11/pie-ep89.mp3",
+      "source_url": "https://github.com/joqk12345/Podcast-Subtitle/blob/c494fc162d12383adb4ee5c7e0a0b59468497acf/pie-srt/v2/pie-ep89.mp3.srt",
+      "original_sha256": "207d547824eb2c4b73964d1cbe8610d1a822e64b7d1dda8d54f9a13a1f9dfa8f",
+      "srt_sha256": "31f5425fb6ca873d7f4374b09f6ac9a06b76e3362adb57c4102d3d6724b3326f",
+      "source_note": "字幕整理 · 时长据字幕末条估算",
+      "cues": 510,
+      "hanzi": 25424,
+      "chapters": [
+        {
+          "start": 0,
+          "label": "基础在民间，未来在青年",
+          "group": "education",
+          "kind": "episode"
+        }
+      ],
+      "txt_sha256": "04c505801d05b30cbaec738b786f2cb47b52472ac53ec35a76ab449b31959a16",
+      "paragraphs": 189,
+      "upstream_blob": "194e6d85fe8f84255927390d6a49fd4503398ee4",
+      "duration_basis": "srt"
+    },
+    {
+      "id": "90",
+      "title": "忍不住要阴谋论啦",
+      "label": "第90期 忍不住要阴谋论啦",
+      "date": "2023-11-26",
+      "duration": 5581,
+      "homepage": "https://wav.pub/e/WPDL_KGRPTPkyppVvzEuKEtkHvsvGyZBtVkakfpkevVSUmkFjzGCQBqWjfnhDrM-85",
+      "audio": "https://cdn2.wavpub.com/hosting.wavpub.cn/wp-content/uploads/sites/28/2023/11/pie-ep90.mp3",
+      "source_url": "https://github.com/joqk12345/Podcast-Subtitle/blob/c494fc162d12383adb4ee5c7e0a0b59468497acf/pie-srt/v2/pie-ep90.mp3.srt",
+      "original_sha256": "895b0a98350b7cb133fef3da3106c33054e037c73d3c7354d3ef4b532d81f0be",
+      "srt_sha256": "8c22d174e82ad194713c4a2f31f282d0a850df5f87c97119ede19e307982f8b2",
+      "source_note": "字幕整理 · 时长据字幕末条估算",
+      "cues": 552,
+      "hanzi": 25129,
+      "chapters": [
+        {
+          "start": 0,
+          "label": "忍不住要阴谋论啦",
+          "group": "society",
+          "kind": "episode"
+        }
+      ],
+      "txt_sha256": "2b3a4aee100e56013b7b2d52848dd6061059422b24eb0d6205ac8caa5723bf0d",
+      "paragraphs": 185,
+      "upstream_blob": "3552c88fc5df1cf79531b29032071a14bbdf2f67",
+      "duration_basis": "srt"
+    },
+    {
+      "id": "91",
+      "title": "AI能解决自己的法律问题吗",
+      "label": "第91期 AI能解决自己的法律问题吗",
+      "date": "2023-12-02",
+      "duration": 7196,
+      "homepage": "https://wav.pub/e/WPDL_qRFUMckyCBxEjzwWNfChefRLBujddEWuppxWkzGYJmeykPULLcnUjfPKHN-c0",
+      "audio": "https://cdn2.wavpub.com/hosting.wavpub.cn/wp-content/uploads/sites/28/2023/12/pie-ep91.mp3",
+      "source_url": "https://github.com/joqk12345/Podcast-Subtitle/blob/c494fc162d12383adb4ee5c7e0a0b59468497acf/pie-srt/v2/pie-ep91.mp3.srt",
+      "original_sha256": "f9bab88a608427371489b31207a88cb076500fabf93c7de531907604a7923919",
+      "srt_sha256": "01815d0a3f0643ca5411da9800a6373cb384473f67dce409d40ab64bbb9ffe14",
+      "source_note": "字幕整理 · 时长据字幕末条估算",
+      "cues": 644,
+      "hanzi": 33144,
+      "chapters": [
+        {
+          "start": 0,
+          "label": "AI能解决自己的法律问题吗",
+          "group": "ai",
+          "kind": "episode"
+        }
+      ],
+      "txt_sha256": "d1503ee0fe70fb4ff0294dc738b12cbe0dc34e1b63652947907816c5957a0704",
+      "paragraphs": 244,
+      "upstream_blob": "f619a7a4a40807f8ac6706f7962ba046f2c103a0",
+      "duration_basis": "srt"
+    },
+    {
+      "id": "92",
+      "title": "啥是有技术含量的假唱",
+      "label": "第92期 啥是有技术含量的假唱",
+      "date": "2023-12-09",
+      "duration": 7764,
+      "homepage": "https://wav.pub/e/WPDL_rXAHcCdakgkrCvSQSKazmFtkVkHDvPGuLmufxcSVqpsScUPsXaygxSHEQU-b4",
+      "audio": "https://cdn2.wavpub.com/hosting.wavpub.cn/wp-content/uploads/sites/28/2023/12/pie-ep92.mp3",
+      "source_url": "https://github.com/joqk12345/Podcast-Subtitle/blob/c494fc162d12383adb4ee5c7e0a0b59468497acf/pie-srt/v2/pie-ep92.mp3.srt",
+      "original_sha256": "af209cfe966195b37f781e0ab217fce53ce2794bd13c7197072f065e648a15ce",
+      "srt_sha256": "e9ea81d7c90ec80cc22708dbf921a6724201700b1f02cb4c100ef87fa4270eb9",
+      "source_note": "字幕整理 · 时长据字幕末条估算",
+      "cues": 645,
+      "hanzi": 35087,
+      "chapters": [
+        {
+          "start": 0,
+          "label": "啥是有技术含量的假唱",
+          "group": "culture",
+          "kind": "episode"
+        }
+      ],
+      "txt_sha256": "be01ea3ff1dc3c830403dd47307f94e185a5ddd042a27352dabf7624be2ca916",
+      "paragraphs": 255,
+      "upstream_blob": "1da406e3003118130eae86de74c543c40d54a28c",
+      "duration_basis": "srt"
+    },
+    {
+      "id": "93",
+      "title": "平台与网红",
+      "label": "第93期 平台与网红",
+      "date": "2023-12-17",
+      "duration": 4928,
+      "homepage": "https://wav.pub/e/WPDL_gcMYdUFdUHXBTmbZEDPvUeMANvzqyaeTMTRYnAHVnGfgRYZuzPwRuVVXcf-ae",
+      "audio": "https://cdn2.wavpub.com/hosting.wavpub.cn/wp-content/uploads/sites/28/2023/12/pie-ep93.mp3",
+      "source_url": "https://github.com/joqk12345/Podcast-Subtitle/blob/c494fc162d12383adb4ee5c7e0a0b59468497acf/pie-srt/v2/pie-ep93.mp3.srt",
+      "original_sha256": "71e1375cfba1ce9965f8c3602d17aed0f67171c3aa3d7ac084fea6e58b9d4ffb",
+      "srt_sha256": "94843b1e1473556ec0ca70c4a88c4fc16ce3bc830ec060b250b96646f55f2404",
+      "source_note": "字幕整理 · 时长据字幕末条估算",
+      "cues": 494,
+      "hanzi": 22744,
+      "chapters": [
+        {
+          "start": 0,
+          "label": "平台与网红",
+          "group": "society",
+          "kind": "episode"
+        }
+      ],
+      "txt_sha256": "be316dae7728b465d73c521c7f04c3a17c818f27c6cb298c2107d4230fea92da",
+      "paragraphs": 163,
+      "upstream_blob": "533e65e8a1d057e5192743243f568c7e35fbab95",
+      "duration_basis": "srt"
+    },
+    {
+      "id": "94",
+      "title": "文科很有用但是",
+      "label": "第94期 文科很有用但是",
+      "date": "2023-12-24",
+      "duration": 6803,
+      "homepage": "https://wav.pub/e/WPDL_kWcSYQnuufUnEeJdZWFtfvHLKcZkRYcpGjeWYUJeCsSHdzsrqWbaDbRZNq-84",
+      "audio": "https://cdn2.wavpub.com/hosting.wavpub.cn/wp-content/uploads/sites/28/2023/12/pie-ep94.mp3",
+      "source_url": "https://github.com/joqk12345/Podcast-Subtitle/blob/c494fc162d12383adb4ee5c7e0a0b59468497acf/pie-srt/v2/pie-ep94.mp3.srt",
+      "original_sha256": "e22f2ed3f3b053ed6b59d848332a97629b76a89a84f9e7999fa50a16b4878ee4",
+      "srt_sha256": "a766cacd76eac713cb9c41856600645d778c0e9efa4bf2daba8c7002e6007860",
+      "source_note": "字幕整理 · 时长据字幕末条估算",
+      "cues": 632,
+      "hanzi": 31714,
+      "chapters": [
+        {
+          "start": 0,
+          "label": "文科很有用但是",
+          "group": "education",
+          "kind": "episode"
+        }
+      ],
+      "txt_sha256": "8eded2f94a3500d72e32333c5cc199e9f3dbc1a5024ac9aa560f594ead239234",
+      "paragraphs": 227,
+      "upstream_blob": "5e06353260b2864f582c9390ee78ecabd8f34fb6",
+      "duration_basis": "srt"
+    },
+    {
+      "id": "95",
+      "title": "你好2024",
+      "label": "第95期 你好2024",
+      "date": "2023-12-31",
+      "duration": 7134,
+      "homepage": "https://wav.pub/e/WPDL_TtPRcekMyBzGKSrrUjgPmPSRekHrKrfTpyQGeuNukSDRGSUmnyTRMrdsUE-f5",
+      "audio": "https://cdn2.wavpub.com/hosting.wavpub.cn/wp-content/uploads/sites/28/2023/12/pie-ep95.mp3",
+      "source_url": "https://github.com/joqk12345/Podcast-Subtitle/blob/c494fc162d12383adb4ee5c7e0a0b59468497acf/pie-srt/v2/pie-ep95.mp3.srt",
+      "original_sha256": "e4efad7ca8e3c7c1102d6b13aeeda62a95978e333992adf6a2a775e213a742a8",
+      "srt_sha256": "2053f43bb8e465c92b96ad166ab6d0f417751ea7c76ab7553197818fbf118af3",
+      "source_note": "字幕整理 · 时长据字幕末条估算",
+      "cues": 581,
+      "hanzi": 32700,
+      "chapters": [
+        {
+          "start": 0,
+          "label": "你好2024",
+          "group": "society",
+          "kind": "episode"
+        }
+      ],
+      "txt_sha256": "3c75d67b46464d5229843d34526687ae55fa34cd792c13f283038dd8e923f28c",
+      "paragraphs": 235,
+      "upstream_blob": "cb705a36165c82dfc99b1b4b648b061e505cfb65",
+      "duration_basis": "srt"
+    }
+  ]
+}

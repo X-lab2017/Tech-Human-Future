@@ -1,6 +1,26 @@
-# 从哪儿来的，怎样核对
+# 节目单与资料来源
 
-[回到节目首页](../README.md)　·　[2026 年节目单](../transcripts/2026/README.md)　·　[2026 年数据](2026.json)
+[回到听众首页](../README.md)　·　[校审记录](../review/README.md)　·　[原始字幕](../originals)
+
+## 从 2022 年 2 月 28 日开始
+
+[声湃节目单](https://wav.pub/p/pie)的标题和日期用于归年，文稿中的时间均相对当期起点。早期音频链接来自上游导航，个别旧地址可能失效，可改用各期的节目页。原始字幕全部保留，未镜像节目音频。
+
+| 年度 | 文稿与原音 | 原始字幕 | 整理字幕 | 结构化目录 |
+|---|---|---|---|---|
+| 2022 | [节目单](../transcripts/2022/README.md) | [原件](../originals/2022) | [整理版](../subtitles/2022) | [JSON](2022.json) |
+| 2023 | [节目单](../transcripts/2023/README.md) | [原件](../originals/2023) | [整理版](../subtitles/2023) | [JSON](2023.json) |
+| 2024 | [节目单](../transcripts/2024/README.md) | [原件](../originals/2024) | [整理版](../subtitles/2024) | [JSON](2024.json) |
+| 2025 | [节目单](../transcripts/2025/README.md) | [原件](../originals/2025) | [整理版](../subtitles/2025) | [JSON](2025.json) |
+| 2026 | [节目单](../transcripts/2026/README.md) | [原件](../originals/2026) | [整理版](../subtitles/2026) | [JSON](2026.json) |
+
+### 2022 至 2025 年
+
+这四年的 208 期来自 [joqk12345 / Podcast-Subtitle 固定版本](https://github.com/joqk12345/Podcast-Subtitle/tree/c494fc162d12383adb4ee5c7e0a0b59468497acf)。每条记录保留来源 URL、Git 对象标识、原件及整理版的校验摘要。逐期核对了声湃的[节目单](https://wav.pub/p/pie?page=3)、[上游节目总表](https://github.com/joqk12345/Podcast-Subtitle/blob/c494fc162d12383adb4ee5c7e0a0b59468497acf/pie-srt/PIE节目总表.csv)和[字幕导航](https://github.com/joqk12345/Podcast-Subtitle/blob/c494fc162d12383adb4ee5c7e0a0b59468497acf/pie-podcast-nav-v2.md)。
+
+- 第 104 期的旧标题少了“期”字。第 121 期源文件有两层 .srt 后缀。第 155、156 期位于 pie-srt 根目录。归档使用实际存在的文件。
+- 第 188 期未列入新版导航，但[字幕文件](https://github.com/joqk12345/Podcast-Subtitle/blob/c494fc162d12383adb4ee5c7e0a0b59468497acf/pie-srt/v2/pie-ep188.mp3.srt)仍在，音频地址从[旧索引](https://github.com/joqk12345/Podcast-Subtitle/blob/f665f700310189a110c1238d4df35d7e53b9703a/pie-podcast-nav-v2.md)核回。
+- 早期各期按主标题提供整期入口，带 `kind: episode` 标记。时长依据字幕末条估算。9 个[荐书文件](../books/README.md)保留在单独目录，未虚拟出 9 个新节目。
 
 ### 2026 年归档
 
