@@ -1,0 +1,3457 @@
+{
+  "year": 2026,
+  "show": "后互联网时代的乱弹",
+  "rss": "https://proxy.wavpub.com/pie.xml",
+  "zone": "Asia/Shanghai",
+  "groups": {
+    "ai": "人工智能与算力",
+    "software": "软件工程与开源",
+    "education": "教育与科研",
+    "business": "企业与产业",
+    "engineering": "科学与工程",
+    "society": "网络与社会",
+    "world": "国际关系与公共政策",
+    "culture": "文化与生活"
+  },
+  "episodes": [
+    {
+      "id": "196",
+      "title": "AI编程学来了",
+      "label": "第196期 AI编程学来了",
+      "date": "2026-01-04",
+      "duration": 6005,
+      "homepage": "https://wav.pub/e/WPDL_jRVZfFnYseCbwnsvaeDteABaVWnSKRpGjQyzMhkNKFzkpmUGUPrrzhauKE-63",
+      "audio": "https://tk.wavpub.com/WPDL_jRVZfFnYseCbwnsvaeDteABaVWnSKRpGjQyzMhkNKFzkpmUGUPrrzhauKE-63.mp3",
+      "source_url": "https://github.com/joqk12345/Podcast-Subtitle/blob/c494fc162d12383adb4ee5c7e0a0b59468497acf/pie-srt/v2/pie-ep196.mp3.srt",
+      "original_sha256": "7ddff34e63ec0fa55c6a49eba51c974a31838195e3cd121420b1e257912d6d23",
+      "txt_sha256": "7adf449cc14815b29f5925725413ecf442bdc0bf84085f90dc0f63c22f0d1ddf",
+      "srt_sha256": "aaabee856d36bd98044e47d77cad36438a77ef04a5811d3b12f99687a84536c2",
+      "audio_sha256": null,
+      "paragraphs": 225,
+      "cues": 2057,
+      "hanzi": 24945,
+      "chapters": [
+        {
+          "start": 1,
+          "label": "委内瑞拉突发新闻",
+          "group": "world"
+        },
+        {
+          "start": 415,
+          "label": "Meta 与 Manus",
+          "group": "business"
+        },
+        {
+          "start": 1381,
+          "label": "USB-C 接口之争",
+          "group": "engineering"
+        },
+        {
+          "start": 1962,
+          "label": "围岛军演",
+          "group": "world"
+        },
+        {
+          "start": 2616,
+          "label": "年度科技产品",
+          "group": "engineering"
+        },
+        {
+          "start": 3550,
+          "label": "用 AI 写程序",
+          "group": "ai"
+        },
+        {
+          "start": 4142,
+          "label": "模型出错怎么办",
+          "group": "software"
+        },
+        {
+          "start": 4930,
+          "label": "代码审查",
+          "group": "software"
+        },
+        {
+          "start": 5480,
+          "label": "编程成本与社区",
+          "group": "software"
+        }
+      ]
+    },
+    {
+      "id": "197",
+      "title": "力量的正道",
+      "label": "第197期 力量的正道",
+      "date": "2026-01-11",
+      "duration": 5251,
+      "homepage": "https://wav.pub/e/WPDL_TzYeCQtdNKAkPpAXqssTyKUrvUREAyNqLnLeHpHHHtzQZUUqSArsMUJDkQ-e2",
+      "audio": "https://tk.wavpub.com/WPDL_TzYeCQtdNKAkPpAXqssTyKUrvUREAyNqLnLeHpHHHtzQZUUqSArsMUJDkQ-e2.mp3",
+      "source_url": "https://github.com/joqk12345/Podcast-Subtitle/blob/c494fc162d12383adb4ee5c7e0a0b59468497acf/pie-srt/v2/pie-ep197.mp3.srt",
+      "original_sha256": "73aeaed0e446ae163f5508342ed167c06d7545f168eb0e540b706f43fdbba039",
+      "txt_sha256": "43e5c68cf3c93e1889bb05a2da413b2082a9a068ca0be42a1108a12a4ca052ec",
+      "srt_sha256": "d87da17b328b9cbdea36da9e0906bd1c34821d2e91ff2583851fc114adac0e1c",
+      "audio_sha256": null,
+      "paragraphs": 198,
+      "cues": 1980,
+      "hanzi": 23261,
+      "chapters": [
+        {
+          "start": 1,
+          "label": "对日出口管制",
+          "group": "world"
+        },
+        {
+          "start": 541,
+          "label": "日本的回应",
+          "group": "world"
+        },
+        {
+          "start": 809,
+          "label": "考场里的智能眼镜",
+          "group": "education"
+        },
+        {
+          "start": 1437,
+          "label": "跨国并购审查",
+          "group": "business"
+        },
+        {
+          "start": 1950,
+          "label": "两家模型公司上市",
+          "group": "business"
+        },
+        {
+          "start": 2392,
+          "label": "中美开源模型",
+          "group": "ai"
+        },
+        {
+          "start": 2928,
+          "label": "国际干预回顾",
+          "group": "world"
+        },
+        {
+          "start": 3875,
+          "label": "力量的运用",
+          "group": "society"
+        },
+        {
+          "start": 4145,
+          "label": "“斩杀线”一词",
+          "group": "society"
+        }
+      ]
+    },
+    {
+      "id": "198",
+      "title": "研发都是冒险历程",
+      "label": "第198期 研发都是冒险历程",
+      "date": "2026-01-18",
+      "duration": 7411,
+      "homepage": "https://wav.pub/e/WPDL_wbkMSVxbNxhcPJuVQGRwxpDPjNvyGrLVwVpbWsqUrDeMqmUfczjhnSKfwa-99",
+      "audio": "https://tk.wavpub.com/WPDL_wbkMSVxbNxhcPJuVQGRwxpDPjNvyGrLVwVpbWsqUrDeMqmUfczjhnSKfwa-99.mp3",
+      "source_url": "https://github.com/joqk12345/Podcast-Subtitle/blob/c494fc162d12383adb4ee5c7e0a0b59468497acf/pie-srt/v2/pie-ep198.mp3.srt",
+      "original_sha256": "2809facb9178a1f9143cd87b64f8a2266eda1e84aa58ff71bdd18f01eed14253",
+      "txt_sha256": "ae1609c9646c5d68c3f30f6b58fbca3acf41239c406ed94de10f9a71bfe90440",
+      "srt_sha256": "c72a7784f40d1dc7692f288d4ded27e03e67f93fa5ed3c9944560df1d20b4503",
+      "audio_sha256": null,
+      "paragraphs": 278,
+      "cues": 2617,
+      "hanzi": 30018,
+      "chapters": [
+        {
+          "start": 1,
+          "label": "纪念聂卫平",
+          "group": "culture"
+        },
+        {
+          "start": 1554,
+          "label": "网络热点与加方来访",
+          "group": "society"
+        },
+        {
+          "start": 2095,
+          "label": "AI 产品的责任",
+          "group": "ai"
+        },
+        {
+          "start": 2892,
+          "label": "开发工具与技能",
+          "group": "software"
+        },
+        {
+          "start": 3988,
+          "label": "AGI 论坛",
+          "group": "ai"
+        },
+        {
+          "start": 5467,
+          "label": "鸿蒙发展史",
+          "group": "business"
+        },
+        {
+          "start": 6115,
+          "label": "政治学者日记",
+          "group": "culture"
+        },
+        {
+          "start": 6622,
+          "label": "日本女性与贫困",
+          "group": "society"
+        }
+      ]
+    },
+    {
+      "id": "199",
+      "title": "不一样的达沃斯",
+      "label": "第199期 不一样的达沃斯",
+      "date": "2026-01-25",
+      "duration": 5652,
+      "homepage": "https://wav.pub/e/WPDL_aJXHGqasmtmynJegGDKTNzCVRGLsyewNTsvMWBbAzsvQHvTphkXtaXhmrA-37",
+      "audio": "https://tk.wavpub.com/WPDL_aJXHGqasmtmynJegGDKTNzCVRGLsyewNTsvMWBbAzsvQHvTphkXtaXhmrA-37.mp3",
+      "source_url": "https://github.com/joqk12345/Podcast-Subtitle/blob/c494fc162d12383adb4ee5c7e0a0b59468497acf/pie-srt/v2/pie-ep199.mp3.srt",
+      "original_sha256": "19bae1bed6d22230075179c7912896df454931e535f58f392851bdf4bedf9797",
+      "txt_sha256": "b7f10746aae354fd2e9ec33a83f31f587d833ff99f80a9f20c9d4673f67feb6c",
+      "srt_sha256": "bb41dfc5566f8c6d17ce6fc52b8d2b4d7f23da254713c1cd4201780b1b2d5575",
+      "audio_sha256": null,
+      "paragraphs": 212,
+      "cues": 2074,
+      "hanzi": 24250,
+      "chapters": [
+        {
+          "start": 1,
+          "label": "亚洲杯决赛",
+          "group": "culture"
+        },
+        {
+          "start": 165,
+          "label": "程序员工时",
+          "group": "business"
+        },
+        {
+          "start": 1054,
+          "label": "AI 医疗争论",
+          "group": "ai"
+        },
+        {
+          "start": 1459,
+          "label": "微信与开源工具",
+          "group": "software"
+        },
+        {
+          "start": 1856,
+          "label": "达沃斯演讲",
+          "group": "world"
+        },
+        {
+          "start": 2446,
+          "label": "美国政治与华人",
+          "group": "world"
+        },
+        {
+          "start": 2667,
+          "label": "格陵兰与北约",
+          "group": "world"
+        },
+        {
+          "start": 3262,
+          "label": "达沃斯谈 AI",
+          "group": "ai"
+        },
+        {
+          "start": 3578,
+          "label": "本地 AI 工作站",
+          "group": "ai"
+        },
+        {
+          "start": 4828,
+          "label": "X 的推荐机制",
+          "group": "society"
+        }
+      ]
+    },
+    {
+      "id": "200",
+      "title": "进化",
+      "label": "第200期 进化",
+      "date": "2026-02-01",
+      "duration": 6767,
+      "homepage": "https://wav.pub/e/WPDL_KWJRkzGzwsYKDBSYsHyHRryyMVEjAdQwSVxLaGhTRBMPPkRnbQpCEmAESy-4f",
+      "audio": "https://tk.wavpub.com/WPDL_KWJRkzGzwsYKDBSYsHyHRryyMVEjAdQwSVxLaGhTRBMPPkRnbQpCEmAESy-4f.mp3",
+      "source_url": "https://github.com/joqk12345/Podcast-Subtitle/blob/c494fc162d12383adb4ee5c7e0a0b59468497acf/pie-srt/v2/pie-ep200.mp3.srt",
+      "original_sha256": "e3e3434338f69afbbac78192997db0c55924c3bf44b5b6c235cf565f39848fe0",
+      "txt_sha256": "e77363c5ecc310c448fd8fb33584dea89539b3a707247623c8ac36f127c40e2e",
+      "srt_sha256": "4724ea0a57ceb620c81c8b6a86861ed98b03d9fef5b5fcf26d5a14d9736b1637",
+      "audio_sha256": null,
+      "paragraphs": 254,
+      "cues": 2321,
+      "hanzi": 27940,
+      "chapters": [
+        {
+          "start": 0,
+          "label": "二百期纪念",
+          "group": "society"
+        },
+        {
+          "start": 49,
+          "label": "日本选战",
+          "group": "world"
+        },
+        {
+          "start": 1071,
+          "label": "美国枪击事件",
+          "group": "world"
+        },
+        {
+          "start": 1698,
+          "label": "AI 承诺的效力",
+          "group": "ai"
+        },
+        {
+          "start": 2359,
+          "label": "春节模型竞赛",
+          "group": "ai"
+        },
+        {
+          "start": 2936,
+          "label": "智能体社交",
+          "group": "ai"
+        },
+        {
+          "start": 4547,
+          "label": "一人公司",
+          "group": "business"
+        },
+        {
+          "start": 5546,
+          "label": "节目回顾",
+          "group": "society"
+        }
+      ]
+    },
+    {
+      "id": "201",
+      "title": "AI时代的开源",
+      "label": "第201期 AI时代的开源",
+      "date": "2026-02-08",
+      "duration": 6514,
+      "homepage": "https://wav.pub/e/WPDL_hgdAxhqZKAZZXEjrrRZfAsWhHzaeUmCCQSkhbWKEGYyJuwkEVBJtckAVXj-1c",
+      "audio": "https://tk.wavpub.com/WPDL_hgdAxhqZKAZZXEjrrRZfAsWhHzaeUmCCQSkhbWKEGYyJuwkEVBJtckAVXj-1c.mp3",
+      "source_url": "https://github.com/joqk12345/Podcast-Subtitle/blob/c494fc162d12383adb4ee5c7e0a0b59468497acf/pie-srt/v2/pie-ep201.mp3.srt",
+      "original_sha256": "acc19a3bd30b726279ac592a3503c06f58157b1616a5c5a452f65ae39087bcf0",
+      "txt_sha256": "342f8a0e28c8ea27ffe94ecb874025dc604aa7c5ac2ea6e2484f8d9971a8ff33",
+      "srt_sha256": "897ee9eebf33537002783040345c9b14b69b8e76167fcde2ab5d31a4c4ec137f",
+      "audio_sha256": null,
+      "paragraphs": 246,
+      "cues": 2317,
+      "hanzi": 26801,
+      "chapters": [
+        {
+          "start": 1,
+          "label": "春节 AI 营销",
+          "group": "ai"
+        },
+        {
+          "start": 727,
+          "label": "再谈一人公司",
+          "group": "business"
+        },
+        {
+          "start": 1321,
+          "label": "升学考试",
+          "group": "education"
+        },
+        {
+          "start": 2378,
+          "label": "个人 AI 工具",
+          "group": "ai"
+        },
+        {
+          "start": 2940,
+          "label": "AI 如何改变开源社区",
+          "group": "software"
+        },
+        {
+          "start": 3299,
+          "label": "RSS 工具移植",
+          "group": "software"
+        },
+        {
+          "start": 3894,
+          "label": "开源项目的筛选",
+          "group": "software"
+        },
+        {
+          "start": 4688,
+          "label": "爱泼斯坦档案",
+          "group": "society"
+        },
+        {
+          "start": 5533,
+          "label": "信息与权力",
+          "group": "society"
+        }
+      ]
+    },
+    {
+      "id": "202",
+      "title": "浓浓的年味儿",
+      "label": "第202期 浓浓的年味儿",
+      "date": "2026-02-13",
+      "duration": 7318,
+      "homepage": "https://wav.pub/e/WPDL_uggQVgGJjcyjmauhkQhjrKqpBDNupjffCRkrkpmGDBTKmfdkPvfvMYfwxe-0c",
+      "audio": "https://tk.wavpub.com/WPDL_uggQVgGJjcyjmauhkQhjrKqpBDNupjffCRkrkpmGDBTKmfdkPvfvMYfwxe-0c.mp3",
+      "source_url": "https://github.com/joqk12345/Podcast-Subtitle/blob/c494fc162d12383adb4ee5c7e0a0b59468497acf/pie-srt/v2/pie-ep202.mp3.srt",
+      "original_sha256": "0854c1992cd89134173591f1eaff2e847a392c8ddd959a4d09362fe2b269073c",
+      "txt_sha256": "6f04dee4cb8e470787cdf9ab4d959bc62768e4533236307ee2888ce6c78461cd",
+      "srt_sha256": "c5b977058b8e5c9fdaf45bd8e198509016b5e6030e2a486fdc9958c379795902",
+      "audio_sha256": null,
+      "paragraphs": 273,
+      "cues": 2733,
+      "hanzi": 31429,
+      "chapters": [
+        {
+          "start": 1,
+          "label": "年夜饭",
+          "group": "culture"
+        },
+        {
+          "start": 519,
+          "label": "春节模型动态",
+          "group": "ai"
+        },
+        {
+          "start": 1187,
+          "label": "AI 生成视频",
+          "group": "ai"
+        },
+        {
+          "start": 2007,
+          "label": "低质网络内容",
+          "group": "society"
+        },
+        {
+          "start": 2658,
+          "label": "海外眼中的中国",
+          "group": "society"
+        },
+        {
+          "start": 3563,
+          "label": "日本选举",
+          "group": "world"
+        },
+        {
+          "start": 4527,
+          "label": "修宪与地区关系",
+          "group": "world"
+        },
+        {
+          "start": 5656,
+          "label": "AI 软件工程",
+          "group": "software"
+        },
+        {
+          "start": 6300,
+          "label": "企业级软件",
+          "group": "software"
+        }
+      ]
+    },
+    {
+      "id": "203",
+      "title": "天下一家",
+      "label": "第203期 天下一家",
+      "date": "2026-03-01",
+      "duration": 5946,
+      "homepage": "https://wav.pub/e/WPDL_HgwXGhWeUcneXaeAeWxuBAncbwtapvBcwqsZjNrRKkBGVaWKKPAbwaDkUZ-da",
+      "audio": "https://tk.wavpub.com/WPDL_HgwXGhWeUcneXaeAeWxuBAncbwtapvBcwqsZjNrRKkBGVaWKKPAbwaDkUZ-da.mp3",
+      "source_url": "https://github.com/joqk12345/Podcast-Subtitle/blob/c494fc162d12383adb4ee5c7e0a0b59468497acf/pie-srt/v2/pie-ep203.mp3.srt",
+      "original_sha256": "5acd186a75652f6ecd3f757aabd0fe9f7b078e8b81e712229b63bffcfa70cfc0",
+      "txt_sha256": "50f9db70449cfc1c82447bed22e5d7c4edfb9c18ae0b3a68a2c47a894705c2d0",
+      "srt_sha256": "e4b593b1da735e7445c16353d65f54ce3520f8a23ed7743ede17631da3cd4bf2",
+      "audio_sha256": null,
+      "paragraphs": 218,
+      "cues": 2048,
+      "hanzi": 24579,
+      "chapters": [
+        {
+          "start": 1,
+          "label": "春晚与音乐回忆",
+          "group": "culture"
+        },
+        {
+          "start": 1207,
+          "label": "对日出口限制",
+          "group": "world"
+        },
+        {
+          "start": 2485,
+          "label": "AI 与军方合作",
+          "group": "world"
+        },
+        {
+          "start": 3630,
+          "label": "AI 落地场景",
+          "group": "ai"
+        },
+        {
+          "start": 4576,
+          "label": "就业与自动化",
+          "group": "business"
+        },
+        {
+          "start": 5273,
+          "label": "学术期刊费用",
+          "group": "education"
+        }
+      ]
+    },
+    {
+      "id": "204",
+      "title": "千问与玄学",
+      "label": "第204期 千问与玄学",
+      "date": "2026-03-07",
+      "duration": 6311,
+      "homepage": "https://wav.pub/e/WPDL_rpPVAPkmdVNrXeAdSKMefxxWTzDLCmzTPsHAFcebxHGLGAashQJZwsqjMz-57",
+      "audio": "https://tk.wavpub.com/WPDL_rpPVAPkmdVNrXeAdSKMefxxWTzDLCmzTPsHAFcebxHGLGAashQJZwsqjMz-57.mp3",
+      "source_url": "https://github.com/joqk12345/Podcast-Subtitle/blob/c494fc162d12383adb4ee5c7e0a0b59468497acf/pie-srt/v2/pie-ep204.mp3.srt",
+      "original_sha256": "151939b21b1a0ccff9f8c950531ca167733c41addce3d1fb4b0ea713f1cff51a",
+      "txt_sha256": "988154f9d12ed1bdde1d327ea7e3a069f16e6a69578fd6e7a43f6f1437f889df",
+      "srt_sha256": "2392d6f74bd725a6e0c9f5c1ff6f734ad469159c7a64c9941e487520ceeccf13",
+      "audio_sha256": null,
+      "paragraphs": 239,
+      "cues": 2267,
+      "hanzi": 26657,
+      "chapters": [
+        {
+          "start": 0,
+          "label": "周年庆预告",
+          "group": "society"
+        },
+        {
+          "start": 132,
+          "label": "红包获客效果",
+          "group": "business"
+        },
+        {
+          "start": 850,
+          "label": "高校两会提案",
+          "group": "education"
+        },
+        {
+          "start": 1162,
+          "label": "跨学科实践",
+          "group": "education"
+        },
+        {
+          "start": 1487,
+          "label": "“十五五”产业方向",
+          "group": "world"
+        },
+        {
+          "start": 2090,
+          "label": "中东局势",
+          "group": "world"
+        },
+        {
+          "start": 2606,
+          "label": "冲突各方动机",
+          "group": "world"
+        },
+        {
+          "start": 3210,
+          "label": "伊朗与战争走向",
+          "group": "world"
+        },
+        {
+          "start": 3666,
+          "label": "中国与伊朗",
+          "group": "world"
+        },
+        {
+          "start": 4517,
+          "label": "千问团队变动",
+          "group": "ai"
+        },
+        {
+          "start": 4961,
+          "label": "开源与技术标准",
+          "group": "software"
+        },
+        {
+          "start": 5575,
+          "label": "头部模型竞争",
+          "group": "ai"
+        },
+        {
+          "start": 6097,
+          "label": "本地推理",
+          "group": "ai"
+        }
+      ]
+    },
+    {
+      "id": "SP4",
+      "title": "④周年庆",
+      "label": "特别篇 ④周年庆",
+      "date": "2026-03-15",
+      "duration": 8097,
+      "homepage": "https://wav.pub/e/WPDL_kPLvBDrPFmXXNzpbzctfQeGVyVhQevpAwaKrVRPEmmfcZxVQrDkrCZbeyf-0d",
+      "audio": "https://tk.wavpub.com/WPDL_kPLvBDrPFmXXNzpbzctfQeGVyVhQevpAwaKrVRPEmmfcZxVQrDkrCZbeyf-0d.mp3",
+      "source_url": "https://github.com/joqk12345/Podcast-Subtitle/blob/c494fc162d12383adb4ee5c7e0a0b59468497acf/pie-srt/v2/pie-4th-anniversary.mp3.srt",
+      "original_sha256": "3af60326ec1e775e9e534a10b95dc66ed36074c22379d1b96d786181d996d271",
+      "txt_sha256": "f8ca74f70820acee1c97cd58c6925f40f85812108f9eded21cdf5481f2ba2738",
+      "srt_sha256": "4c683c8eb5dd41004d5384fab717ec1fa53681090386981902eba898df410d15",
+      "audio_sha256": null,
+      "paragraphs": 307,
+      "cues": 2773,
+      "hanzi": 33960,
+      "chapters": [
+        {
+          "start": 1,
+          "label": "四年节目回忆",
+          "group": "society"
+        },
+        {
+          "start": 546,
+          "label": "听友选题",
+          "group": "society"
+        },
+        {
+          "start": 735,
+          "label": "OpenClaw 热潮",
+          "group": "ai"
+        },
+        {
+          "start": 1235,
+          "label": "普通人的 AI 创作",
+          "group": "ai"
+        },
+        {
+          "start": 1717,
+          "label": "智能体的上下文",
+          "group": "ai"
+        },
+        {
+          "start": 2647,
+          "label": "技能包的生意",
+          "group": "business"
+        },
+        {
+          "start": 3205,
+          "label": "提问与专业判断",
+          "group": "education"
+        },
+        {
+          "start": 4174,
+          "label": "国际秩序",
+          "group": "world"
+        },
+        {
+          "start": 4713,
+          "label": "《太平年》",
+          "group": "culture"
+        },
+        {
+          "start": 5316,
+          "label": "游戏推荐",
+          "group": "culture"
+        },
+        {
+          "start": 5613,
+          "label": "日本社会",
+          "group": "society"
+        },
+        {
+          "start": 6316,
+          "label": "节目幕后",
+          "group": "society"
+        },
+        {
+          "start": 6675,
+          "label": "编程工具答疑",
+          "group": "software"
+        },
+        {
+          "start": 7320,
+          "label": "规格驱动开发",
+          "group": "software"
+        },
+        {
+          "start": 7771,
+          "label": "团队使用 AI",
+          "group": "software"
+        }
+      ]
+    },
+    {
+      "id": "205",
+      "title": "招学生还是AI",
+      "label": "第205期 招学生还是AI",
+      "date": "2026-03-22",
+      "duration": 8208,
+      "homepage": "https://wav.pub/e/WPDL_LtLEwDAAkVzvZYUzRhTDBgSHrGDHzspRkwJFBZPjvhygufTQYvyBSZZYmX-30",
+      "audio": "https://tk.wavpub.com/WPDL_LtLEwDAAkVzvZYUzRhTDBgSHrGDHzspRkwJFBZPjvhygufTQYvyBSZZYmX-30.mp3",
+      "source_url": "https://github.com/joqk12345/Podcast-Subtitle/blob/c494fc162d12383adb4ee5c7e0a0b59468497acf/pie-srt/v2/pie-ep205.mp3.srt",
+      "original_sha256": "b2e6798ba63b7db9cd113bd40b930e61f4c99da33632b04dfc38dab4f2766ae6",
+      "txt_sha256": "0cb37dee14b8ae8f3ce8a9c5bec1269028c2c651e537f8f8a33a172467c86982",
+      "srt_sha256": "4dfb7769a3ea36b2dcfbabb7905c0f058dfe18049128f386266c854e3a81aad7",
+      "audio_sha256": null,
+      "paragraphs": 306,
+      "cues": 2855,
+      "hanzi": 33967,
+      "chapters": [
+        {
+          "start": 0,
+          "label": "伊朗战事",
+          "group": "world"
+        },
+        {
+          "start": 359,
+          "label": "霍尔木兹海峡",
+          "group": "world"
+        },
+        {
+          "start": 663,
+          "label": "油价与供应链",
+          "group": "world"
+        },
+        {
+          "start": 1164,
+          "label": "战场动态",
+          "group": "world"
+        },
+        {
+          "start": 1553,
+          "label": "GTC 与 CUDA",
+          "group": "ai"
+        },
+        {
+          "start": 1819,
+          "label": "词元计价",
+          "group": "ai"
+        },
+        {
+          "start": 2238,
+          "label": "“十五五”谈开源",
+          "group": "world"
+        },
+        {
+          "start": 2520,
+          "label": "开源的战略地位",
+          "group": "software"
+        },
+        {
+          "start": 2865,
+          "label": "开源适用场景",
+          "group": "software"
+        },
+        {
+          "start": 3181,
+          "label": "研究生与 AI",
+          "group": "education"
+        },
+        {
+          "start": 3477,
+          "label": "导师和学生",
+          "group": "education"
+        },
+        {
+          "start": 3738,
+          "label": "个人能力边界",
+          "group": "education"
+        },
+        {
+          "start": 4099,
+          "label": "拆解问题",
+          "group": "education"
+        },
+        {
+          "start": 4249,
+          "label": "AI 新词",
+          "group": "ai"
+        },
+        {
+          "start": 4862,
+          "label": "“原生”的含义",
+          "group": "ai"
+        },
+        {
+          "start": 5095,
+          "label": "智能体与操作系统",
+          "group": "ai"
+        },
+        {
+          "start": 5409,
+          "label": "电影推荐",
+          "group": "culture"
+        },
+        {
+          "start": 6803,
+          "label": "开发者关系",
+          "group": "software"
+        },
+        {
+          "start": 7387,
+          "label": "历史小说",
+          "group": "culture"
+        }
+      ]
+    },
+    {
+      "id": "206",
+      "title": "新软件危机",
+      "label": "第206期 新软件危机",
+      "date": "2026-03-29",
+      "duration": 5526,
+      "homepage": "https://wav.pub/e/WPDL_cbnZjwpYevycdNDTXsahFtcDxurQjNvenwEaMvGpYvFPHHJSgnNcErJxZC-67",
+      "audio": "https://tk.wavpub.com/WPDL_cbnZjwpYevycdNDTXsahFtcDxurQjNvenwEaMvGpYvFPHHJSgnNcErJxZC-67.mp3",
+      "source_url": "https://github.com/joqk12345/Podcast-Subtitle/blob/c494fc162d12383adb4ee5c7e0a0b59468497acf/pie-srt/v2/pie-ep206.mp3.srt",
+      "original_sha256": "1ca58e4d8ee86d01054fb0184dec52c5a9c298a5a23d51f0ad4057417cada5e0",
+      "txt_sha256": "ec3942aacc5a38a1a9fd8eef0cb46b121825cb91a5f7ecb5f6f46274b8fb8fc6",
+      "srt_sha256": "0995abdc2bbfacaf4852ce38e41514fb1d440f70d6f1c576f34cd540d33afac9",
+      "audio_sha256": null,
+      "paragraphs": 205,
+      "cues": 1949,
+      "hanzi": 23145,
+      "chapters": [
+        {
+          "start": 0,
+          "label": "学术会议与制裁",
+          "group": "education"
+        },
+        {
+          "start": 678,
+          "label": "出海与企业架构",
+          "group": "business"
+        },
+        {
+          "start": 1625,
+          "label": "校园沟通",
+          "group": "education"
+        },
+        {
+          "start": 2376,
+          "label": "LiteLLM 供应链事件",
+          "group": "software"
+        },
+        {
+          "start": 3668,
+          "label": "智能体与软件危机",
+          "group": "software"
+        }
+      ]
+    },
+    {
+      "id": "207",
+      "title": "Copyleft的终局？",
+      "label": "第207期 Copyleft的终局？",
+      "date": "2026-04-05",
+      "duration": 5590,
+      "homepage": "https://wav.pub/e/WPDL_CkqLBtYfNyENkPKxKmeTaKpQgpkJEsMyPtQyWhhmXbZqHJfJunDGzPFPds-71",
+      "audio": "https://tk.wavpub.com/WPDL_CkqLBtYfNyENkPKxKmeTaKpQgpkJEsMyPtQyWhhmXbZqHJfJunDGzPFPds-71.mp3",
+      "source_url": "https://github.com/joqk12345/Podcast-Subtitle/blob/c494fc162d12383adb4ee5c7e0a0b59468497acf/pie-srt/v2/pie-ep207.mp3.srt",
+      "original_sha256": "8e7364316079f87aee2de40c056df232d8ee43e7d1eb5d1a5d3a1c8f02943bf2",
+      "txt_sha256": "2e79d9ab08d830d84978c8602abac7407ca1efdd11f90d5a41cd9fe61b2c5711",
+      "srt_sha256": "617ee66d3e9bf61fb31f5faa546b9d6157ddc5e55f97e0d110f7a217fa7747ae",
+      "audio_sha256": null,
+      "paragraphs": 211,
+      "cues": 1942,
+      "hanzi": 23821,
+      "chapters": [
+        {
+          "start": 1,
+          "label": "美国关税政策",
+          "group": "world"
+        },
+        {
+          "start": 1140,
+          "label": "X 自动翻译",
+          "group": "society"
+        },
+        {
+          "start": 1450,
+          "label": "日语舆论与查证",
+          "group": "society"
+        },
+        {
+          "start": 2139,
+          "label": "人工审核的尺度",
+          "group": "society"
+        },
+        {
+          "start": 3420,
+          "label": "Claude Code 和 chardet",
+          "group": "software"
+        },
+        {
+          "start": 4000,
+          "label": "洁净室开发",
+          "group": "software"
+        },
+        {
+          "start": 4579,
+          "label": "开源代码的价值",
+          "group": "software"
+        },
+        {
+          "start": 5119,
+          "label": "AI 重写代码",
+          "group": "software"
+        }
+      ]
+    },
+    {
+      "id": "208",
+      "title": "做产品难",
+      "label": "第208期 做产品难",
+      "date": "2026-04-12",
+      "duration": 5942,
+      "homepage": "https://wav.pub/e/WPDL_WjGaNTPUrmyxMZgSwBDkLByQygjbCJTNGfFhpsZPkrMFmsuCDhkrSArEXq-bc",
+      "audio": "https://tk.wavpub.com/WPDL_WjGaNTPUrmyxMZgSwBDkLByQygjbCJTNGfFhpsZPkrMFmsuCDhkrSArEXq-bc.mp3",
+      "source_url": "https://github.com/joqk12345/Podcast-Subtitle/blob/c494fc162d12383adb4ee5c7e0a0b59468497acf/pie-srt/v2/pie-ep208.mp3.srt",
+      "original_sha256": "c54d73af29dcc349021c4e82a24efe6f1eeedc3b39614a60662ae447cc0503d6",
+      "txt_sha256": "46bb53c7fdd6bd5af000ce0a1fc4b36fa2822554d2cb9443c18c855e048f0536",
+      "srt_sha256": "5b17241897733eb7f2437202d69fcb15c9dd8e1a61c35b445fadcdc910c6bd43",
+      "audio_sha256": null,
+      "paragraphs": 227,
+      "cues": 2135,
+      "hanzi": 25865,
+      "chapters": [
+        {
+          "start": 0,
+          "label": "两岸交流",
+          "group": "world"
+        },
+        {
+          "start": 1035,
+          "label": "绕月任务",
+          "group": "engineering"
+        },
+        {
+          "start": 1735,
+          "label": "停火磋商",
+          "group": "world"
+        },
+        {
+          "start": 2511,
+          "label": "美国国内分歧",
+          "group": "world"
+        },
+        {
+          "start": 2906,
+          "label": "公众号的 AI 内容",
+          "group": "society"
+        },
+        {
+          "start": 3580,
+          "label": "群聊人数上限",
+          "group": "society"
+        },
+        {
+          "start": 4191,
+          "label": "朋友圈的变化",
+          "group": "society"
+        },
+        {
+          "start": 4621,
+          "label": "微信的开放性",
+          "group": "society"
+        },
+        {
+          "start": 5120,
+          "label": "产品愿景",
+          "group": "business"
+        },
+        {
+          "start": 5375,
+          "label": "用户需求",
+          "group": "business"
+        }
+      ]
+    },
+    {
+      "id": "209",
+      "title": "张雪 vs 张雪峰",
+      "label": "第209期 张雪 vs 张雪峰",
+      "date": "2026-04-18",
+      "duration": 8178,
+      "homepage": "https://wav.pub/e/WPDL_ENhBXAMTzUMuQgWentkRERpjrRPThQPXuqNHmegJwHwJruFGVNytBKLasz-c5",
+      "audio": "https://tk.wavpub.com/WPDL_ENhBXAMTzUMuQgWentkRERpjrRPThQPXuqNHmegJwHwJruFGVNytBKLasz-c5.mp3",
+      "source_url": "https://github.com/joqk12345/Podcast-Subtitle/blob/c494fc162d12383adb4ee5c7e0a0b59468497acf/pie-srt/v2/pie-ep209.mp3.srt",
+      "original_sha256": "18d99582c1c915dc8e56f34801a5a23f84665c56c0fd001fe065b1206a33c377",
+      "txt_sha256": "f611b1934a660ed644d3dacff8fc62f0e2dacdb71cee1565d46a39ed6479f4c9",
+      "srt_sha256": "775def7e94277d502c65fbae91e472512d702ffebdafe7e9add6b85727c6a0ce",
+      "audio_sha256": null,
+      "paragraphs": 307,
+      "cues": 2748,
+      "hanzi": 33890,
+      "chapters": [
+        {
+          "start": 1,
+          "label": "成熟度指标",
+          "group": "education"
+        },
+        {
+          "start": 646,
+          "label": "智能体评估",
+          "group": "ai"
+        },
+        {
+          "start": 893,
+          "label": "发动机话题",
+          "group": "engineering"
+        },
+        {
+          "start": 1017,
+          "label": "科研与产业",
+          "group": "business"
+        },
+        {
+          "start": 1236,
+          "label": "教学和研究",
+          "group": "education"
+        },
+        {
+          "start": 1896,
+          "label": "张雪与评价体系",
+          "group": "education"
+        },
+        {
+          "start": 2295,
+          "label": "张雪峰的咨询方法",
+          "group": "education"
+        },
+        {
+          "start": 3007,
+          "label": "经验能否写成技能",
+          "group": "ai"
+        },
+        {
+          "start": 3541,
+          "label": "模型性价比",
+          "group": "ai"
+        },
+        {
+          "start": 4235,
+          "label": "推理量与效果",
+          "group": "ai"
+        },
+        {
+          "start": 4803,
+          "label": "算力普及",
+          "group": "ai"
+        },
+        {
+          "start": 5600,
+          "label": "摇滚专辑",
+          "group": "culture"
+        },
+        {
+          "start": 6772,
+          "label": "通用人工智能读物",
+          "group": "culture"
+        },
+        {
+          "start": 7654,
+          "label": "行为科学",
+          "group": "culture"
+        }
+      ]
+    },
+    {
+      "id": "210",
+      "title": "DeepSeek-V4",
+      "label": "第210期 DeepSeek-V4",
+      "date": "2026-04-25",
+      "duration": 6117,
+      "homepage": "https://wav.pub/e/WPDL_HTeUcmMtwxNFxzcNnsjASbNSseSdnBdnXWKXzxZyEwzVVWdZaDjGhDRsRb-4f",
+      "audio": "https://tk.wavpub.com/WPDL_HTeUcmMtwxNFxzcNnsjASbNSseSdnBdnXWKXzxZyEwzVVWdZaDjGhDRsRb-4f.mp3",
+      "source_url": "https://github.com/joqk12345/Podcast-Subtitle/blob/c494fc162d12383adb4ee5c7e0a0b59468497acf/pie-srt/v2/pie-ep210.mp3.srt",
+      "original_sha256": "a76dff79001499091b87ff7f08eabfa4f8a36ceb2bbd4a3f6a7f8d51c43a8ccb",
+      "txt_sha256": "7a10e1379db4b032667379ca27ab4ad1295d2a9461c5667b74c598246de44944",
+      "srt_sha256": "1dc105f92de9412b5f3ec224ebb8104e144a6c946c05001e9a6e63653c82179a",
+      "audio_sha256": null,
+      "paragraphs": 231,
+      "cues": 2023,
+      "hanzi": 24586,
+      "chapters": [
+        {
+          "start": 0,
+          "label": "AI 硬件定位",
+          "group": "ai"
+        },
+        {
+          "start": 777,
+          "label": "智能体协议",
+          "group": "ai"
+        },
+        {
+          "start": 1690,
+          "label": "Cursor 资本动态",
+          "group": "business"
+        },
+        {
+          "start": 2366,
+          "label": "国产模型商业模式",
+          "group": "ai"
+        },
+        {
+          "start": 2715,
+          "label": "V4 试用",
+          "group": "ai"
+        },
+        {
+          "start": 3246,
+          "label": "稀疏计算",
+          "group": "ai"
+        },
+        {
+          "start": 3927,
+          "label": "算子与硬件",
+          "group": "engineering"
+        },
+        {
+          "start": 4434,
+          "label": "上下文优化",
+          "group": "ai"
+        },
+        {
+          "start": 4961,
+          "label": "模型社区数据",
+          "group": "software"
+        },
+        {
+          "start": 5222,
+          "label": "融资与团队",
+          "group": "business"
+        },
+        {
+          "start": 5488,
+          "label": "算力竞争",
+          "group": "ai"
+        },
+        {
+          "start": 5835,
+          "label": "智能体需求",
+          "group": "ai"
+        }
+      ]
+    },
+    {
+      "id": "211",
+      "title": "Manus 案的启示",
+      "label": "第211期 Manus 案的启示",
+      "date": "2026-05-04",
+      "duration": 6007,
+      "homepage": "https://wav.pub/e/WPDL_AjsSEHvbYHsrTLxhWFqLAGamMqQXeBpDDWXvjKCPZJjyXAKqReydKPLURx-6d",
+      "audio": "https://tk.wavpub.com/WPDL_AjsSEHvbYHsrTLxhWFqLAGamMqQXeBpDDWXvjKCPZJjyXAKqReydKPLURx-6d.mp3",
+      "source_url": "https://github.com/joqk12345/Podcast-Subtitle/blob/c494fc162d12383adb4ee5c7e0a0b59468497acf/pie-srt/v2/pie-ep211.mp3.srt",
+      "original_sha256": "90b7c9c0a5c271e56310c5444c8fecd8b49b0b4b80a6cc6d365d50ab1e6d226c",
+      "txt_sha256": "a7847c66d38ae1f24f6779b3c62a7fe897893f36965399e2c2dee50eb0e89d07",
+      "srt_sha256": "20909d5ddb46f9822e468f48af21154e87e7b6db81594daee5f5b856c2108825",
+      "audio_sha256": null,
+      "paragraphs": 228,
+      "cues": 2029,
+      "hanzi": 24207,
+      "chapters": [
+        {
+          "start": 1,
+          "label": "2050 见闻",
+          "group": "culture"
+        },
+        {
+          "start": 458,
+          "label": "能力与审美",
+          "group": "education"
+        },
+        {
+          "start": 1053,
+          "label": "法律与高等教育",
+          "group": "education"
+        },
+        {
+          "start": 1989,
+          "label": "Manus 投资审查",
+          "group": "world"
+        },
+        {
+          "start": 2778,
+          "label": "创业退出机制",
+          "group": "business"
+        },
+        {
+          "start": 3560,
+          "label": "GitHub 服务压力",
+          "group": "software"
+        },
+        {
+          "start": 4135,
+          "label": "开源托管平台",
+          "group": "software"
+        },
+        {
+          "start": 5107,
+          "label": "演艺行业变化",
+          "group": "culture"
+        },
+        {
+          "start": 5991,
+          "label": "五一寄语",
+          "group": "culture"
+        }
+      ]
+    },
+    {
+      "id": "212",
+      "title": "穷玩 AI",
+      "label": "第212期 穷玩 AI",
+      "date": "2026-05-10",
+      "duration": 6568,
+      "homepage": "https://wav.pub/e/WPDL_FuhyLjgMFmzVpSTTXkWyXGgvurVeKWHqLSPtpMnqhmQfVnYpjvWJpAbFrS-ab",
+      "audio": "https://tk.wavpub.com/WPDL_FuhyLjgMFmzVpSTTXkWyXGgvurVeKWHqLSPtpMnqhmQfVnYpjvWJpAbFrS-ab.mp3",
+      "source_url": "https://github.com/joqk12345/Podcast-Subtitle/blob/c494fc162d12383adb4ee5c7e0a0b59468497acf/pie-srt/v2/pie-ep212.mp3.srt",
+      "original_sha256": "36151537a86a151c434df4ab96ccec95fc6d7825353510e1965a8e4bee17012b",
+      "txt_sha256": "48519b3b803b499b35eb16d774597b3f03f1cf4e96268a1d5d41988ba2106a61",
+      "srt_sha256": "9812d1279aa3036a4f3ec300623050815cd0cadde74de977ce463216065f3fcf",
+      "audio_sha256": null,
+      "paragraphs": 250,
+      "cues": 2231,
+      "hanzi": 26693,
+      "chapters": [
+        {
+          "start": 1,
+          "label": "跨国开源交流",
+          "group": "software"
+        },
+        {
+          "start": 1205,
+          "label": "日本军工",
+          "group": "world"
+        },
+        {
+          "start": 1820,
+          "label": "xAI 和 SpaceX",
+          "group": "business"
+        },
+        {
+          "start": 2333,
+          "label": "节省编程费用",
+          "group": "software"
+        },
+        {
+          "start": 3528,
+          "label": "网文与历史观",
+          "group": "culture"
+        },
+        {
+          "start": 5523,
+          "label": "三个 AI 术语",
+          "group": "ai"
+        }
+      ]
+    },
+    {
+      "id": "213",
+      "title": "懂王来了 ver. 2026",
+      "label": "第213期 懂王来了 ver. 2026",
+      "date": "2026-05-16",
+      "duration": 7359,
+      "homepage": "https://wav.pub/e/WPDL_XGVVFcmwzdtGfGbMNnYSvfRjJkcenzVDhDHZrgdkwTzYjqhwnCdqQdXewM-5b",
+      "audio": "https://tk.wavpub.com/WPDL_XGVVFcmwzdtGfGbMNnYSvfRjJkcenzVDhDHZrgdkwTzYjqhwnCdqQdXewM-5b.mp3",
+      "source_url": "https://github.com/joqk12345/Podcast-Subtitle/blob/c494fc162d12383adb4ee5c7e0a0b59468497acf/pie-srt/v2/pie-ep213.mp3.srt",
+      "original_sha256": "34bf1ff2b99d3c31038f77a9d0aa5521674694f12f824783ce612b06e22a6270",
+      "txt_sha256": "5813f0232b4f6a3efc564e5427267597e29e27d84d4ef105cc838220b79cbef8",
+      "srt_sha256": "127eda86aea1dd373dbfebf7856746e7f5ab412a9bba3ffaaf5c5727e0e1dea2",
+      "audio_sha256": null,
+      "paragraphs": 281,
+      "cues": 2576,
+      "hanzi": 30800,
+      "chapters": [
+        {
+          "start": 0,
+          "label": "访华见闻",
+          "group": "world"
+        },
+        {
+          "start": 1132,
+          "label": "修昔底德陷阱",
+          "group": "world"
+        },
+        {
+          "start": 1455,
+          "label": "中美关系表述",
+          "group": "world"
+        },
+        {
+          "start": 1640,
+          "label": "代表团插曲",
+          "group": "world"
+        },
+        {
+          "start": 2020,
+          "label": "媒体现场",
+          "group": "society"
+        },
+        {
+          "start": 2771,
+          "label": "Bun 代码迁移",
+          "group": "software"
+        },
+        {
+          "start": 3137,
+          "label": "测试与可信度",
+          "group": "software"
+        },
+        {
+          "start": 3437,
+          "label": "Bun 和 uv",
+          "group": "software"
+        },
+        {
+          "start": 3999,
+          "label": "美媒评论",
+          "group": "society"
+        },
+        {
+          "start": 4257,
+          "label": "经济学流派",
+          "group": "education"
+        },
+        {
+          "start": 4879,
+          "label": "叙事变化",
+          "group": "society"
+        },
+        {
+          "start": 5311,
+          "label": "游戏推荐",
+          "group": "culture"
+        },
+        {
+          "start": 6241,
+          "label": "政治学入门",
+          "group": "culture"
+        },
+        {
+          "start": 6823,
+          "label": "《平面国》",
+          "group": "culture"
+        }
+      ]
+    },
+    {
+      "id": "214",
+      "title": "两部影片的故事",
+      "label": "第214期 两部影片的故事",
+      "date": "2026-05-23",
+      "duration": 6365,
+      "homepage": "https://wav.pub/e/WPDL_FVnFxMKJVQkAHBPRVMbdrsNQfWKSevZWqYCzacUPUNPTnGpARTzmUXEQEh-ba",
+      "audio": "https://tk.wavpub.com/WPDL_FVnFxMKJVQkAHBPRVMbdrsNQfWKSevZWqYCzacUPUNPTnGpARTzmUXEQEh-ba.mp3",
+      "source_url": "https://github.com/joqk12345/Podcast-Subtitle/blob/c494fc162d12383adb4ee5c7e0a0b59468497acf/pie-srt/v2/pie-ep214.mp3.srt",
+      "original_sha256": "114a39da3c17099f5efba9b8105752cdb6269261b9712412d933864ddb7629d3",
+      "txt_sha256": "c5fc7942c5a4107925cc37b13ece2fc66266f35dfcad87af7b7e95a1dc43517a",
+      "srt_sha256": "1c9b34db4ab57ce3eac850fd29d1527af3e3df96b9d3a3eb8104d88b39c92472",
+      "audio_sha256": null,
+      "paragraphs": 244,
+      "cues": 2142,
+      "hanzi": 26212,
+      "chapters": [
+        {
+          "start": 0,
+          "label": "访华后续",
+          "group": "world"
+        },
+        {
+          "start": 580,
+          "label": "本地 AI 与 C",
+          "group": "ai"
+        },
+        {
+          "start": 1539,
+          "label": "毕业季的 AI 争论",
+          "group": "education"
+        },
+        {
+          "start": 2456,
+          "label": "《给阿妈的情书》",
+          "group": "culture"
+        },
+        {
+          "start": 3332,
+          "label": "电影的真实性",
+          "group": "culture"
+        },
+        {
+          "start": 4373,
+          "label": "软件工程师的角色",
+          "group": "software"
+        }
+      ]
+    },
+    {
+      "id": "215",
+      "title": "如何理解韬定律",
+      "label": "第215期 如何理解韬定律",
+      "date": "2026-05-30",
+      "duration": 5834,
+      "homepage": "https://wav.pub/e/WPDL_xPGhKWcRUYDvrpcrhqfeNVXCxyAMHuAzssbLYPBrbxDhBeNbvahWgyDFUv-b1",
+      "audio": "https://tk.wavpub.com/WPDL_xPGhKWcRUYDvrpcrhqfeNVXCxyAMHuAzssbLYPBrbxDhBeNbvahWgyDFUv-b1.mp3",
+      "source_url": "https://github.com/joqk12345/Podcast-Subtitle/blob/c494fc162d12383adb4ee5c7e0a0b59468497acf/pie-srt/v2/pie-ep215.mp3.srt",
+      "original_sha256": "987c88284113f7144732c602a992425e640867790a544a0584c6b76f5e799ba6",
+      "txt_sha256": "0c2709d468cc5b0ac214a6e87f3d2da971019461fdaa4a37fb24362e3b94e82f",
+      "srt_sha256": "9124314c282482f309bc892eba459f12557b29bbf6455fc67224c7f23278c977",
+      "audio_sha256": null,
+      "paragraphs": 224,
+      "cues": 1986,
+      "hanzi": 24230,
+      "chapters": [
+        {
+          "start": 0,
+          "label": "开源作者访华",
+          "group": "software"
+        },
+        {
+          "start": 1283,
+          "label": "模型价格与营销",
+          "group": "ai"
+        },
+        {
+          "start": 2122,
+          "label": "DeepSeek 估值",
+          "group": "business"
+        },
+        {
+          "start": 2984,
+          "label": "宗教与 AI 伦理",
+          "group": "ai"
+        },
+        {
+          "start": 3914,
+          "label": "芯片与韬定律",
+          "group": "engineering"
+        }
+      ]
+    },
+    {
+      "id": "216",
+      "title": "教育的体系性挑战",
+      "label": "第216期 教育的体系性挑战",
+      "date": "2026-06-06",
+      "duration": 5750,
+      "homepage": "https://wav.pub/e/WPDL_WuLCdsZzzgXVuNjGpyuHjJnqZUHuJpYpMmBnrWHNKtEaDSPAVhdjXVwhaK-ea",
+      "audio": "https://tk.wavpub.com/WPDL_WuLCdsZzzgXVuNjGpyuHjJnqZUHuJpYpMmBnrWHNKtEaDSPAVhdjXVwhaK-ea.mp3",
+      "source_url": "https://github.com/joqk12345/Podcast-Subtitle/blob/c494fc162d12383adb4ee5c7e0a0b59468497acf/pie-srt/v2/pie-ep216.mp3.srt",
+      "original_sha256": "a41007756832ffbd7df0de0b50ebc820dd047e640ec5c7dbc275ea259df9cfcf",
+      "txt_sha256": "6f53b2535144dac331121969cc1191cc0e7fae1ee7f11d8c1772242634ac65ad",
+      "srt_sha256": "c0832790c0a09bbeab281464209005040f972bb796e62a771eef23d81ab99558",
+      "audio_sha256": null,
+      "paragraphs": 215,
+      "cues": 2042,
+      "hanzi": 24853,
+      "chapters": [
+        {
+          "start": 0,
+          "label": "高考季",
+          "group": "education"
+        },
+        {
+          "start": 295,
+          "label": "芯片研发与舆论",
+          "group": "engineering"
+        },
+        {
+          "start": 1042,
+          "label": "香会观察",
+          "group": "world"
+        },
+        {
+          "start": 2254,
+          "label": "跨语言舆论",
+          "group": "society"
+        },
+        {
+          "start": 2416,
+          "label": "社交平台翻译",
+          "group": "society"
+        },
+        {
+          "start": 3451,
+          "label": "教育讨论的起点",
+          "group": "education"
+        },
+        {
+          "start": 3834,
+          "label": "普惠与选拔",
+          "group": "education"
+        },
+        {
+          "start": 4202,
+          "label": "高校评价",
+          "group": "education"
+        },
+        {
+          "start": 4544,
+          "label": "家庭与自学",
+          "group": "education"
+        },
+        {
+          "start": 5065,
+          "label": "亲子交流与外语",
+          "group": "education"
+        }
+      ]
+    },
+    {
+      "id": "217",
+      "title": "一年一度话高考",
+      "label": "第217期 一年一度话高考",
+      "date": "2026-06-13",
+      "duration": 5813,
+      "homepage": "https://wav.pub/e/WPDL_hvnxEcvgstZCUmvbMmYPESJYKtJYrGtYdFYvFDMrTbeGmBvMMWnFsvYsuM-31",
+      "audio": "https://tk.wavpub.com/WPDL_hvnxEcvgstZCUmvbMmYPESJYKtJYrGtYdFYvFDMrTbeGmBvMMWnFsvYsuM-31.mp3",
+      "source_url": "https://github.com/joqk12345/Podcast-Subtitle/blob/c494fc162d12383adb4ee5c7e0a0b59468497acf/pie-srt/v2/pie-ep217.mp3.srt",
+      "original_sha256": "5f1b090c4bc27cbead81f16b6e81a220e9cabf36a512c6458b6780c6d061ca38",
+      "txt_sha256": "b2f1c9bb4e17b12196338cb605f8d0434bdc3a56a31a7e826c17964bd931c453",
+      "srt_sha256": "b185ecfc3b14116f32573ec482671a5ea2a0906b1c6e0d2c5d39115795c9d693",
+      "audio_sha256": null,
+      "paragraphs": 216,
+      "cues": 2101,
+      "hanzi": 24095,
+      "chapters": [
+        {
+          "start": 1,
+          "label": "世界杯赛制",
+          "group": "culture"
+        },
+        {
+          "start": 406,
+          "label": "盘古大模型",
+          "group": "ai"
+        },
+        {
+          "start": 1178,
+          "label": "AI 企业宣传",
+          "group": "business"
+        },
+        {
+          "start": 1891,
+          "label": "网文可信度",
+          "group": "society"
+        },
+        {
+          "start": 2743,
+          "label": "高考数学题",
+          "group": "education"
+        },
+        {
+          "start": 3345,
+          "label": "大模型答题评测",
+          "group": "ai"
+        },
+        {
+          "start": 3732,
+          "label": "填报志愿",
+          "group": "education"
+        },
+        {
+          "start": 4296,
+          "label": "钉钉考勤",
+          "group": "business"
+        },
+        {
+          "start": 4913,
+          "label": "公司治理",
+          "group": "business"
+        },
+        {
+          "start": 5325,
+          "label": "产品与组织文化",
+          "group": "business"
+        }
+      ]
+    },
+    {
+      "id": "218",
+      "title": "到底啥是 AGI",
+      "label": "第218期 到底啥是 AGI",
+      "date": "2026-06-22",
+      "duration": 8637,
+      "homepage": "https://wav.pub/e/WPDL_aSWYwTCGXPrZSAukbAUgGYadgEyHwaQTtyXMZhULbWCyCBRaQkuxGqxMCv-20",
+      "audio": "https://tk.wavpub.com/WPDL_aSWYwTCGXPrZSAukbAUgGYadgEyHwaQTtyXMZhULbWCyCBRaQkuxGqxMCv-20.mp3",
+      "source_url": "https://github.com/joqk12345/Podcast-Subtitle/blob/c494fc162d12383adb4ee5c7e0a0b59468497acf/pie-srt/v2/pie-ep218.mp3.srt",
+      "original_sha256": "1c2fb174f33afc62c7590efe49e8a31ffc58b2318150a1ed4e2c16c4f6771679",
+      "txt_sha256": "ec16161f47f95a7178b663b43ba36e53c8e1a67ad3c1993e1589050c54ba008c",
+      "srt_sha256": "ef759a6aaaf207bfb5f330e610708e8615657918f4b620a08e4abe22261b0633",
+      "audio_sha256": null,
+      "paragraphs": 323,
+      "cues": 3067,
+      "hanzi": 37167,
+      "chapters": [
+        {
+          "start": 1,
+          "label": "备忘录风波",
+          "group": "world"
+        },
+        {
+          "start": 47,
+          "label": "条文讨论",
+          "group": "world"
+        },
+        {
+          "start": 181,
+          "label": "谈判条件",
+          "group": "world"
+        },
+        {
+          "start": 520,
+          "label": "美以关系",
+          "group": "world"
+        },
+        {
+          "start": 768,
+          "label": "美国影响力",
+          "group": "world"
+        },
+        {
+          "start": 1046,
+          "label": "方言电影",
+          "group": "culture"
+        },
+        {
+          "start": 1144,
+          "label": "新加坡建国",
+          "group": "world"
+        },
+        {
+          "start": 1457,
+          "label": "身份认同",
+          "group": "society"
+        },
+        {
+          "start": 1844,
+          "label": "媒体视角",
+          "group": "society"
+        },
+        {
+          "start": 2136,
+          "label": "印度社会分层",
+          "group": "society"
+        },
+        {
+          "start": 2583,
+          "label": "短视频的偏差",
+          "group": "society"
+        },
+        {
+          "start": 2826,
+          "label": "AI 重写与版权",
+          "group": "software"
+        },
+        {
+          "start": 3030,
+          "label": "软件再实现",
+          "group": "software"
+        },
+        {
+          "start": 3214,
+          "label": "知识产权",
+          "group": "software"
+        },
+        {
+          "start": 3593,
+          "label": "评测规则",
+          "group": "ai"
+        },
+        {
+          "start": 3755,
+          "label": "测量与评价",
+          "group": "education"
+        },
+        {
+          "start": 4248,
+          "label": "评测公正性",
+          "group": "education"
+        },
+        {
+          "start": 4547,
+          "label": "AGI 的含义",
+          "group": "ai"
+        },
+        {
+          "start": 4838,
+          "label": "人工智能概念史",
+          "group": "ai"
+        },
+        {
+          "start": 5123,
+          "label": "AGI 的流行",
+          "group": "ai"
+        },
+        {
+          "start": 5455,
+          "label": "图灵测试",
+          "group": "ai"
+        },
+        {
+          "start": 5832,
+          "label": "《置身事内》",
+          "group": "culture"
+        },
+        {
+          "start": 6516,
+          "label": "亲子内容",
+          "group": "culture"
+        },
+        {
+          "start": 7001,
+          "label": "《血源诅咒》",
+          "group": "culture"
+        },
+        {
+          "start": 7747,
+          "label": "游戏中的氛围",
+          "group": "culture"
+        }
+      ]
+    },
+    {
+      "id": "219",
+      "title": "AI对教育的惩罚？",
+      "label": "第219期 AI对教育的惩罚？",
+      "date": "2026-06-27",
+      "duration": 5308,
+      "homepage": "https://wav.pub/e/WPDL_LBfDhvKKmRAUhNHStstZMMbWzawFxnsqZYSzENUEKCqsmqRymgmgKWzGch-ae",
+      "audio": "https://tk.wavpub.com/WPDL_LBfDhvKKmRAUhNHStstZMMbWzawFxnsqZYSzENUEKCqsmqRymgmgKWzGch-ae.mp3",
+      "source_url": "https://github.com/joqk12345/Podcast-Subtitle/blob/c494fc162d12383adb4ee5c7e0a0b59468497acf/pie-srt/v2/pie-ep219.mp3.srt",
+      "original_sha256": "b657cd9b28fce561f8f4582b00acfa24afd6ec991aa07f09f33f3db00ca2ecce",
+      "txt_sha256": "8c1191ad9b31689fa1064f9cc01e1a12d119473dd926cfbf4ba116b0ae90ffab",
+      "srt_sha256": "a1201a992a8844732de8300fb4fe4f37b94dca30c7f6d9187d26b1bbc2390dd3",
+      "audio_sha256": null,
+      "paragraphs": 201,
+      "cues": 1856,
+      "hanzi": 22877,
+      "chapters": [
+        {
+          "start": 0,
+          "label": "高考题后续",
+          "group": "education"
+        },
+        {
+          "start": 215,
+          "label": "机器人实测",
+          "group": "engineering"
+        },
+        {
+          "start": 739,
+          "label": "教育测量的启发",
+          "group": "education"
+        },
+        {
+          "start": 909,
+          "label": "开源大会见闻",
+          "group": "software"
+        },
+        {
+          "start": 1150,
+          "label": "工业与具身机器人",
+          "group": "engineering"
+        },
+        {
+          "start": 1525,
+          "label": "DeepSeek 招聘",
+          "group": "business"
+        },
+        {
+          "start": 2344,
+          "label": "英国政坛",
+          "group": "world"
+        },
+        {
+          "start": 3152,
+          "label": "英国文化",
+          "group": "culture"
+        },
+        {
+          "start": 3999,
+          "label": "AI 教育研究",
+          "group": "education"
+        },
+        {
+          "start": 4225,
+          "label": "研究方法",
+          "group": "education"
+        },
+        {
+          "start": 4675,
+          "label": "学生评价",
+          "group": "education"
+        },
+        {
+          "start": 4994,
+          "label": "教学目标",
+          "group": "education"
+        }
+      ]
+    },
+    {
+      "id": "220",
+      "title": "美国 250 年",
+      "label": "第220期 美国 250 年",
+      "date": "2026-07-04",
+      "duration": 5533,
+      "homepage": "https://wav.pub/e/WPDL_YyztBxnANPhcnVUfQQTpwamgRaqzBMDkesvTCaXqXnFNPLTegMBWHnKPxF-b5",
+      "audio": "https://tk.wavpub.com/WPDL_YyztBxnANPhcnVUfQQTpwamgRaqzBMDkesvTCaXqXnFNPLTegMBWHnKPxF-b5.mp3",
+      "source_url": "https://github.com/joqk12345/Podcast-Subtitle/blob/c494fc162d12383adb4ee5c7e0a0b59468497acf/pie-srt/v2/pie-ep220.mp3.srt",
+      "original_sha256": "7165fad9871ff837dd9a491cb61a480eb0595f7b5348b3ef79f7cc59df687a38",
+      "txt_sha256": "18b957f8b6e62f27a3ca913bdd8aa81ef5c262f71a60e2bf935f2d6efa057abf",
+      "srt_sha256": "a4a0a6fa174ae470b9014a1804071d6c0a4ec40c0eeda4c9ea5f3c6d1be04f4e",
+      "audio_sha256": null,
+      "paragraphs": 211,
+      "cues": 1942,
+      "hanzi": 23567,
+      "chapters": [
+        {
+          "start": 0,
+          "label": "世界杯预测",
+          "group": "culture"
+        },
+        {
+          "start": 541,
+          "label": "代码传闻辨析",
+          "group": "software"
+        },
+        {
+          "start": 990,
+          "label": "模型公司上市",
+          "group": "business"
+        },
+        {
+          "start": 1336,
+          "label": "编程工具争议",
+          "group": "software"
+        },
+        {
+          "start": 1780,
+          "label": "Palantir 的观点",
+          "group": "business"
+        },
+        {
+          "start": 2252,
+          "label": "低空飞行",
+          "group": "engineering"
+        },
+        {
+          "start": 2705,
+          "label": "欧洲高温",
+          "group": "engineering"
+        },
+        {
+          "start": 3140,
+          "label": "空调用电",
+          "group": "engineering"
+        },
+        {
+          "start": 3789,
+          "label": "家电出海",
+          "group": "business"
+        },
+        {
+          "start": 4066,
+          "label": "美国国庆",
+          "group": "world"
+        },
+        {
+          "start": 4327,
+          "label": "建国者视角",
+          "group": "world"
+        },
+        {
+          "start": 4626,
+          "label": "美国历史分期",
+          "group": "world"
+        },
+        {
+          "start": 4870,
+          "label": "社会共识",
+          "group": "society"
+        },
+        {
+          "start": 5225,
+          "label": "思想与社会",
+          "group": "society"
+        }
+      ]
+    },
+    {
+      "id": "221",
+      "title": "长十乙王者归来",
+      "label": "第221期 长十乙王者归来",
+      "date": "2026-07-11",
+      "duration": 5445,
+      "homepage": "https://wav.pub/e/WPDL_EhQRrmnhmxKnwSuJnCeHvShRzDDLVzrQxWVcQAbmzBjTtzKKEkfrBZjqrm-6b",
+      "audio": "https://tk.wavpub.com/WPDL_EhQRrmnhmxKnwSuJnCeHvShRzDDLVzrQxWVcQAbmzBjTtzKKEkfrBZjqrm-6b.mp3",
+      "source_url": "https://github.com/joqk12345/Podcast-Subtitle/blob/c494fc162d12383adb4ee5c7e0a0b59468497acf/pie-srt/v2/pie-ep221.mp3.srt",
+      "original_sha256": "55be9b86bae4618f2b6210f0813156abe8d045c4c398a9d4a12d836e3cee5929",
+      "txt_sha256": "29bb2af0f93d2412a3754600f423777e014f0fa890102f2e5ba2f192a2741142",
+      "srt_sha256": "781627a1ca9106ac79dca44c2d05355f37246bcb2d995a288e4721a838ea8036",
+      "audio_sha256": null,
+      "paragraphs": 205,
+      "cues": 1884,
+      "hanzi": 23324,
+      "chapters": [
+        {
+          "start": 0,
+          "label": "世界杯赛况",
+          "group": "culture"
+        },
+        {
+          "start": 366,
+          "label": "长十乙首飞",
+          "group": "engineering"
+        },
+        {
+          "start": 1136,
+          "label": "导弹与战略",
+          "group": "world"
+        },
+        {
+          "start": 1523,
+          "label": "日本核议题",
+          "group": "world"
+        },
+        {
+          "start": 1851,
+          "label": "大模型宣传",
+          "group": "ai"
+        },
+        {
+          "start": 2466,
+          "label": "研究可视化与开源",
+          "group": "software"
+        },
+        {
+          "start": 2648,
+          "label": "日内瓦 AI 峰会",
+          "group": "world"
+        },
+        {
+          "start": 3765,
+          "label": "AI 治理",
+          "group": "world"
+        },
+        {
+          "start": 4025,
+          "label": "技术面试",
+          "group": "business"
+        }
+      ]
+    },
+    {
+      "id": "222",
+      "title": "世界杯和中国足球",
+      "label": "第222期 世界杯和中国足球",
+      "date": "2026-07-18",
+      "duration": 6115,
+      "homepage": "https://wav.pub/e/WPDL_FSZDjDajKfcXkLYykkkCgWZgbYHyGxCTMbTcAMadFwfKSpFhzZYBLVkfQJ-5a",
+      "audio": "https://tk.wavpub.com/WPDL_FSZDjDajKfcXkLYykkkCgWZgbYHyGxCTMbTcAMadFwfKSpFhzZYBLVkfQJ-5a.mp3",
+      "source_url": "https://github.com/joqk12345/Podcast-Subtitle/blob/c494fc162d12383adb4ee5c7e0a0b59468497acf/pie-srt/v2/pie-ep222.mp3.srt",
+      "original_sha256": "953b332cf5d4ca2eaa0da541849761a13523ceb2388ea0e47d52e498a55bc5ab",
+      "txt_sha256": "baabefdb6c1dd35f2b4b59956f08662dfff9ac808309879b99c1bfd61f413d71",
+      "srt_sha256": "b717aa258ff60e85e135df5f3db799152b7d90b725dee31510bf6891f7847e32",
+      "audio_sha256": null,
+      "paragraphs": 233,
+      "cues": 2188,
+      "hanzi": 25949,
+      "chapters": [
+        {
+          "start": 0,
+          "label": "WAIC 开幕",
+          "group": "ai"
+        },
+        {
+          "start": 254,
+          "label": "AI 国际组织",
+          "group": "world"
+        },
+        {
+          "start": 507,
+          "label": "教育界的参与",
+          "group": "education"
+        },
+        {
+          "start": 724,
+          "label": "机器人展览",
+          "group": "engineering"
+        },
+        {
+          "start": 1007,
+          "label": "算力与开源模型",
+          "group": "ai"
+        },
+        {
+          "start": 1311,
+          "label": "美国模型动态",
+          "group": "ai"
+        },
+        {
+          "start": 1500,
+          "label": "世界杯半决赛",
+          "group": "culture"
+        },
+        {
+          "start": 2012,
+          "label": "决赛阵容",
+          "group": "culture"
+        },
+        {
+          "start": 2502,
+          "label": "足球理念",
+          "group": "culture"
+        },
+        {
+          "start": 2699,
+          "label": "球员选拔",
+          "group": "culture"
+        },
+        {
+          "start": 3153,
+          "label": "青少年训练",
+          "group": "culture"
+        },
+        {
+          "start": 3505,
+          "label": "女足发展",
+          "group": "culture"
+        },
+        {
+          "start": 3833,
+          "label": "中国足球前景",
+          "group": "culture"
+        },
+        {
+          "start": 3897,
+          "label": "数学人才培养",
+          "group": "education"
+        },
+        {
+          "start": 4430,
+          "label": "数学研究与规模",
+          "group": "education"
+        },
+        {
+          "start": 4889,
+          "label": "智能体工作场景",
+          "group": "ai"
+        },
+        {
+          "start": 5531,
+          "label": "AI 自我改进",
+          "group": "ai"
+        }
+      ]
+    },
+    {
+      "id": "223",
+      "title": "2nd IMPACT",
+      "label": "第223期 2nd IMPACT",
+      "date": "2026-07-26",
+      "duration": 7528,
+      "homepage": "https://wav.pub/e/WPDL_AXExQuJubREgKYEqyGFqdAxKgEtKLyPrfvpafhzHppqkdLUeVKDfhmHcQf-1d",
+      "audio": "https://tk.wavpub.com/WPDL_AXExQuJubREgKYEqyGFqdAxKgEtKLyPrfvpafhzHppqkdLUeVKDfhmHcQf-1d.mp3",
+      "source_url": "https://github.com/joqk12345/Podcast-Subtitle/blob/c494fc162d12383adb4ee5c7e0a0b59468497acf/pie-srt/v2/pie-ep223.mp3.srt",
+      "original_sha256": "70007e275308deb671dcf8863dabdc09d0e0ac663cfd4ef781e6c3377b68fd02",
+      "txt_sha256": "1fd6b431f9cd76dc42d50a74f920c0865aae37f7e02501921e904f174732c65f",
+      "srt_sha256": "9d12459ea8962d2733653baf8351f9b3fcfd1e590fc6023abf352c84a588d124",
+      "audio_sha256": null,
+      "paragraphs": 281,
+      "cues": 2518,
+      "hanzi": 30974,
+      "chapters": [
+        {
+          "start": 0,
+          "label": "菲尔兹奖",
+          "group": "education"
+        },
+        {
+          "start": 1546,
+          "label": "日本舆论",
+          "group": "society"
+        },
+        {
+          "start": 2385,
+          "label": "梁文锋言论",
+          "group": "ai"
+        },
+        {
+          "start": 3299,
+          "label": "Kimi K3 与开源",
+          "group": "ai"
+        },
+        {
+          "start": 5109,
+          "label": "行为经济学",
+          "group": "education"
+        },
+        {
+          "start": 5716,
+          "label": "幻想文学",
+          "group": "culture"
+        }
+      ]
+    },
+    {
+      "id": "224",
+      "title": "AI 大势加速演进",
+      "label": "第224期 AI 大势加速演进",
+      "date": "2026-08-01",
+      "duration": 6630,
+      "homepage": "https://wav.pub/e/WPDL_xRTjdvTPTPnyNuxzNAneSTmGakssDxwzPxBvJXNLLzJgJfvBssWDAwQbPp-b8",
+      "audio": "https://tk.wavpub.com/WPDL_xRTjdvTPTPnyNuxzNAneSTmGakssDxwzPxBvJXNLLzJgJfvBssWDAwQbPp-b8.mp3",
+      "source_url": "https://github.com/joqk12345/Podcast-Subtitle/blob/c494fc162d12383adb4ee5c7e0a0b59468497acf/pie-srt/v2/pie-ep224.mp3.srt",
+      "original_sha256": "44f2dd65257c76caa8d92dd760300a2c3258af721e7901e704f3f6337a8d88dc",
+      "txt_sha256": "5991ba3f28313e9afb278d624771107703dc46ad930a805e3f9284c8fe2f344f",
+      "srt_sha256": "74e82ece0e4fdd7b5a02a1ee8571f8c9605e71eb72a80095a9969fe3f6bb3a80",
+      "audio_sha256": null,
+      "paragraphs": 243,
+      "cues": 2284,
+      "hanzi": 27833,
+      "chapters": [
+        {
+          "start": 0,
+          "label": "节目预告",
+          "group": "society"
+        },
+        {
+          "start": 99,
+          "label": "柯洁与围棋",
+          "group": "culture"
+        },
+        {
+          "start": 1176,
+          "label": "网络历史争论",
+          "group": "society"
+        },
+        {
+          "start": 2125,
+          "label": "数学家的公众形象",
+          "group": "education"
+        },
+        {
+          "start": 3253,
+          "label": "东野圭吾作品",
+          "group": "culture"
+        },
+        {
+          "start": 4570,
+          "label": "大模型发展方向",
+          "group": "ai"
+        }
+      ]
+    },
+    {
+      "id": "225",
+      "title": "BYD 白船事件",
+      "label": "第225期 BYD 白船事件",
+      "date": "2026-08-08",
+      "duration": 6264,
+      "homepage": "https://wav.pub/e/WPDL_yHwTXBzDFYszAJmYKSmtfgfAewWfzTACLgSpNdfYRMhNDRbjJJpWACJTAC-bd",
+      "audio": "https://tk.wavpub.com/WPDL_yHwTXBzDFYszAJmYKSmtfgfAewWfzTACLgSpNdfYRMhNDRbjJJpWACJTAC-bd.mp3",
+      "source_url": "https://github.com/joqk12345/Podcast-Subtitle/blob/c494fc162d12383adb4ee5c7e0a0b59468497acf/pie-srt/v2/pie-ep225.mp3.srt",
+      "original_sha256": "0ce19ba77bb9770fd45804b20c099585850d63798c9f27d907a7bd94f811339d",
+      "txt_sha256": "fd0bcedf748b7ce5ca7d9ea9fa849f2049fd817fc013aafdd131a8b2bb8d0151",
+      "srt_sha256": "ff0aff9609419b415f5e9a50338ddc9ad0eb14b5fa1ae07ab2c40076933e3151",
+      "audio_sha256": null,
+      "paragraphs": 239,
+      "cues": 2174,
+      "hanzi": 26900,
+      "chapters": [
+        {
+          "start": 1,
+          "label": "网络舆论与平台",
+          "group": "society"
+        },
+        {
+          "start": 1346,
+          "label": "互联网企业谈 AI",
+          "group": "business"
+        },
+        {
+          "start": 2533,
+          "label": "谷歌团队变化",
+          "group": "business"
+        },
+        {
+          "start": 3331,
+          "label": "比亚迪与日本市场",
+          "group": "business"
+        },
+        {
+          "start": 4903,
+          "label": "高校聘任",
+          "group": "education"
+        }
+      ]
+    },
+    {
+      "id": "226",
+      "title": "龙餐馆告诉世界什么",
+      "label": "第226期 龙餐馆告诉世界什么",
+      "date": "2026-08-16",
+      "duration": 5954,
+      "homepage": "https://wav.pub/e/WPTK_vjVfRuYkTGNcUN7H",
+      "audio": "https://tk.wavpub.com/WPTK_vjVfRuYkTGNcUN7H-06c09268f9ef.mp3",
+      "source_url": "https://github.com/joqk12345/Podcast-Subtitle/blob/c494fc162d12383adb4ee5c7e0a0b59468497acf/pie-srt/v2/pie-ep226.mp3.srt",
+      "original_sha256": "12da38a15347560449711ebc9bddee5f17a9d3fe3514aff96012a41a2cdc7b72",
+      "txt_sha256": "fd1908dfd9d44b89661ab72901dd776ad18329039e15ffe419de29c757ce5295",
+      "srt_sha256": "c7d1873659d05f88149d23b6add18df87c3fe39b181a99860a2d8d301e95373e",
+      "audio_sha256": null,
+      "paragraphs": 221,
+      "cues": 2161,
+      "hanzi": 25860,
+      "chapters": [
+        {
+          "start": 0,
+          "label": "DeepSeek 的工具",
+          "group": "ai"
+        },
+        {
+          "start": 1506,
+          "label": "AI 与数学猜想",
+          "group": "education"
+        },
+        {
+          "start": 2563,
+          "label": "上海书展",
+          "group": "culture"
+        },
+        {
+          "start": 3639,
+          "label": "电影《龙餐馆》",
+          "group": "culture"
+        }
+      ]
+    },
+    {
+      "id": "227",
+      "title": "钟馗啥时候来",
+      "label": "第227期 钟馗啥时候来",
+      "date": "2026-08-23",
+      "duration": 8336,
+      "homepage": "https://wav.pub/e/WPTK_hKeKjJJkRI8sCaJh",
+      "audio": "https://tk.wavpub.com/WPTK_hKeKjJJkRI8sCaJh-6e832f1a1d0b.mp3",
+      "source_url": "https://github.com/joqk12345/Podcast-Subtitle/blob/c494fc162d12383adb4ee5c7e0a0b59468497acf/pie-srt/v2/pie-ep227.mp3.srt",
+      "original_sha256": "0b1f6cf2b9356e85daf5a54543d21053c82ab16392240aa9dfb46861cd5e621e",
+      "txt_sha256": "56fbc29d4c24d90ea1e0596ff4cea660d773b9d7d5d563d18665c8499c5ed45a",
+      "srt_sha256": "77a60463258c455b7c28c1259f51e14dc7a154558df8ca99f7c9477b294668f3",
+      "audio_sha256": null,
+      "paragraphs": 314,
+      "cues": 2811,
+      "hanzi": 34799,
+      "chapters": [
+        {
+          "start": 0,
+          "label": "火箭回收",
+          "group": "engineering"
+        },
+        {
+          "start": 757,
+          "label": "《黑神话》预告",
+          "group": "culture"
+        },
+        {
+          "start": 2125,
+          "label": "《影之刃零》",
+          "group": "culture"
+        },
+        {
+          "start": 3344,
+          "label": "学者与网络传播",
+          "group": "society"
+        },
+        {
+          "start": 4278,
+          "label": "诺兰作品",
+          "group": "culture"
+        },
+        {
+          "start": 4810,
+          "label": "智能体下一步",
+          "group": "ai"
+        },
+        {
+          "start": 6378,
+          "label": "《我们生活在南京》",
+          "group": "culture"
+        },
+        {
+          "start": 7171,
+          "label": "《挽救计划》",
+          "group": "culture"
+        },
+        {
+          "start": 7657,
+          "label": "SDD 技术读物",
+          "group": "software"
+        }
+      ]
+    },
+    {
+      "id": "228",
+      "title": "机器人运动会",
+      "label": "第228期 机器人运动会",
+      "date": "2026-08-30",
+      "duration": 6041,
+      "homepage": "https://wav.pub/e/WPTK_ZTTOHGVL9a52jka8",
+      "audio": "https://tk.wavpub.com/WPTK_ZTTOHGVL9a52jka8-ab402ce826e0.mp3",
+      "source_url": "https://github.com/joqk12345/Podcast-Subtitle/blob/c494fc162d12383adb4ee5c7e0a0b59468497acf/pie-srt/v2/pie-ep228.mp3.srt",
+      "original_sha256": "eb0bc32d4bc6a80676660b3a73611c41759438197067ba6c331463df6ffc8768",
+      "txt_sha256": "09970f151e4aafb0e9793ddd19506d67b6221b86f486b6d77801c00879a7d728",
+      "srt_sha256": "09182d6917b2ee5c083f16fac55cb6b7320339bd301da015f01294592368d954",
+      "audio_sha256": null,
+      "paragraphs": 231,
+      "cues": 2066,
+      "hanzi": 24939,
+      "chapters": [
+        {
+          "start": 0,
+          "label": "吉隆与高原生态",
+          "group": "engineering"
+        },
+        {
+          "start": 1254,
+          "label": "科隆游戏展",
+          "group": "culture"
+        },
+        {
+          "start": 1961,
+          "label": "英伟达和 Hugging Face",
+          "group": "ai"
+        },
+        {
+          "start": 3074,
+          "label": "GLM 与算力",
+          "group": "ai"
+        },
+        {
+          "start": 3872,
+          "label": "人形机器人赛事",
+          "group": "engineering"
+        },
+        {
+          "start": 4794,
+          "label": "FDE 岗位",
+          "group": "business"
+        }
+      ]
+    },
+    {
+      "id": "229",
+      "title": "永远的钟鼓楼",
+      "label": "第229期 永远的钟鼓楼",
+      "date": "2026-09-05",
+      "duration": 5133,
+      "homepage": "https://wav.pub/e/WPTK_pFm4xzOVLpphYkvU",
+      "audio": "https://tk.wavpub.com/WPTK_pFm4xzOVLpphYkvU-ef603385a74b.mp3",
+      "source_url": "https://github.com/joqk12345/Podcast-Subtitle/blob/c494fc162d12383adb4ee5c7e0a0b59468497acf/pie-srt/v2/pie-ep229.mp3.srt",
+      "original_sha256": "29a53af68c7989c4a7416324397d2359e1d36140c65424b714d09cc44fbae7e1",
+      "txt_sha256": "1e50893c93691f983581875f87b18d8afc173ff0865ec4cbda1960d37cb9e3a0",
+      "srt_sha256": "e80352b0e39c759c8d24cde6b2dddcff5b0919d4e2c57fb41b22df886f75390a",
+      "audio_sha256": null,
+      "paragraphs": 192,
+      "cues": 1851,
+      "hanzi": 21259,
+      "chapters": [
+        {
+          "start": 0,
+          "label": "何勇与摇滚",
+          "group": "culture"
+        },
+        {
+          "start": 637,
+          "label": "唐朝乐队",
+          "group": "culture"
+        },
+        {
+          "start": 888,
+          "label": "航母维护",
+          "group": "engineering"
+        },
+        {
+          "start": 1599,
+          "label": "美日关系",
+          "group": "world"
+        },
+        {
+          "start": 2600,
+          "label": "短剧消费",
+          "group": "society"
+        },
+        {
+          "start": 3657,
+          "label": "模型开发者生态",
+          "group": "ai"
+        }
+      ]
+    },
+    {
+      "id": "230",
+      "title": "AI 公司偷袭数学界",
+      "label": "第230期 AI 公司偷袭数学界",
+      "date": "2026-09-12",
+      "duration": 6152,
+      "homepage": "https://wav.pub/e/WPTK_56RozNq3RiyxZSH7",
+      "audio": "https://tk.wavpub.com/WPTK_56RozNq3RiyxZSH7.mp3",
+      "source_url": "https://github.com/joqk12345/Podcast-Subtitle/blob/c494fc162d12383adb4ee5c7e0a0b59468497acf/pie-srt/v2/pie-ep230.mp3.srt",
+      "original_sha256": "afb4b899d7710855b7b71e1270bf116f6d39a3f2e0d7a0c08d627321066c601d",
+      "txt_sha256": "25e85eef7bc5734e97b543be0c6d9602d498882772bae382157b457307e0fa7b",
+      "srt_sha256": "a2597af77ffe248566ae4b46d0f9f6bc24158248b9e5903f2c1e7eaf8f361eb6",
+      "audio_sha256": null,
+      "paragraphs": 229,
+      "cues": 2169,
+      "hanzi": 26402,
+      "chapters": [
+        {
+          "start": 0,
+          "label": "苹果产品设计",
+          "group": "business"
+        },
+        {
+          "start": 1058,
+          "label": "DeepSeek 的更新",
+          "group": "ai"
+        },
+        {
+          "start": 2291,
+          "label": "AI 与数学成果发表",
+          "group": "education"
+        },
+        {
+          "start": 3740,
+          "label": "数学研究规范",
+          "group": "education"
+        },
+        {
+          "start": 3956,
+          "label": "日本汇率与债市",
+          "group": "world"
+        },
+        {
+          "start": 4709,
+          "label": "日本产业政策",
+          "group": "world"
+        },
+        {
+          "start": 5315,
+          "label": "英语教学",
+          "group": "education"
+        }
+      ]
+    },
+    {
+      "id": "231",
+      "title": "Anthropic 求监管",
+      "label": "第231期 Anthropic 求监管",
+      "date": "2026-09-20",
+      "duration": 7596,
+      "homepage": "https://wav.pub/e/WPTK_5latfK3bUxZnfkKr",
+      "audio": "https://tk.wavpub.com/WPTK_5latfK3bUxZnfkKr.mp3",
+      "source_url": "https://github.com/joqk12345/Podcast-Subtitle/blob/c494fc162d12383adb4ee5c7e0a0b59468497acf/pie-srt/v2/pie-ep231.mp3.srt",
+      "original_sha256": "b16e243f5b4e998be954a35c5ee634c5ea5c9779d61236b371375e61b8838944",
+      "txt_sha256": "11968f1bc58506171a0121523932e256b791b7a29b19e09c9a7576cd3dd00796",
+      "srt_sha256": "eb335c7ca630b275595eea06d6311efa3ac47ec824f7aba02c785fb562d35116",
+      "audio_sha256": null,
+      "paragraphs": 285,
+      "cues": 2595,
+      "hanzi": 31528,
+      "chapters": [
+        {
+          "start": 1,
+          "label": "香山论坛",
+          "group": "world"
+        },
+        {
+          "start": 285,
+          "label": "金砖合作史",
+          "group": "world"
+        },
+        {
+          "start": 942,
+          "label": "峰会宣言",
+          "group": "world"
+        },
+        {
+          "start": 1383,
+          "label": "全球南方",
+          "group": "world"
+        },
+        {
+          "start": 1977,
+          "label": "Anthropic 与数据",
+          "group": "ai"
+        },
+        {
+          "start": 2599,
+          "label": "METR 的资金",
+          "group": "ai"
+        },
+        {
+          "start": 3144,
+          "label": "工程师的文章",
+          "group": "software"
+        },
+        {
+          "start": 3832,
+          "label": "试用 Omarchy",
+          "group": "software"
+        },
+        {
+          "start": 4512,
+          "label": "开源捐助",
+          "group": "software"
+        },
+        {
+          "start": 5117,
+          "label": "词元经济",
+          "group": "ai"
+        },
+        {
+          "start": 5677,
+          "label": "《鬼武者》",
+          "group": "culture"
+        },
+        {
+          "start": 7197,
+          "label": "关于 1816 年的书",
+          "group": "culture"
+        }
+      ]
+    },
+    {
+      "id": "232",
+      "title": "该如何看待 Jev",
+      "label": "第232期 该如何看待 Jev",
+      "date": "2026-09-27",
+      "duration": 6368,
+      "homepage": "https://wav.pub/e/WPTK_d4m7DGEhZvRqNMsZ",
+      "audio": "https://tk.wavpub.com/WPTK_d4m7DGEhZvRqNMsZ.mp3",
+      "source_url": "https://github.com/joqk12345/Podcast-Subtitle/blob/c494fc162d12383adb4ee5c7e0a0b59468497acf/pie-srt/v2/pie-ep232.mp3.srt",
+      "original_sha256": "d996b94eaa6c8bdb46496d73775821346fb95b858cde53fe07524c2e7ebcdd3f",
+      "txt_sha256": "a71d52e5e33bf509e6e0515a3f9fe0badcec0064d06d35b80c2d471fd371b450",
+      "srt_sha256": "05875a5fd674a28d75d59cf628351e9850e1e010d99ef8bd43675ebaedefd50e",
+      "audio_sha256": null,
+      "paragraphs": 238,
+      "cues": 2210,
+      "hanzi": 26862,
+      "chapters": [
+        {
+          "start": 0,
+          "label": "中美外交",
+          "group": "world"
+        },
+        {
+          "start": 915,
+          "label": "联合国宪章争议",
+          "group": "world"
+        },
+        {
+          "start": 1388,
+          "label": "对华援助历史",
+          "group": "world"
+        },
+        {
+          "start": 2319,
+          "label": "企业公关",
+          "group": "business"
+        },
+        {
+          "start": 3038,
+          "label": "Jev 的定位",
+          "group": "software"
+        },
+        {
+          "start": 4252,
+          "label": "Zcode 与代码隐私",
+          "group": "software"
+        },
+        {
+          "start": 5044,
+          "label": "开源教育",
+          "group": "education"
+        }
+      ]
+    },
+    {
+      "id": "233",
+      "title": "懂王从ai到si",
+      "label": "第233期 懂王从ai到si",
+      "date": "2026-10-03",
+      "duration": 5751,
+      "homepage": "https://wav.pub/e/WPTK_4eYUhi0dgxwz9ety",
+      "audio": "https://tk.wavpub.com/WPTK_4eYUhi0dgxwz9ety.mp3",
+      "source_url": "https://github.com/joqk12345/Podcast-Subtitle/blob/c494fc162d12383adb4ee5c7e0a0b59468497acf/pie-srt/v2/pie-ep233.mp3.srt",
+      "original_sha256": "c9320fb6bc0b5dfcff52c415ab5476ac3cdf70a83f616617441c197929a2cd03",
+      "txt_sha256": "f5b48163e90af4278574b67fc407979776cf9d6e68ec7e4a3455f673cdf6412a",
+      "srt_sha256": "c19910244e50e1d0be833fc51f71aced9f034b75f4e79400d0d3b5209f985818",
+      "audio_sha256": null,
+      "paragraphs": 219,
+      "cues": 2040,
+      "hanzi": 24201,
+      "chapters": [
+        {
+          "start": 5,
+          "label": "亚运成绩",
+          "group": "culture"
+        },
+        {
+          "start": 357,
+          "label": "AI 选新闻",
+          "group": "society"
+        },
+        {
+          "start": 648,
+          "label": "亚运项目",
+          "group": "culture"
+        },
+        {
+          "start": 818,
+          "label": "AI 与 SI 的命名",
+          "group": "ai"
+        },
+        {
+          "start": 1156,
+          "label": "AI 监管",
+          "group": "world"
+        },
+        {
+          "start": 1424,
+          "label": "军事自动化",
+          "group": "world"
+        },
+        {
+          "start": 1715,
+          "label": "应用授权",
+          "group": "software"
+        },
+        {
+          "start": 2049,
+          "label": "数字安全意识",
+          "group": "society"
+        },
+        {
+          "start": 2390,
+          "label": "厂商责任",
+          "group": "business"
+        },
+        {
+          "start": 2658,
+          "label": "信息分级",
+          "group": "society"
+        },
+        {
+          "start": 3255,
+          "label": "AI 软件工程",
+          "group": "software"
+        },
+        {
+          "start": 3600,
+          "label": "团队学习成本",
+          "group": "software"
+        },
+        {
+          "start": 3968,
+          "label": "实践经验分歧",
+          "group": "software"
+        },
+        {
+          "start": 4173,
+          "label": "工程团队案例",
+          "group": "software"
+        },
+        {
+          "start": 4706,
+          "label": "代际标签",
+          "group": "society"
+        },
+        {
+          "start": 4990,
+          "label": "社会变化与代沟",
+          "group": "society"
+        },
+        {
+          "start": 5399,
+          "label": "如何看待复杂问题",
+          "group": "society"
+        }
+      ]
+    },
+    {
+      "id": "234",
+      "title": "AI 界卧龙凤雏",
+      "label": "第234期 AI 界卧龙凤雏",
+      "date": "2026-10-10",
+      "duration": 5749,
+      "homepage": "https://wav.pub/e/WPTK_VkiPPKPn4uRdr8Dl",
+      "audio": "https://tk.wavpub.com/WPTK_VkiPPKPn4uRdr8Dl.mp3",
+      "source_url": "https://github.com/joqk12345/Podcast-Subtitle/blob/c494fc162d12383adb4ee5c7e0a0b59468497acf/pie-srt/v2/pie-ep234.mp3.srt",
+      "original_sha256": "7d7f535dd15aaeb0e7b49a613516c9adf0b277fe5e07d1c3f6c1c248db5debb5",
+      "txt_sha256": "a548a9749790227549268b5b298e4225af5c9f2897eb2c20658d16421446e425",
+      "srt_sha256": "7f026731c7de87598ae8118fef83de36dd70742db34c4243acba583c16c5d779",
+      "audio_sha256": null,
+      "paragraphs": 217,
+      "cues": 2944,
+      "hanzi": 24586,
+      "chapters": [
+        {
+          "start": 1,
+          "label": "诺奖话题",
+          "group": "education"
+        },
+        {
+          "start": 72,
+          "label": "AI 科研论文",
+          "group": "education"
+        },
+        {
+          "start": 1037,
+          "label": "Anthropic 与宗教",
+          "group": "ai"
+        },
+        {
+          "start": 2030,
+          "label": "常用智能体工具",
+          "group": "ai"
+        },
+        {
+          "start": 3083,
+          "label": "函数式编程",
+          "group": "software"
+        },
+        {
+          "start": 4744,
+          "label": "复杂问题的起点",
+          "group": "education"
+        }
+      ]
+    },
+    {
+      "id": "235",
+      "title": "中国巴西大对账",
+      "label": "第235期 中国巴西大对账",
+      "date": "2026-10-17",
+      "duration": 5826,
+      "homepage": "https://wav.pub/e/WPTK_wsFo5bbQuetrNrsS",
+      "audio": "https://tk.wavpub.com/WPTK_wsFo5bbQuetrNrsS.mp3",
+      "source_url": "https://github.com/joqk12345/Podcast-Subtitle/blob/c494fc162d12383adb4ee5c7e0a0b59468497acf/pie-srt/v2/pie-ep235.mp3.srt",
+      "original_sha256": "9a3aa576c18b5fba811a8d641a95952e918df9aafa13f1b9ba3b73c05f09f0fe",
+      "txt_sha256": "197d40b7aee2b08c2cdd7e2d9828539c7568b156c8095cd3ece816f08df08aec",
+      "srt_sha256": "744ba22d06ac096808efdd6f8d57e19c6f133c9ae197be23615355457b3a4ec6",
+      "audio_sha256": null,
+      "paragraphs": 219,
+      "cues": 3159,
+      "hanzi": 24527,
+      "chapters": [
+        {
+          "start": 1,
+          "label": "技术出口目录",
+          "group": "world"
+        },
+        {
+          "start": 1008,
+          "label": "巴西网友交流",
+          "group": "society"
+        },
+        {
+          "start": 1360,
+          "label": "社会政策分歧",
+          "group": "society"
+        },
+        {
+          "start": 1826,
+          "label": "政治光谱",
+          "group": "society"
+        },
+        {
+          "start": 2225,
+          "label": "面向对象设计",
+          "group": "software"
+        },
+        {
+          "start": 3624,
+          "label": "AI 陪伴",
+          "group": "ai"
+        },
+        {
+          "start": 4758,
+          "label": "地域差异",
+          "group": "society"
+        }
+      ]
+    },
+    {
+      "id": "236",
+      "title": "不一样的黑客松",
+      "label": "第236期 不一样的黑客松",
+      "date": "2026-10-25",
+      "duration": 8029,
+      "homepage": "https://wav.pub/e/WPTK_C33WWqGuLqHQNYJV",
+      "audio": "https://tk.wavpub.com/WPTK_C33WWqGuLqHQNYJV.mp3",
+      "source_url": "https://github.com/joqk12345/Podcast-Subtitle/blob/c494fc162d12383adb4ee5c7e0a0b59468497acf/pie-srt/v2/pie-ep236.mp3.srt",
+      "original_sha256": "1c8a1071b81efd05f90bf9c0c6860b50e87adaac06926ec3e09f1eac64537e22",
+      "txt_sha256": "de013864a8265407ac291fcb58c600a1063c9b09b59dc6e485e2edc315aff76d",
+      "srt_sha256": "4fab97dfa4d324ea9973222772b3e5167d5e2421b35ef474e8a55cfef0922e4b",
+      "audio_sha256": null,
+      "paragraphs": 306,
+      "cues": 4899,
+      "hanzi": 33719,
+      "chapters": [
+        {
+          "start": 1,
+          "label": "Kimi 动态",
+          "group": "ai"
+        },
+        {
+          "start": 638,
+          "label": "安全事件",
+          "group": "software"
+        },
+        {
+          "start": 1008,
+          "label": "旧系统维护",
+          "group": "software"
+        },
+        {
+          "start": 1727,
+          "label": "土耳其话题",
+          "group": "world"
+        },
+        {
+          "start": 2788,
+          "label": "DeepSeek 推理费用",
+          "group": "ai"
+        },
+        {
+          "start": 3650,
+          "label": "黑客松体验",
+          "group": "software"
+        },
+        {
+          "start": 5047,
+          "label": "工程实践读物",
+          "group": "culture"
+        },
+        {
+          "start": 5693,
+          "label": "宇宙科普",
+          "group": "culture"
+        },
+        {
+          "start": 6398,
+          "label": "BioWare 与游戏史",
+          "group": "culture"
+        }
+      ]
+    },
+    {
+      "id": "237",
+      "title": "老欧洲现形记",
+      "label": "第237期 老欧洲现形记",
+      "date": "2026-10-31",
+      "duration": 6203,
+      "homepage": "https://wav.pub/e/WPTK_s97ZvErRWm0Qqzg3",
+      "audio": "https://tk.wavpub.com/WPTK_s97ZvErRWm0Qqzg3.mp3",
+      "source_url": null,
+      "original_sha256": "a16fd78dcf29d12d2270ddb52ec686af5a1ccb2b6bb4ebda457ae54d120f4538",
+      "txt_sha256": "070d9eadbea42a38a0949486afad9034f632530a529fd1d4e3118bbc2e2bcbed",
+      "srt_sha256": "57197396cf30d2409f19253fa4887396ccc5797a1202d0d79f347066f025afcc",
+      "audio_sha256": "0449bf5934d6a22f7fcc8b2ae83c3244fab5c2e08c728b7dd9369eb57d15b774",
+      "paragraphs": 234,
+      "cues": 1734,
+      "hanzi": 27592,
+      "chapters": [
+        {
+          "start": 1,
+          "label": "《影之刃零》初体验",
+          "group": "culture"
+        },
+        {
+          "start": 878,
+          "label": "足球引发的争论",
+          "group": "culture"
+        },
+        {
+          "start": 1217,
+          "label": "德国印象",
+          "group": "world"
+        },
+        {
+          "start": 1788,
+          "label": "德国铁路",
+          "group": "engineering"
+        },
+        {
+          "start": 2273,
+          "label": "欧洲基础设施",
+          "group": "engineering"
+        },
+        {
+          "start": 2645,
+          "label": "如何看待欧洲",
+          "group": "world"
+        },
+        {
+          "start": 3125,
+          "label": "巴西与塞尔维亚",
+          "group": "world"
+        },
+        {
+          "start": 3674,
+          "label": "多国选情",
+          "group": "world"
+        },
+        {
+          "start": 3985,
+          "label": "美国中期选举",
+          "group": "world"
+        },
+        {
+          "start": 4390,
+          "label": "AI 使用的分层",
+          "group": "ai"
+        },
+        {
+          "start": 5185,
+          "label": "AI 短剧成本",
+          "group": "ai"
+        }
+      ]
+    },
+    {
+      "id": "238",
+      "title": "帝国新纪元",
+      "label": "第238期 帝国新纪元",
+      "date": "2026-11-07",
+      "duration": 6107,
+      "homepage": "https://wav.pub/e/WPTK_0g79h9C9lB3OE7o0",
+      "audio": "https://tk.wavpub.com/WPTK_0g79h9C9lB3OE7o0.mp3",
+      "source_url": null,
+      "original_sha256": "ce653f227604747122e39293f07e393436a0e3600f833f8a9cb70eb662727886",
+      "txt_sha256": "7555f2850c37ab2d4c475996dc7c6f95b6657100fc41c80c78402abcf10618d1",
+      "srt_sha256": "26e895c6ba7e892e3cb4262b043bf48d7bd651612b86172aef938cdf22fe213f",
+      "audio_sha256": "6b3976754c7e1066d9d4bbe71ec1a37eeaf07c25fb1bd4f6265c6db44798c83c",
+      "paragraphs": 234,
+      "cues": 1747,
+      "hanzi": 27083,
+      "chapters": [
+        {
+          "start": 1,
+          "label": "游戏通关感受",
+          "group": "culture"
+        },
+        {
+          "start": 229,
+          "label": "动作反馈",
+          "group": "culture"
+        },
+        {
+          "start": 704,
+          "label": "战斗操作",
+          "group": "culture"
+        },
+        {
+          "start": 952,
+          "label": "地图设计",
+          "group": "culture"
+        },
+        {
+          "start": 1161,
+          "label": "游戏市场反响",
+          "group": "culture"
+        },
+        {
+          "start": 1480,
+          "label": "试用 SuperAgent",
+          "group": "ai"
+        },
+        {
+          "start": 1917,
+          "label": "智能体架构",
+          "group": "ai"
+        },
+        {
+          "start": 2468,
+          "label": "权重与编程",
+          "group": "ai"
+        },
+        {
+          "start": 2963,
+          "label": "美国选举结果",
+          "group": "world"
+        },
+        {
+          "start": 3527,
+          "label": "民主党人物",
+          "group": "world"
+        },
+        {
+          "start": 3944,
+          "label": "AI 与选举",
+          "group": "society"
+        },
+        {
+          "start": 4389,
+          "label": "监管与估值",
+          "group": "world"
+        },
+        {
+          "start": 4705,
+          "label": "宗教与神话",
+          "group": "culture"
+        },
+        {
+          "start": 5282,
+          "label": "论坛往事",
+          "group": "society"
+        },
+        {
+          "start": 5793,
+          "label": "开源年会预告",
+          "group": "software"
+        }
+      ]
+    },
+    {
+      "id": "239",
+      "title": "帝国的绞杀",
+      "label": "第239期 帝国的绞杀",
+      "date": "2026-11-14",
+      "duration": 5580,
+      "homepage": "https://wav.pub/e/WPTK_ROOh3UZTKKWl4ca7",
+      "audio": "https://tk.wavpub.com/WPTK_ROOh3UZTKKWl4ca7.mp3",
+      "source_url": null,
+      "original_sha256": "4022f6119b57b1d991b92a98de1befd64da56054852acec2d558327f0840f87b",
+      "txt_sha256": "d5f713457e453d57a72361c45c73cff01e002ee32cb718ebcfd4bf553d40794a",
+      "srt_sha256": "81e267d44815a1ff178ee96c8421abc36a6039bf14c77be8fc5ddbde0a81e277",
+      "audio_sha256": "d9ac2b3a1277a7bbac5d53ceb3a84453c6a05ba2f52bf4e944303ff541389c2d",
+      "paragraphs": 214,
+      "cues": 1566,
+      "hanzi": 24412,
+      "chapters": [
+        {
+          "start": 0,
+          "label": "Nous 模型争议",
+          "group": "ai"
+        },
+        {
+          "start": 888,
+          "label": "700 号码服务",
+          "group": "society"
+        },
+        {
+          "start": 1578,
+          "label": "黄仁勋的角色",
+          "group": "business"
+        },
+        {
+          "start": 2297,
+          "label": "华裔科学家",
+          "group": "education"
+        },
+        {
+          "start": 2697,
+          "label": "英伟达的处境",
+          "group": "business"
+        },
+        {
+          "start": 3231,
+          "label": "国产替代",
+          "group": "engineering"
+        },
+        {
+          "start": 3698,
+          "label": "后续观察",
+          "group": "business"
+        },
+        {
+          "start": 4103,
+          "label": "C++ 标准讨论",
+          "group": "software"
+        },
+        {
+          "start": 4727,
+          "label": "旧语言新实验",
+          "group": "software"
+        }
+      ]
+    },
+    {
+      "id": "240",
+      "title": "深圳时刻",
+      "label": "第240期 深圳时刻",
+      "date": "2026-11-20",
+      "duration": 7690,
+      "homepage": "https://wav.pub/e/WPTK_Wb0BQtmS3aR36fxs",
+      "audio": "https://tk.wavpub.com/WPTK_Wb0BQtmS3aR36fxs.mp3",
+      "source_url": null,
+      "original_sha256": "bb415fad7e41c3d86a788a30d28ed9c971a1af47e5837b41ac1ad45ed6084d8d",
+      "txt_sha256": "f2b142f227e9d50b932ef5b55a753e2a5b953f9f002b53b3733440a78673c7b3",
+      "srt_sha256": "50325387e0d3ed38774defead5755391266abb1b1f719e4c612db3b8f41eda51",
+      "audio_sha256": "72748cdf445e32b8759c11d311411d43fce772006a7fc65a101862bb15a9961b",
+      "paragraphs": 292,
+      "cues": 2130,
+      "hanzi": 33230,
+      "chapters": [
+        {
+          "start": 1,
+          "label": "Anthropic 上市",
+          "group": "business"
+        },
+        {
+          "start": 516,
+          "label": "AI 企业估值",
+          "group": "business"
+        },
+        {
+          "start": 974,
+          "label": "微软服务故障",
+          "group": "software"
+        },
+        {
+          "start": 1513,
+          "label": "自动编程与质量",
+          "group": "software"
+        },
+        {
+          "start": 2027,
+          "label": "中国开源年会",
+          "group": "software"
+        },
+        {
+          "start": 3241,
+          "label": "深圳与 APEC",
+          "group": "world"
+        },
+        {
+          "start": 3828,
+          "label": "晚宴曲目",
+          "group": "culture"
+        },
+        {
+          "start": 4251,
+          "label": "会谈与声明",
+          "group": "world"
+        },
+        {
+          "start": 4905,
+          "label": "日本外交",
+          "group": "world"
+        },
+        {
+          "start": 5256,
+          "label": "国产动作游戏",
+          "group": "culture"
+        },
+        {
+          "start": 6504,
+          "label": "睡眠研究",
+          "group": "engineering"
+        },
+        {
+          "start": 7145,
+          "label": "行为科学",
+          "group": "education"
+        }
+      ]
+    },
+    {
+      "id": "241",
+      "title": "猜想的黎曼",
+      "label": "第241期 猜想的黎曼",
+      "date": "2026-11-29",
+      "duration": 5945,
+      "homepage": "https://wav.pub/e/WPTK_Hv2naE0H6lekvywV",
+      "audio": "https://tk.wavpub.com/WPTK_Hv2naE0H6lekvywV.m4a",
+      "source_url": null,
+      "original_sha256": "76c45c8536f76ae72e82f9f62eb73ab379b6371f7115e10843b7bf1281e5a896",
+      "txt_sha256": "5b5310093f307f79f9a69a30563928b58d653aee7d7df18f74fda813e08ff34a",
+      "srt_sha256": "bef20633a22cd9f10e915e09c30e698f3b452a163f434e2a410d1d806b4b4e5b",
+      "audio_sha256": "e85f4f6949d60f5c87bfc77bda05ae7f5fc08d19ca474a231ed9f786692b188c",
+      "paragraphs": 225,
+      "cues": 1653,
+      "hanzi": 25776,
+      "chapters": [
+        {
+          "start": 1,
+          "label": "黄仁勋与英伟达",
+          "group": "business"
+        },
+        {
+          "start": 1613,
+          "label": "开源模型路线",
+          "group": "ai"
+        },
+        {
+          "start": 2634,
+          "label": "多智能体工具",
+          "group": "ai"
+        },
+        {
+          "start": 3498,
+          "label": "黎曼猜想与形式验证",
+          "group": "education"
+        },
+        {
+          "start": 4853,
+          "label": "数学与工程",
+          "group": "education"
+        }
+      ]
+    },
+    {
+      "id": "242",
+      "title": "当 GTA 不再是 GTA",
+      "label": "第242期 当 GTA 不再是 GTA",
+      "date": "2026-12-05",
+      "duration": 6003,
+      "homepage": "https://wav.pub/e/WPTK_EjSZ0RCBwQMHPkQw",
+      "audio": "https://tk.wavpub.com/WPTK_EjSZ0RCBwQMHPkQw.m4a",
+      "source_url": null,
+      "original_sha256": "ea57f2242070be33e65355264ba50c135b1c9e814fb39a3093c92a81832fc9a8",
+      "txt_sha256": "524935b6086b85823de850000a0f4a263c4b7d76a7f784d9f307b05a513f6f4a",
+      "srt_sha256": "9eb91f39accd4734b675f2087e6643c2ede5f9d027e7c517024ab4c9839bc1ea",
+      "audio_sha256": "bebae997a4bc02a4d589db0a8b4248054bbdfd1fa42fbcce16015d911634e324",
+      "paragraphs": 227,
+      "cues": 1670,
+      "hanzi": 26626,
+      "chapters": [
+        {
+          "start": 1,
+          "label": "千问本地部署",
+          "group": "ai"
+        },
+        {
+          "start": 411,
+          "label": "国会听证会",
+          "group": "world"
+        },
+        {
+          "start": 1263,
+          "label": "微短剧制作",
+          "group": "society"
+        },
+        {
+          "start": 2419,
+          "label": "中餐与家庭记忆",
+          "group": "culture"
+        },
+        {
+          "start": 3191,
+          "label": "GTA 评分",
+          "group": "culture"
+        },
+        {
+          "start": 3757,
+          "label": "玩家与开发者",
+          "group": "culture"
+        },
+        {
+          "start": 4933,
+          "label": "密码迁移话题",
+          "group": "software"
+        },
+        {
+          "start": 5558,
+          "label": "加密与公众认知",
+          "group": "society"
+        }
+      ]
+    },
+    {
+      "id": "243",
+      "title": "帝国生存指南",
+      "label": "第243期 帝国生存指南",
+      "date": "2026-12-12",
+      "duration": 7226,
+      "homepage": "https://wav.pub/e/WPTK_to75gBu8Zi9ifbRM",
+      "audio": "https://tk.wavpub.com/WPTK_to75gBu8Zi9ifbRM.m4a",
+      "source_url": null,
+      "original_sha256": "d82ca054eddc250d0ef9040e1ac9c38eef7ed4b0a280fd47501132e68586b7a3",
+      "txt_sha256": "c0470b5b6230e4cd30703ebadc4ed8d03a354de4f21b8a2d9e0b4b29f3e4e5d8",
+      "srt_sha256": "79f8662097e61954244fe3d7eaeace692e78103e1322984a80392c12fb307d70",
+      "audio_sha256": "abd1a2f92c244461d3e7ef4df0a1eac9e6eb86b57e30cb28f2ec36bdc90c721f",
+      "paragraphs": 271,
+      "cues": 2032,
+      "hanzi": 31874,
+      "chapters": [
+        {
+          "start": 1,
+          "label": "以色列选举",
+          "group": "world"
+        },
+        {
+          "start": 471,
+          "label": "加密新闻",
+          "group": "society"
+        },
+        {
+          "start": 902,
+          "label": "珠海航展",
+          "group": "engineering"
+        },
+        {
+          "start": 2346,
+          "label": "纽约地铁事件",
+          "group": "society"
+        },
+        {
+          "start": 4439,
+          "label": "全球开源报告",
+          "group": "software"
+        },
+        {
+          "start": 5603,
+          "label": "管理学畅销书",
+          "group": "culture"
+        }
+      ]
+    },
+    {
+      "id": "244",
+      "title": "预防瘫坐在地",
+      "label": "第244期 预防瘫坐在地",
+      "date": "2026-12-19",
+      "duration": 7700,
+      "homepage": "https://wav.pub/e/WPTK_WMdxWlseEmRecXpD",
+      "audio": "https://tk.wavpub.com/WPTK_WMdxWlseEmRecXpD.m4a",
+      "source_url": null,
+      "original_sha256": "2aed1d8ab857aba05cedba91a286739c3eaa842082bebf537002aa3bfd1a4e7a",
+      "txt_sha256": "2adc8c90efe89f48f7dad2d9bd35f76918ea34f657b0c4b4a412b068aece769c",
+      "srt_sha256": "ac90fa479d556114a4ff3fdcdf1ac0b6b837c43473fc88a7de81665b162d349c",
+      "audio_sha256": "35f80b2258e341390068e53c998684fdb1922300f7149bb3eda9b57699bcb61f",
+      "paragraphs": 293,
+      "cues": 2127,
+      "hanzi": 32780,
+      "chapters": [
+        {
+          "start": 1,
+          "label": "DeepSeek 与 DSH",
+          "group": "ai"
+        },
+        {
+          "start": 320,
+          "label": "榜单可信度",
+          "group": "ai"
+        },
+        {
+          "start": 1242,
+          "label": "本地模型对比",
+          "group": "ai"
+        },
+        {
+          "start": 2362,
+          "label": "AI 演示辨析",
+          "group": "ai"
+        },
+        {
+          "start": 3991,
+          "label": "武汉过早",
+          "group": "culture"
+        },
+        {
+          "start": 5368,
+          "label": "软件需求读物",
+          "group": "culture"
+        },
+        {
+          "start": 5907,
+          "label": "《富士日记》",
+          "group": "culture"
+        },
+        {
+          "start": 6619,
+          "label": "日本推理小说",
+          "group": "culture"
+        }
+      ]
+    },
+    {
+      "id": "245",
+      "title": "人类公敌",
+      "label": "第245期 人类公敌",
+      "date": "2026-12-26",
+      "duration": 6040,
+      "homepage": "https://wav.pub/e/WPTK_xgr5peE7EavUArUw",
+      "audio": "https://tk.wavpub.com/WPTK_xgr5peE7EavUArUw.m4a",
+      "source_url": null,
+      "original_sha256": "07ffe42ef4d54abb388a62b426a7c833b4da4082dcd22aac4ab0052ef3789794",
+      "txt_sha256": "5ec7185e938612cc26df8313345e3a748797488ce6a7e65f0e6083644e231feb",
+      "srt_sha256": "67167d60c973983740c52988c777d5fd91437d1536675a2cf126969aaab881e2",
+      "audio_sha256": "ad6f50836f39373a878ba3c68ad1443dab65f72e14a6e1d74f5384f091eb54eb",
+      "paragraphs": 224,
+      "cues": 1664,
+      "hanzi": 25870,
+      "chapters": [
+        {
+          "start": 1,
+          "label": "芯片出口法案",
+          "group": "world"
+        },
+        {
+          "start": 727,
+          "label": "国家认同",
+          "group": "society"
+        },
+        {
+          "start": 1132,
+          "label": "长臂管辖",
+          "group": "world"
+        },
+        {
+          "start": 1654,
+          "label": "政策回应",
+          "group": "world"
+        },
+        {
+          "start": 1978,
+          "label": "编程语言与测试",
+          "group": "software"
+        },
+        {
+          "start": 2641,
+          "label": "验证和类型系统",
+          "group": "software"
+        },
+        {
+          "start": 3220,
+          "label": "Anthropic 争议",
+          "group": "ai"
+        },
+        {
+          "start": 3511,
+          "label": "开源定义与使用限制",
+          "group": "software"
+        },
+        {
+          "start": 4126,
+          "label": "许可兼容与诉讼",
+          "group": "software"
+        },
+        {
+          "start": 4690,
+          "label": "网络流行语",
+          "group": "society"
+        },
+        {
+          "start": 5232,
+          "label": "手机换代的比喻",
+          "group": "culture"
+        },
+        {
+          "start": 5537,
+          "label": "AI 使用与判断力",
+          "group": "ai"
+        }
+      ]
+    }
+  ]
+}
