@@ -67,7 +67,9 @@
     const year=s.year;const code=s.e.n.padStart(3,'0');
     rect(44,43,22,22,orange);dot(55,54,6,paper);
     text('后互联网时代的乱弹',80,63,21);
-    text('THF    /    SOUNDPRINT    ·    '+year,389,62,18,'#43625c','monospace');
+    ctx.textAlign='right';
+    text('THF   /   SOUNDPRINT   ·   '+year,718,62,18,'#43625c','monospace',500,355);
+    ctx.textAlign='left';
     rect(44,89,674,1,'#aab3a3');
     text(s.e.title,42,161,46,ink,serif,700,670);
     text(s.q||s.e.ch[0][1],45,205,23,'#3b5650',sans,500,670);

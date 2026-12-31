@@ -7,20 +7,20 @@
 <meta name="referrer" content="no-referrer">
 <title>乱弹声纹 · 后互联网时代的乱弹</title>
 <meta name="description" content="拨动一张由每期节目组成的唱片，看谈话怎样生长，发现藏在标题之外的讨论。为喜欢的一期带走一张声纹票根。">
-<link rel="stylesheet" href="assets/soundprint.css">
+<link rel="stylesheet" href="assets/soundprint.css?v=2">
 <script defer src="assets/catalog.js"></script>
 <script defer src="assets/core.js"></script>
 <script defer src="assets/stars/index.js"></script>
 <script defer src="assets/star-index.js"></script>
 <script defer src="assets/sound-facts.js"></script>
 <script defer src="assets/sound-stats.js"></script>
-<script defer src="assets/sound-art.js"></script>
-<script defer src="assets/soundprint.js"></script>
+<script defer src="assets/sound-art.js?v=2"></script>
+<script defer src="assets/soundprint.js?v=2"></script>
 </head>
 <body id="top">
 <header><div class="wrap row">
   <a href="index.html" class="brand"><i aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></i>后互联网时代的乱弹</a>
-  <div class="nav"><a href="index.html">听众首页</a><a href="stars.html">乱弹星图</a><a href="#notes">读图说明</a><button class="share" data-share>分享 <span>↗</span></button></div>
+  <div class="nav"><a href="index.html">听众首页</a><a href="stars.html">乱弹星图</a><a href="#notes">读图说明</a><button class="share" data-share="top">分享 <span>↗</span></button></div>
 </div></header>
 <div id="wait" role="status">正在绘制每一期的声纹…</div>
 <noscript>打开这份交互图册需要 JavaScript。也可以直接读<a href="https://github.com/X-lab2017/Tech-Human-Future">节目文字稿</a>。</noscript>
@@ -49,6 +49,7 @@
 <nav id="contents" aria-label="数据章节"><div class="wrap">
   <a href="#top" class="toTop" aria-label="回到唱片">◉ <span>乱弹声纹</span></a>
   <a href="#rhythm">01　周历</a><a href="#weave">02　长卷</a><a href="#tides">03　潮汐</a><a href="#titles">04　标题之外</a><a href="#pairs">05　词语相遇</a><a href="#once">06　一面之缘</a><a href="#ticket">07　我的票根</a>
+  <button id="chapterShare" data-share aria-label="复制当前章节的链接">分享<span>本章</span> ↗</button>
 </div><i></i></nav>
 <section id="rhythm" class="wrap section">
   <div class="kicker">01 <i></i> 节目的周历</div>
@@ -65,7 +66,7 @@
     </div>
   </div>
   <div id="dayEpisode" class="pickerRow"></div>
-  <p class="note">点星期格查看这一天发布的节目，也可选右图的圆点。早期时长按末条字幕估算。</p>
+  <p class="note">点星期格查看这一天发布的节目，也可选时长图里的圆点。早期时长按末条字幕估算。</p>
 </section>
 <div class="nocturne"><section id="weave" class="wrap section">
   <div class="kicker">02 <i></i> 谈话的纹理</div>
@@ -81,7 +82,7 @@
     </div></div>
   </div>
   <div id="weaveInfo" class="pickerRow"></div>
-  <p class="note">移动指针或轻点色块，回到这一格里的第一个匹配段落。浅色空格表示没有匹配，深色空白表示节目已经结束。窄屏可横向滑动。</p>
+  <p class="note">移动指针预览，点选色块后可回听这一格里的第一个匹配段落。浅色空格表示没有匹配，深色空白表示节目已经结束。窄屏可横向滑动。</p>
 </section></div>
 <section id="tides" class="wrap section">
   <div class="kicker">03 <i></i> 话题潮汐</div>
@@ -141,9 +142,9 @@
     <label>纪念日<input type="date" id="day"></label>
     <button id="lucky" class="outline">随机一期　↻</button>
   </div>
-  <div id="keepsake"><span id="distance"></span><a id="ticketLink"><canvas id="ticketCanvas" role="img"></canvas></a></div>
-  <div class="actions"><button class="action" id="save">保存票根 PNG　↓</button><button class="outline" data-share="ticket">复制票根链接　↗</button><a id="ticketPlay"></a></div>
-  <p class="note">票根上的问题是编辑导读，色彩沿用长卷图例。纪念日只在当前页面参与匹配，分享链接里只记录期号。</p>
+  <div id="keepsake"><span id="distance"></span><a id="ticketLink"><img id="ticketImage" width="2080" height="976" alt="声纹票根"></a></div>
+  <div class="actions"><a class="action" id="save" download>保存票根 PNG　↓</a><button class="outline" data-share="ticket">复制票根链接　↗</button><a id="ticketPlay"></a></div>
+  <p class="note">也可以长按或右击图片保存。票根上的问题是编辑导读，色彩沿用长卷图例。纪念日只在当前页面参与匹配，分享链接里只记录期号。</p>
 </section>
 <section id="notes" class="wrap">
   <h2>读图说明</h2><div id="method"></div>

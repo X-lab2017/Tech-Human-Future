@@ -40,7 +40,8 @@ function browse(id,list,describe,selected=0){
   draw();
 }
 let P,D,Y,T,album,regular=true,termA,termB,third,metric=0,win=180,compareYear;
-let pairA,pairB,rare,range=0,rareVersion=0,ticketShow;
+let pairA,pairB,rare,range=0,rareVersion=0,ticketShow,calendarShow,titleShow;
+let lineSelection={},pairSelection={},fabricSelection={},speedIndex=between(parseInt(query.get('speed'),10)||0,0,3);
 const usable=name=>{const w=P.byName.get(name);return w?.hits.length?w:null;};
 const find=(key,other)=>usable(query.get(key))||usable(other)||P.active[0];
 const yearColor=i=>yearInk[i%yearInk.length];
@@ -52,10 +53,11 @@ function msg(v){
 function hero(){
   $('dates').textContent=Y[0]+' — '+Y.at(-1);
   const speed=i=>{
+    speedIndex=i;
     const [d,h,m]=days(T.duration/[1,1.25,1.5,2][i]);
     html('timeValue','<b>'+d+'</b> 天 <b>'+pad(h)+'</b> 小时 <b>'+pad(m)+'</b> 分');
   };
-  segment('speed',['1×','1.25×','1.5×','2×'],0,speed);speed(0);
+  segment('speed',['1×','1.25×','1.5×','2×'],speedIndex,speed);speed(speedIndex);
   $('hrs').textContent='原速约 '+one(T.duration/3600)+' 小时';
   html('summary',[[D.length,'期节目'],[number(T.pars),'个正文段落'],[Number((T.han/10000).toFixed(2)),'万汉字']].map(([n,cap])=>'<div><b>'+n+'</b><small>'+cap+'</small></div>').join(''));
   const tau=2*Math.PI,N=D.length,root=$('vinyl'),max=Math.max(...D.map(s=>s.duration));
@@ -149,33 +151,41 @@ function rhythm(){
     v+=line(x(mid),y-23,x(mid),y+23,ink,1.6)+text(517,y+5,one(mid/60),15,ink,'end');
   });
   html('swarm',svg(width,h,v,'各年度单期时长分布与中位数'));
-  function list(a,i=0){
-    browse('dayEpisode',a,s=>info(s,0,'周'+labels[s.dow]+'　·　'+clock(s.duration)),i);
+  function select(s){
+    const key=Y.indexOf(s.year)+'-'+s.dow;
+    const a=calendar[Y.indexOf(s.year)][s.dow];
+    for(const el of $('days').querySelectorAll('button'))el.setAttribute('aria-pressed',String(el.dataset.day===key));
+    browse('dayEpisode',a,item=>{
+      calendarShow=item;
+      $('swarm').querySelector('[data-selected]')?.removeAttribute('data-selected');
+      $('swarm').querySelector('[data-show="'+item.i+'"]')?.setAttribute('data-selected','');
+      return info(item,0,'周'+labels[item.dow]+'　·　'+clock(item.duration));
+    },a.indexOf(s));
   }
   $('days').onclick=e=>{
     const b=e.target.closest('[data-day]');if(!b)return;
-    const [j,i]=b.dataset.day.split('-');list(calendar[j][i]);
-    for(const el of $('days').querySelectorAll('button'))el.setAttribute('aria-pressed',String(el===b));
+    const [j,i]=b.dataset.day.split('-');select(calendar[j][i][0]);
   };
   $('swarm').onclick=e=>{
-    const b=e.target.closest('[data-show]');if(!b)return;
-    const s=D[b.dataset.show],cells=calendar[Y.indexOf(s.year)][s.dow];
-    $('days').querySelector('[data-day="'+Y.indexOf(s.year)+'-'+s.dow+'"]').click();
-    list(cells,cells.indexOf(s));
+    const b=e.target.closest('[data-show]');if(b)select(D[b.dataset.show]);
   };
-  const longest=batches.flat().reduce((a,b)=>a.duration>b.duration?a:b);
-  const a=calendar[Y.indexOf(longest.year)][longest.dow];list(a,a.indexOf(longest));
+  const suggested=calendarShow||P.byEp.get(query.get('dayEp'));
+  select(suggested&&(!regular||suggested.regular)?suggested:batches.flat().reduce((a,b)=>a.duration>b.duration?a:b));
 }
 // The horizontal axis is in release order. Fixed-width columns keep exceptional
 // episodes visible on small screens without losing touch precision.
 function weave(){
   const canvas=$('tapestry'),loom=$('loom');
-  let relative=false,index=-1,layer,col=(P.byEp.get('44')||D[0]).i,row=15;
+  let relative=query.get('scale')==='relative',index=P.groups.indexOf(query.get('category')),layer;
+  let col=(P.byEp.get(query.get('column'))||P.byEp.get('44')||D[0]).i;
+  let row=query.has('row')?parseInt(query.get('row'),10)||0:15;
   function locate(scroll=false){
     const bins=layer.columns[col];
     row=between(row,0,bins.length-1);
     while(!bins[row]&&row>0)row--;
     const block=bins[row],s=D[col];
+    fabricSelection={column:s.e.n,row,scale:relative?'relative':'time'};
+    if(index>=0)fabricSelection.category=P.groups[index];
     const x=(col+.5)/D.length*100,y=(row+.5)/layer.size*100;
     $('vx').style.left=$('lens').style.left=x+'%';
     $('vy').style.top=$('lens').style.top=y+'%';
@@ -198,8 +208,8 @@ function weave(){
       c.fillRect(dx*i,dy*j,Math.max(1,dx-.75),dy-1.15);
     }));
     c.globalAlpha=1;
-    const ticks=relative?[0,20,40,60,80,100]:Array.from({length:Math.ceil(layer.size/10)},(_,j)=>j*10);
-    html('ordinates',ticks.map(t=>'<span style="top:'+t/layer.size*100/(relative?2:1)+'%">'+(relative?t*2+'%':t*3+'′')+'</span>').join(''));
+    const ticks=relative?[0,10,20,30,40,50]:Array.from({length:Math.ceil(layer.size/10)},(_,j)=>j*10);
+    html('ordinates',ticks.map(t=>'<span style="top:'+t/layer.size*100+'%">'+(relative?t*2+'%':t*3+'′')+'</span>').join(''));
     html('era',P.yearsData.map(y=>'<span style="width:'+y.list.length/D.length*100+'%">'+y.year+'</span>').join(''));
   }
   function redraw(){
@@ -207,11 +217,11 @@ function weave(){
     $('fabricLead').textContent='从左到右是 '+D.length+' 期节目，从上到下是每一期从开场到结束。'+(relative?'将每一期等分为 50 格。':'每格三分钟。')+'颜色取这一格内匹配最多的类别，越亮表示这一类命中的词条与段落组合越多。';
     paint();locate(true);
   }
-  segment('scale',['实际时长','按进度对齐'],0,i=>{
+  segment('scale',['实际时长','按进度对齐'],Number(relative),i=>{
     const t=layer.columns[col][row].start;relative=!!i;
     row=Math.floor(relative?t*50/D[col].duration:t/180);redraw();
   });
-  html('palette',['全部',...P.groups].map((g,j)=>'<button data-filter="'+(j-1)+'" aria-pressed="'+(j===0)+'">'+(j?'<i style="background:'+colors[j-1]+'"></i>':'')+esc(g)+'</button>').join(''));
+  html('palette',['全部',...P.groups].map((g,j)=>'<button data-filter="'+(j-1)+'" aria-pressed="'+(j-1===index)+'">'+(j?'<i style="background:'+colors[j-1]+'"></i>':'')+esc(g)+'</button>').join(''));
   $('palette').onclick=e=>{
     const b=e.target.closest('button');if(!b)return;
     index=+b.dataset.filter;
@@ -228,7 +238,11 @@ function weave(){
     const y=between(Math.floor((e.clientY-box.top)/box.height*layer.size),0,layer.size-1);
     if(layer.columns[x][y]&&(x!==col||row!==y)){col=x;row=y;locate();}
   }
-  canvas.onclick=point;canvas.onpointermove=e=>{if(e.pointerType==='mouse')point(e);};
+  // A click keeps a chosen cell steady as the pointer travels to its link.
+  let pinned=query.has('column');
+  canvas.onclick=e=>{point(e);pinned=true;};
+  canvas.onpointermove=e=>{if(!pinned&&e.pointerType==='mouse')point(e);};
+  canvas.onpointerleave=()=>{pinned=false;};
   canvas.onkeydown=e=>{
     if(e.key==='Enter'){$('weaveInfo').querySelector('a').click();return;}
     if(!['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key))return;
@@ -272,7 +286,8 @@ function tides(){
   const topics=['人工智能','大模型','智能体','算力','开源模型','软件工程','芯片','数学','开源','教育','游戏','小说','元宇宙','区块链'];
   const intro=(n,year)=>P.term(usable(n)).annual[Y.indexOf(year)].repeated.length;
   // This comparison has a fixed reference period, even when later seasons arrive.
-  $('tidalLead').textContent='2022 到 2026 年，“芯片”每年都在 12 或 13 期里反复出现。“智能体”则从 2024 年的 '+intro('智能体','2024')+' 期，走到 2026 年的 '+intro('智能体','2026')+' 期。换一个统计口径，再看看这两条线。';
+  const chips=['2022','2023','2024','2025','2026'].map(y=>intro('芯片',y));
+  $('tidalLead').textContent='2022 到 2026 年，“芯片”每年都在 '+Math.min(...chips)+' 至 '+Math.max(...chips)+' 期里反复出现。“智能体”则从 2024 年的 '+intro('智能体','2024')+' 期，走到 2026 年的 '+intro('智能体','2026')+' 期。换一个统计口径，再看看这两条线。';
   function chart(){
     const label=t=>metric===2?one(t):t;
     const value=a=>a.series[metric];
@@ -290,7 +305,7 @@ function tides(){
       if(termB===w)termB=termA;
       termA=w;compare();
     };
-    $('heatNote').textContent=['复现指一词在一期的两个段落出现，段首相隔 1 至 180 秒。每期最多计一次。','当期正文中至少一个段落命中，每期最多计一次。','当年命中该词的段落数除以当年正文总段数，再乘 1,000。'][metric]+' 点格子将它换到右图第一条线。';
+    $('heatNote').textContent=['复现指一词在一期的两个段落出现，段首相隔 1 至 180 秒。每期最多计一次。','当期正文中至少一个段落命中，每期最多计一次。','当年命中该词的段落数除以当年正文总段数，再乘 1,000。'][metric]+' 点格子将它换到折线图的第一条线。';
     compare();
   }
   function compare(){
@@ -302,17 +317,20 @@ function tides(){
     let g='';
     for(let n=0;n<=cap;n+=jump)g+=line(42,y(n),435,y(n),grid,.9)+text(31,y(n)+4,n,12,gray,'end');
     g+=line(x(compareYear),32,x(compareYear),213,'#a1aba1',1.4);
-    const key=[teal,rust];
+    const key=[teal,rust];let labels='';
     entries.forEach(({annual},j)=>{
       const coords=annual.map((a,i)=>[x(i),y(a.series[metric])]);
       g+='<polyline fill="none" stroke="'+key[j]+'" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" points="'+coords.map(p=>p.join(',')).join(' ')+'"/>';
       coords.forEach(([u,v],i)=>{
         const t=entries[1-j].annual[i].series[metric];
-        const equal=Math.abs(v-y(t))<20;
-        g+=circle(u,v,7,'#fffdf6')+circle(u,v,4.8,key[j]);
-        g+=text(u,v+(equal?(j?20:-13):-13),metric===2?one(annual[i].series[metric]):annual[i].series[metric],13,key[j]);
+        // Put the higher value above both curves, including at a crossing.
+        const other=y(t),upper=v<other||(v===other&&j===0);
+        const radius=Math.abs(v-other)<7?(j?3:6):4.8;
+        g+=circle(u,v,radius+1.5,'#fffdf6')+circle(u,v,radius,key[j]);
+        labels+=text(u,v+(upper?-13:21),metric===2?one(annual[i].series[metric]):annual[i].series[metric],13,key[j]);
       });
     });
+    g+=labels;
     Y.forEach((year,i)=>{g+=text(x(i),250,year,14,compareYear===i?ink:gray)+'<rect x="'+(x(i)-176/(Y.length-1))+'" y="0" width="'+352/(Y.length-1)+'" height="260" data-tick="'+i+'" fill="transparent"/>';});
     html('lineGraph',svg(466,263,g,entries.map(d=>d.w.name+' '+d.annual.map(a=>a.series[metric].toFixed(metric===2?1:0)).join('、')).join(' ')));
     $('lineGraph').onclick=e=>{if(e.target.dataset.tick!==undefined){compareYear=+e.target.dataset.tick;compare();}};
@@ -321,7 +339,12 @@ function tides(){
     const items=entries.flatMap(d=>{
       const yr=d.annual[compareYear];return (metric?yr.all:yr.repeated).map(v=>({w:d.w,v}));
     }).sort((a,b)=>b.v.frequency-a.v.frequency);
-    browse('lineEpisode',items,({w,v})=>info(v.s,metric?v.first:v.repeat,w.label+'　'+v.frequency+' 段'));
+    lineSelection={};
+    const chosen=items.findIndex(({w,v})=>v.s.e.n===query.get('lineEp')&&w.name===query.get('lineWord'));
+    browse('lineEpisode',items,({w,v})=>{
+      lineSelection={lineEp:v.s.e.n,lineWord:w.name};
+      return info(v.s,metric?v.first:v.repeat,w.label+'　'+v.frequency+' 段');
+    },Math.max(0,chosen));
   }
   segment('measure',['3 分钟内复现期数','提及期数','每千段命中段数'],metric,i=>{metric=i;chart();});chart();
 }
@@ -329,7 +352,7 @@ function titles(){
   function draw(){
     const {data,repeated,visible,missed}=P.hidden(third,win);
     html('hiddenTerm',nameButton(third,0)+atlas(third));
-    $('hiddenTerm').querySelector('button').onclick=()=>chooser(P.active,w=>{third=w;draw();});
+    $('hiddenTerm').querySelector('button').onclick=()=>chooser(P.active,w=>{third=w;titleShow=null;query.delete('titleEp');draw();});
     html('hideText','正文提到“'+esc(third.label)+'”的有 '+data.values.length+' 期。把范围缩到 '+win/60+' 分钟内至少两个段落提到它，剩下 '+repeated.length+' 期。其中 <strong>'+missed.length+' 期的标题没有它</strong>。');
     html('hiddenLegend',[['both','复现且标题命中',visible.length],['lost','复现但标题未命中',missed.length],['light','仅提及，未复现',data.values.length-repeated.length],['none','正文未命中',D.length-data.values.length]].map(([cls,t,n])=>'<span><i class="'+cls+'"></i>'+t+' '+n+'</span>').join(''));
     function tone(s){
@@ -339,15 +362,19 @@ function titles(){
     const count=Math.max(...P.yearsData.map(y=>y.list.length));
     $('dots').style.setProperty('--cols',count);
     html('dots',P.yearsData.map(({year,list})=>'<div><b>'+year+'</b>'+list.map(s=>'<button class="'+tone(s)+'" data-hit="'+s.i+'" title="'+esc(s.e.full)+'" aria-label="'+esc(s.e.full)+'"></button>').join('')+'</div>').join(''));
+    const initial=titleShow||P.byEp.get(query.get('titleEp'))||
+      (missed.find(v=>v.s.e.n==='44')||missed[0]||repeated[0]||data.values[0]).s;
     function select(s){
-      const v=data.episodes.get(s.e),t=v?v.gap<=win?v.repeat:v.first:0;
-      const note=!v?'正文未匹配到这个词':(v.gap<=win?'两段相隔 '+v.gap+' 秒':'未在窗口内复现')+'，标题'+(v.inTitle?'也有':'未见')+'这个词';
-      html('dotEpisode',info(s,t,note));
-      for(const b of $('dots').querySelectorAll('button'))b.setAttribute('aria-pressed',String(+b.dataset.hit===s.i));
+      browse('dotEpisode',D,item=>{
+        titleShow=item;
+        const v=data.episodes.get(item.e),t=v?v.gap<=win?v.repeat:v.first:0;
+        const note=!v?'正文未匹配到这个词':(v.gap<=win?'两段相隔 '+v.gap+' 秒':'未在窗口内复现')+'，标题'+(v.inTitle?'也有':'未见')+'这个词';
+        for(const b of $('dots').querySelectorAll('button'))b.setAttribute('aria-pressed',String(+b.dataset.hit===item.i));
+        return info(item,t,note);
+      },s.i);
     }
     $('dots').onclick=e=>{if(e.target.dataset.hit!==undefined)select(D[+e.target.dataset.hit]);};
-    const initial=missed.find(v=>v.s.e.n==='44')||missed[0]||repeated[0]||data.values[0];
-    select(initial.s);
+    select(initial);
     $('hiddenNote').textContent='每格一期，按发布日期从左到右。复现按两个段首的时间差计算，标题使用相同词表匹配。换一个时间窗，颜色也会跟着变。';
   }
   segment('window',['1 分钟','3 分钟','5 分钟'],[60,180,300].indexOf(win),i=>{win=[60,180,300][i];draw();});
@@ -371,7 +398,12 @@ function pairs(){
       '<p class="note">按段计算，每期可以贡献多个段落。单纯的词形嵌套不算连接。</p>'+
       (r.actual?'<div id="pairEpisode"></div><a class="inlineLink" href="stars.html#term='+encodeURIComponent(a.name)+'&amp;from='+encodeURIComponent(b.name)+'">在星图查看全部 '+r.actual+' 段 ↗</a>':
         '<p>暂未找到两个词独立出现的同段记录。</p><a class="inlineLink" href="stars.html#a='+encodeURIComponent(a.name)+'&amp;b='+encodeURIComponent(b.name)+'">去星图试试间接寻路 ↗</a>'));
-    if(r.actual)browse('pairEpisode',r.rows,hit=>info(P.byEp.get(hit.e.n),hit.t));
+    pairSelection={};
+    const chosen=r.rows.findIndex(hit=>hit.e.n===query.get('pairEp')&&hit.t===Number(query.get('t')));
+    if(r.actual)browse('pairEpisode',r.rows,hit=>{
+      pairSelection={pairEp:hit.e.n,t:hit.t};
+      return info(P.byEp.get(hit.e.n),hit.t);
+    },Math.max(0,chosen));
   }
   $('bridges').onclick=e=>{const btn=e.target.closest('button');if(btn){const r=rows[btn.dataset.link];refresh(r.a,r.b);}};
   refresh(pairA,pairB);
@@ -408,23 +440,32 @@ function surprise(){
   flip(rare);
 }
 function souvenir(){
-  const options=$('ticketEpisode'),cvs=$('ticketCanvas'),day=$('day');
+  const options=$('ticketEpisode'),cvs=document.createElement('canvas'),day=$('day');
+  const image=$('ticketImage'),save=$('save');
+  let url=null,serial=0;
   options.innerHTML=D.map(s=>'<option value="'+s.e.n+'">'+esc(s.e.full)+'</option>').join('');
   function update(s,ref=''){
     ticketShow=s;options.value=s.e.n;day.value=ref||s.e.date;
     const diff=Math.round(Math.abs(new Date(day.value)-new Date(s.e.date))/86400000);
     $('distance').textContent=diff?'离所选日期最近的一期，相隔 '+diff+' 天。':s.e.date+' 发布　·　'+PIE.label(s.e);
     ticket(cvs,s,P.words);
+    image.alt=cvs.getAttribute('aria-label');
+    save.download='乱弹声纹-'+s.e.n+'.png';
+    // A real PNG supports native save and long-press on touch browsers.
+    const updateId=++serial;
+    save.removeAttribute('href');
+    const show=next=>{if(url)URL.revokeObjectURL(url);url=next;image.src=save.href=next;};
+    if(cvs.toBlob)cvs.toBlob(blob=>{
+      if(updateId===serial)show(blob?URL.createObjectURL(blob):cvs.toDataURL('image/png'));
+    },'image/png');
+    else show(cvs.toDataURL('image/png'));
     $('ticketPlay').href=$('ticketLink').href=sound(s,s.t||0);
     $('ticketPlay').textContent='读稿回听　↗';
   }
   options.onchange=()=>update(P.byEp.get(options.value));
   day.onchange=()=>{if(day.value){const s=P.closest(day.value);if(s)update(s,day.value);}};
   $('lucky').onclick=()=>update(pick(D,ticketShow));
-  $('save').onclick=()=>{
-    const a=document.createElement('a');a.download='乱弹声纹-'+ticketShow.e.n+'.png';
-    a.href=cvs.toDataURL('image/png');document.body.append(a);a.click();a.remove();msg('已生成票根，若浏览器未下载可长按图片保存');
-  };
+  save.onclick=()=>msg('若未自动下载，可长按或右击票根保存图片');
   update(ticketShow);
 }
 function notes(){
@@ -451,8 +492,9 @@ function links(){
   window.addEventListener('scroll',()=>{if(!pending){pending=true;requestAnimationFrame(position);}},{passive:true});
   for(const btn of document.querySelectorAll('[data-share]'))btn.onclick=async()=>{
     const part=btn.dataset.share||sections[current].id;
-    const values={top:{disc:album.e.n},tides:{left:termA.name,right:termB.name,metric,year:Y[compareYear]},titles:{word:third.name,win},
-      pairs:{a:pairA.name,b:pairB.name},once:{rare:rare.name},ticket:{ep:ticketShow.e.n}}[part]||{};
+    const values={top:{disc:album.e.n,speed:speedIndex},rhythm:{all:regular?0:1,dayEp:calendarShow.e.n},
+      weave:fabricSelection,tides:{left:termA.name,right:termB.name,metric,year:Y[compareYear],...lineSelection},titles:{word:third.name,win,titleEp:titleShow.e.n},
+      pairs:{a:pairA.name,b:pairB.name,...pairSelection},once:{rare:rare.name},ticket:{ep:ticketShow.e.n}}[part]||{};
     const url=new URL('soundprint.html',PIE.site);
     url.search=new URLSearchParams(values);url.hash=part;
     try{await navigator.clipboard.writeText(url.href);msg('已复制'+(part==='ticket'?'票根':'本章')+'链接');}
@@ -474,7 +516,8 @@ async function init(){
   pairA=find('a','开源');pairB=find('b','教育');if(pairA===pairB)pairB=usable(pairA.name==='教育'?'开源':'教育');
   rare=find('rare','知识网络');ticketShow=P.byEp.get(query.get('ep'))||P.byEp.get('44')||D.at(-1);
   $('wait').hidden=true;document.querySelector('main').hidden=false;
-  hero();segment('kind',['只看正片','全部节目'],0,i=>{regular=!i;rhythm();});
+  regular=query.get('all')!=='1';
+  hero();segment('kind',['只看正片','全部节目'],regular?0:1,i=>{regular=!i;rhythm();});
   rhythm();weave();tides();titles();pairs();surprise();souvenir();notes();links();
 }
 init().catch(err=>{

@@ -62,6 +62,7 @@ h1 span{color:var(--red);margin-left:-.05em}
 #contents a{white-space:nowrap;color:var(--sub);font-size:14px}
 #contents a:hover,#contents a[aria-current]{color:var(--red)}
 #contents .toTop{color:var(--ink);font-weight:bold}
+#chapterShare{font-size:13px;border:1px solid var(--rule);border-radius:20px;flex:none;padding:5px 12px;white-space:nowrap;background:var(--light)}
 #contents>i{height:2px;position:absolute;bottom:-1px;left:0;background:var(--red)}
 .section{padding:clamp(56px,7vw,108px) 0}
 .kicker{gap:13px;letter-spacing:.13em;color:var(--red);margin-bottom:16px;font-size:14px}
@@ -81,7 +82,7 @@ h3 small{display:inline-block;margin-left:16px;font-size:13px;font-weight:400;co
 #days button,#heat button{display:grid;place-items:center;border-radius:3px;height:clamp(33px,3.7vw,51px)}
 #days button:hover:not(:disabled),#days button[aria-pressed=true],#heat button:hover{outline:2px solid var(--red);outline-offset:1px}
 #swarm{margin-top:20px}#swarm circle{cursor:pointer}
-#swarm circle:hover{fill:var(--ink);r:5px}
+#swarm circle[data-selected],#swarm circle:hover{fill:var(--ink);r:5px}
 .pickerRow,.browseInfo{justify-content:space-between;gap:17px;min-width:0}
 .pickerRow{margin:26px 0 13px;border-block:1px solid var(--rule);padding:17px 0}
 .browseInfo{flex:1}
@@ -125,7 +126,7 @@ h3 small{display:inline-block;margin-left:16px;font-size:13px;font-weight:400;co
 .termPick span{color:var(--sub)}
 #compareTerms button:first-child i{background:var(--teal)!important}
 #compareTerms button:last-child i{background:var(--red)!important}
-#lineGraph{margin:14px 0}#lineGraph rect{cursor:pointer}
+#lineGraph{margin:14px 0}#lineGraph text{paint-order:stroke;stroke:var(--light);stroke-width:3px;stroke-linejoin:round}#lineGraph rect{cursor:pointer}
 #compareData{border-top:1px solid var(--rule);margin-bottom:13px;padding:10px 0}
 .yearPick{justify-content:space-between;margin-bottom:14px;overflow:auto}
 .yearPick button{padding:6px 13px;font:13px var(--mono)}
@@ -181,7 +182,7 @@ mark{background:#f9dd9f;color:inherit}
 .tickets input,.tickets select,dialog input{min-width:0;height:44px;background:transparent;padding:6px 13px;border:1px solid #9daf9f;border-radius:6px}
 .tickets select{max-width:385px;text-overflow:ellipsis}
 #keepsake{margin-top:24px;text-align:center;background:#e3e8db;background-image:radial-gradient(#0c494014 .7px,transparent .8px);background-size:6px 6px;padding:22px 9% 41px}
-#ticketLink,#ticketCanvas{display:block;width:100%}
+#ticketLink,#ticketImage{display:block;width:100%;height:auto}
 #ticketLink{margin:16px auto 0;filter:drop-shadow(0 12px 19px #0b28242b);transition:transform .3s}
 #ticketLink:hover{transform:translateY(-3px)}
 .actions{gap:14px;margin:24px 0 14px;font-size:14px}
@@ -224,6 +225,8 @@ dialog input{width:100%;margin:17px 0 9px}
  .record{margin-top:18px}.platter{max-width:545px}
  #contents>div{width:100%;padding-inline:5vw;gap:21px;height:50px}
  #contents a{font-size:13px}
+ #chapterShare{position:sticky;right:-3vw;background:var(--light);box-shadow:0 0 0 5px var(--light);padding:4px 10px}
+ #chapterShare span{display:none}
  .duet{grid-template-columns:1fr;gap:31px}.duet>*{max-width:610px;width:100%;margin-inline:auto}
  .compare{border:0;padding:0}#days button{height:42px}
  #method{grid-template-columns:1fr}.more a:last-child{margin-left:0}
@@ -239,6 +242,7 @@ dialog input{width:100%;margin:17px 0 9px}
  .invitation{font-size:15px}#timeValue{font-size:14px}#timeValue b{font-size:33px;margin-right:0}
  #summary small{font-size:12px}#summary b{font-size:23px}#summary{padding-top:12px;margin-top:18px}
  .platter{width:104%;margin:0 -2%;min-width:0}
+ #vinyl{touch-action:pan-y pinch-zoom}
  #label small{font-size:2.43cqw}#label b{font-size:4.9cqw}#label span{font-size:2.8cqw}
  .now{font-size:14px;gap:9px}.now a{max-width:72%}
  #hrs,figcaption p,.note,#distance{font-size:12px}
@@ -255,6 +259,7 @@ dialog input{width:100%;margin:17px 0 9px}
  .seg button{font-size:12px;padding:8px 10px}.seg{gap:1px}
  #measure{width:100%}#measure button{white-space:normal;flex:auto;padding:8px 4px;line-height:1.45}
  #dots>div{grid-template-columns:38px repeat(var(--cols),minmax(3px,1fr));gap:2px}
+ #dots button[aria-pressed=true]{position:relative;z-index:1}
  #dots b{font-size:11px}#dots button{height:26px}
  .termPick button{font-size:14px;margin:0;gap:6px;padding:8px}
  .termPick{gap:8px}#hiddenTerm{gap:10px}.legend{gap:4px 12px}.legend span{font-size:12px}
