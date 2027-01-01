@@ -31,6 +31,16 @@ JSON 需要的字段如下。可从 [2026 年目录](catalog/2026.json)中选一
 
 工具检查期号、原音、节目页与字幕摘要是否重复。跨年自动建立年度目录，遇到缺期会列出缺口。完成后检查本期文稿、起止位置、回听、首页和时间链接，再提交新增原件、文稿、字幕、目录、生成页和校审记录。音频仍由原平台维护。没有新增内容时，生成器不会改写同内容文件。
 
+## 节目手册与听友回声
+
+[最新一期目录](https://www.x-lab.info/Tech-Human-Future/index.html#edition)与历年节目共用一份手册。打开 [第 245 期目录](https://www.x-lab.info/Tech-Human-Future/listen.html?ep=245&guide=1)、[第 244 期节目资料](https://www.x-lab.info/Tech-Human-Future/listen.html?ep=244&guide=info)或[第 242 期听友回声](https://www.x-lab.info/Tech-Human-Future/listen.html?ep=242&guide=talk)可查看样例。
+
+1. **更新节目简介。** 完成本期字幕入库后运行 `python3 tools/import_shownotes.py --dry-run`，对照期号和来源。再用 `python3 tools/import_shownotes.py --write` 增量生成 `assets/shownotes.js`。也可将已保存的官方 RSS 路径 `inbox/pie.xml` 加在参数前。复核变更，尤其是书单、联系方式和过期活动。不要将原始 XML 纳入仓库。此次核查的 259 期 RSS 均未附时间轴。
+2. **把提纲对到节目。** 在 `assets/programmes.js` 参照 245 期填写导读、来源和章节，按音频秒数排列。优先使用节目组提纲，另据字幕整理的标题要标明。对照原音检查开头、转场和可疑专名。引用、反问和被讨论者的意见不能直接归为主播观点。没有细目录时页面依次采用 RSS 时间轴、档案话题索引或整期简介。可在 `assets/onair.js` 的 `themes` 填写本期三问，未填时自动改为快速选听。
+3. **按期对齐发布平台。** 对照[B 站合集](https://space.bilibili.com/760331/lists/276050?type=season)和[小宇宙节目页](https://www.xiaoyuzhoufm.com/podcast/6252b281d32de5100e54352d)，核实发布者、期号、标题和时长。在 `assets/platforms.js` 补 B 站 BV 号、Apple 播客单集链接和可选的 B 站讨论。在 `assets/conversations.js` 补小宇宙单集和已核实的互动。缺项请留空，不从发布日期猜测链接或用零填补。
+4. **摘录讨论。** 保留来源、读取日期和页面当时显示的播放数、评论数或弹幕数。不同平台的数据分开显示。只用自己的话归纳值得接着聊的公开意见，不收录账号、头像、联系方式或群聊。核实相关回听点，时间不确定就填 `null`。不要自动把平台留言转到 GitHub。请听友通过官网主动选择公开投稿。
+5. **检查后发布。** 运行 `node tests/guide.cjs`、`node tests/player.cjs` 和上面的单元测试。用手机与桌面宽度查看目录和导读，试播章节、复制回听链接、核对「聊这段」的期号与时间、查看上期讨论。下次周更时核查新增回复和后来补发的平台单集。
+
 ## 让听众找得到
 
 - 首页和听单从 `catalog` 生成。专题可以补入已有听单，或在 [guides.json](catalog/guides.json) 中添加新问题。每段按“期号字符串、相对秒数、导读”排列，时间点要落在本期内。

@@ -38,7 +38,7 @@ function render(reset=true){
  $('list').innerHTML=sel.slice(0,limit).map(e=>{
   const cs=group?e.ch.filter(c=>c[2]===group):e.ch;
   const note=e.ch.length===1?'<a href="'+link(e)+'">'+esc(PIE.groups[cs[0][2]])+' · 读整期</a>':cs.slice(0,4).map(c=>'<a href="'+link(e,c[0])+'">'+esc(c[1])+'</a>').join('');
-  return '<div class="item"><div class="date"><b>'+PIE.label(e)+'</b><span>'+e.date+'</span></div><section><h3><a href="'+link(e,group?cs[0][0]:0)+'">'+esc(e.title)+'</a></h3><p>'+note+'</p></section><div class="dur">'+time(e.d)+'<a target="_blank" rel="noopener" href="'+esc(e.homepage)+'">节目页</a></div></div>'
+  return '<div class="item"><div class="date"><b>'+PIE.label(e)+'</b><span>'+e.date+'</span></div><section><h3><a href="'+link(e,group?cs[0][0]:0)+'">'+esc(e.title)+'</a></h3><p>'+note+'</p></section><div class="dur">'+time(e.d)+'<a class="guide-link" href="'+link(e)+'&amp;guide=1">节目手册</a></div></div>'
  }).join('');
  $('more').hidden=sel.length<=limit;
 }

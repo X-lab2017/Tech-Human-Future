@@ -4,10 +4,17 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <title>后互联网时代的乱弹 · 一座持续生长的思想博物馆</title>
-<meta name="description" content="收听最新节目，按话题读稿，再走进六个常设展馆与五周年特展。从一本书、一句话、一座城市出发，回到《后互联网时代的乱弹》的每一期谈话。">
+<meta name="description" content="收听最新节目，按目录分段回听，查看节目资料、听友回声和文字稿，再走进六个常设展馆与五周年特展。从一本书、一句话、一座城市出发，回到《后互联网时代的乱弹》的每一期谈话。">
 <link rel="stylesheet" href="assets/home.css?v=m3">
+<link rel="stylesheet" href="assets/guide.css?v=1">
 <script src="assets/catalog.js" defer></script><script src="assets/core.js" defer></script><script src="assets/lines.js?v=3" defer></script>
-<script src="assets/progress.js" defer></script><script src="assets/home.js?v=m3" defer></script><script src="assets/onair.js" defer></script>
+<script src="assets/progress.js" defer></script><script src="assets/book-notes.js" defer></script>
+<script src="assets/programmes.js?v=1" defer></script>
+<script src="assets/shownotes.js?v=1" defer></script>
+<script src="assets/platforms.js?v=1" defer></script>
+<script src="assets/conversations.js?v=1" defer></script>
+<script src="assets/guide.js?v=1" defer></script>
+<script src="assets/home.js?v=m4" defer></script><script src="assets/onair.js?v=4" defer></script>
 <script src="assets/cosmos.js" defer></script>
 <link rel="preload" href="assets/museum.webp" as="image">
 <script defer src="assets/museum.js?v=3"></script>
@@ -23,9 +30,10 @@
     <div class="disc" aria-hidden="true"><i></i><b>THF</b></div>
     <div class="issue"><i></i>最新一期　<span id="epNo"></span><time id="epDate"></time></div>
     <h1 id="epTitle">后互联网时代的乱弹</h1>
+    <p id="epIntro" hidden></p>
     <div class="player">
       <button id="start" type="button"><span aria-hidden="true">▶</span> <b>播放本期</b></button>
-      <a id="readNow">读文字稿 ↗</a><a id="original" target="_blank" rel="noopener">原节目 ↗</a>
+      <a id="readNow">读文字稿 ↗</a><a href="#edition" id="seeEdition">本期目录 ↓</a><a id="original" target="_blank" rel="noopener" hidden>原节目 ↗</a>
     </div>
     <div class="timeline">
       <div class="rail"><div id="ticks" title="每条代表一分钟，高度按这一分钟的字幕条数绘制" aria-hidden="true"></div><div id="needle"></div><input type="range" aria-label="本期播放进度" id="seek" min="0" max="1" step="1" value="0"></div>
@@ -42,9 +50,10 @@
   <div class="chapters">
    <div class="chapTitle"><h2 id="selectorName">从这里听</h2><button id="allChapters" aria-expanded="false" aria-controls="cuts">全部话题</button></div>
    <div id="cuts"></div>
-   <div class="subscribe"><a href="https://www.xiaoyuzhoufm.com/podcast/6252b281d32de5100e54352d" target="_blank" rel="noopener">小宇宙收听 ↗</a><a href="https://wav.pub/p/pie" target="_blank" rel="noopener">声湃 ↗</a><a href="https://proxy.wavpub.com/pie.xml">RSS ↗</a></div>
+   <div class="subscribe" id="platforms"><a href="https://www.xiaoyuzhoufm.com/podcast/6252b281d32de5100e54352d" target="_blank" rel="noopener">小宇宙收听 ↗</a><a href="https://wav.pub/p/pie" target="_blank" rel="noopener">声湃 ↗</a><a href="https://proxy.wavpub.com/pie.xml">RSS ↗</a></div>
   </div>
  </section>
+ <section class="bound episode-guide" id="edition" aria-label="最新一期节目手册"></section>
  <section class="way bound"><div id="resume" hidden></div><div id="echo"></div><div class="beyond"><a id="episodeSky">本期星图 ↗</a><a id="episodeTicket">声纹票根 ↗</a><a id="episodeQuote">提名金句 ↗</a></div></section>
  <section class="finder bound" aria-label="听众知识库">
    <div><h2>搜一搜，听一听</h2><p id="range"></p></div>

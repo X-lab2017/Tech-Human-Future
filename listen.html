@@ -36,7 +36,7 @@ a.brand,a.ret{color:inherit;text-decoration:none}a.ret{color:#f3f6ec;font-size:1
 @media(max-width:800px){.stats [data-museum] svg{display:block;width:19px;height:19px}.stats{gap:11px}.stats [data-museum] span{display:none}}
 @media(max-width:580px){.stats{gap:8px}.tools{gap:8px}.mast{gap:5px}}
 @media(max-width:380px){.mast{padding-inline:8px}.stats,.tools{gap:6px}.brand svg{display:none}.brand b{font-size:14px}.stats #openmenu{font-size:13px}}
-</style><script defer src="assets/museum.js?v=3"></script><script defer src="assets/visits.js"></script></head>
+</style><link rel="stylesheet" href="assets/guide.css?v=1"><script defer src="assets/museum.js?v=3"></script><script defer src="assets/visits.js"></script></head>
 <body>
 <svg aria-hidden="true" style="width:0;height:0;position:absolute"><defs>
 <symbol id="ii-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5.2 5.2"/></symbol>
@@ -62,7 +62,7 @@ a.brand,a.ret{color:inherit;text-decoration:none}a.ret{color:#f3f6ec;font-size:1
  <div class="shade" id="shade"></div>
  <aside id="side">
   <div class="filter">
-   <div class="query"><svg class="i"><use href="#ii-search"/></svg><input id="query" autocomplete="off" placeholder="搜索历年字幕、标题或期号" aria-label="搜索历年字幕、标题或期号"><button id="clear" hidden aria-label="清空搜索">×</button></div>
+   <div class="query"><svg class="i"><use href="#ii-search"/></svg><input id="query" autocomplete="off" placeholder="搜索字幕、简介、目录或期号" aria-label="搜索字幕、简介、目录或期号"><button id="clear" hidden aria-label="清空搜索">×</button></div>
    <div class="quick"><span>试搜</span><button>开源</button><button>DeepSeek</button><button>全球开源报告</button></div>
   </div>
   <div class="refine"><select id="month" aria-label="按年份筛选"><option value="">全部年份</option></select><span id="matches" aria-live="polite"></span><button id="order"><svg class="i"><use href="#ii-asc"/></svg><span>最新在前</span></button></div>
@@ -72,7 +72,7 @@ a.brand,a.ret{color:inherit;text-decoration:none}a.ret{color:#f3f6ec;font-size:1
   <div class="head wide">
    <div class="top">
     <div class="kicker"><span class="episode" id="num"></span><span class="dot"></span><span id="day"></span><span class="dot sdot"></span><span id="src" class="source"></span></div>
-    <div class="tools"><a id="skyEp" class="tool" title="展开这一期的星图">星图</a><a id="nominate" class="tool" target="_blank" rel="noopener" aria-label="提名当前片段的金句">提名金句</a><a id="discuss" class="tool" target="_blank" rel="noopener noreferrer" aria-label="给本段写公开来信">聊这段</a><a id="atTicket" class="tool" aria-label="生成当前时间的声纹票根" target="_blank" rel="noopener">票根</a><button class="tool" id="srt" title="导出本期 SRT 字幕"><svg class="i"><use href="#ii-down"/></svg>SRT</button><button class="tool" id="txt" title="导出本期 TXT 文稿"><svg class="i"><use href="#ii-down"/></svg>TXT</button><a id="home" class="tool" target="_blank" rel="noopener noreferrer" aria-label="打开节目网页"><span>节目页</span><svg class="i"><use href="#ii-link"/></svg></a></div>
+    <div class="tools"><button id="openGuide" class="tool" aria-haspopup="dialog">节目手册</button><a id="skyEp" class="tool" title="展开这一期的星图">星图</a><a id="nominate" class="tool" target="_blank" rel="noopener" aria-label="提名当前片段的金句">提名金句</a><a id="discuss" class="tool" target="_blank" rel="noopener noreferrer" aria-label="给本段写公开来信">聊这段</a><a id="atTicket" class="tool" aria-label="生成当前时间的声纹票根" target="_blank" rel="noopener">票根</a><button class="tool" id="srt" title="导出本期 SRT 字幕"><svg class="i"><use href="#ii-down"/></svg>SRT</button><button class="tool" id="txt" title="导出本期 TXT 文稿"><svg class="i"><use href="#ii-down"/></svg>TXT</button><a id="home" class="tool" target="_blank" rel="noopener noreferrer" aria-label="打开节目网页"><span>节目页</span><svg class="i"><use href="#ii-link"/></svg></a></div>
    </div>
    <h1 id="title" class="ttl"></h1>
    <div class="audio">
@@ -98,15 +98,27 @@ a.brand,a.ret{color:inherit;text-decoration:none}a.ret{color:#f3f6ec;font-size:1
  </main>
  <div id="none" class="empty wide" hidden><b>没有找到符合条件的节目</b>试试更短的关键词，或清除年份筛选。<br><button onclick="resetAll()">查看全部节目</button></div>
 </div>
+<dialog id="guideDialog" aria-labelledby="guideTitle">
+ <div class="g-dialog-title"><h2 id="guideTitle">节目手册</h2><button type="button" id="closeGuide">关闭 ×</button></div>
+ <div class="episode-guide" id="readerGuide"></div>
+</dialog>
 <dialog id="about">
  <h2>文字稿与回听</h2>
  <p>从第一期开始，收录正片、番外及周年特别篇。按<a href="https://proxy.wavpub.com/pie.xml" target="_blank" rel="noopener noreferrer">节目 RSS</a> 的北京时间归档。</p>
  <p>输入关键词可搜索全部年份，忽略英文大小写、空白及常用标点，支持跨字幕查找。按 Ctrl / ⌘ + K 聚焦搜索。选中节目后可依次查看命中处，或切换至逐句模式。</p>
+ <p>打开「节目手册」可以看本期简介、发布平台和听友回声。点目录或听友讨论中的回听点，即可回到原文和音频。</p>
  <p>选话题可定位到该段开头。点时间或句子可联网播放该处原音。网络受限时可选择本地音频，文件只在当前浏览器内使用。SRT 与 TXT 导出当前单集。</p>
  <p>早期字幕来自 <a href="https://github.com/joqk12345/Podcast-Subtitle" target="_blank" rel="noopener noreferrer">Podcast-Subtitle</a>，第 237 至 245 期由原音补转。早期节目时长按末条字幕估算，话题只标整期。话题时间参考<a href="https://wav.pub/p/pie" target="_blank" rel="noopener noreferrer">声湃</a>的自动分章，标签为检索提示。转写与标点可能有误，引用请核对原音。</p>
  <form method="dialog"><button>返回阅读</button></form>
 </dialog>
-<script src="assets/catalog.js"></script><script src="assets/core.js"></script><script src="assets/progress.js"></script><div id="busy" role="status" hidden></div>
+<script src="assets/catalog.js"></script><script src="assets/core.js"></script><script src="assets/progress.js"></script>
+<script src="assets/lines.js?v=3"></script><script src="assets/book-notes.js"></script>
+<script src="assets/programmes.js?v=1"></script>
+<script src="assets/shownotes.js?v=1"></script>
+<script src="assets/platforms.js?v=1"></script>
+<script src="assets/conversations.js?v=1"></script>
+<script src="assets/guide.js?v=1"></script>
+<div id="busy" role="status" hidden></div>
 <script>
 'use strict';
 const $=id=>document.getElementById(id), D=PIE.episodes, A=$('audio'), Q=$('query'), L=$('toc'), page=$('pages'), sheet=$('sheet');
@@ -120,7 +132,7 @@ function near(a,x,get=y=>y){
  let l=0,h=a.length;while(l<h){let m=(l+h)>>>1;if(get(a[m])<=x)l=m+1;else h=m}return Math.max(0,l-1)
 }
 function lookup(ep,q){
- ep.marks=new Map;ep.hits=[];ep.topicHit=-1;
+ ep.marks=new Map;ep.hits=[];ep.topicHit=-1;ep.guideHit=null;
  if(!q)return true;
  if(!ep.idx){ep.idx='';ep.offsets=[];let arr=[],off=0;for(const v of ep.v){const w=norm(v[2]);ep.offsets.push(off);off+=w.length;arr.push(w)}ep.idx=arr.join('')}
  const starts=ep.offsets;let from=0,i;
@@ -133,7 +145,16 @@ function lookup(ep,q){
    }from=end;
  }
  ep.topicHit=ep.ch.findIndex(c=>norm(c[1]).includes(q));
- return !!ep.hits.length||ep.topicHit>=0||norm(ep.full).includes(q)||ep.n.toLowerCase()===q;
+ if(!ep.hits.length&&ep.topicHit<0){
+  const notes=PIE.shownotes?.[ep.n];
+  const chapter=PIE.programmes?.[ep.n]?.sections.flatMap(s=>[[s.t,s.name],...s.items]).find(([,title])=>norm(title).includes(q));
+  if(chapter)ep.guideHit={name:'节目目录',text:chapter[1],time:chapter[0]};
+  else if(notes){
+   const line=notes.summary.split('\n').find(s=>norm(s).includes(q));
+   if(line)ep.guideHit={name:'节目简介',text:line};
+  }
+ }
+ return !!ep.hits.length||ep.topicHit>=0||!!ep.guideHit||norm(ep.full).includes(q)||ep.n.toLowerCase()===q;
 }
 function painted(ep,i){
  let s=ep.v[i][2],p=ep.marks?.get(i);if(!p)return esc(s);
@@ -144,8 +165,8 @@ const label=PIE.label;
 function list(){
  L.innerHTML=selection.map(ep=>{
   let h=ep.hits.length, name=ep.n===cur?.n?' active':'';
-  let desc=h?painted(ep,ep.hits[0]):(ep.topicHit>=0?esc(ep.ch[ep.topicHit][1]):'标题匹配');
-  return '<button class="entry'+name+'" data-ep="'+ep.n+'"><span class="meta"><b>'+label(ep)+'</b><span>'+ep.date.replaceAll('-','.')+'</span>'+(query?'<em>'+(h?h+' 处':ep.topicHit>=0?'话题':'标题')+'</em>':'<span class="length">'+time(ep.d)+'</span>')+'</span><span class="tt">'+esc(ep.title)+'</span>'+(query?'<small>'+desc+'</small>':'')+'</button>'
+  let desc=h?painted(ep,ep.hits[0]):(ep.topicHit>=0?esc(ep.ch[ep.topicHit][1]):ep.guideHit?esc(ep.guideHit.text):'标题匹配');
+  return '<button class="entry'+name+'" data-ep="'+ep.n+'"><span class="meta"><b>'+label(ep)+'</b><span>'+ep.date.replaceAll('-','.')+'</span>'+(query?'<em>'+(h?h+' 处':ep.topicHit>=0?'话题':ep.guideHit?ep.guideHit.name:'标题')+'</em>':'<span class="length">'+time(ep.d)+'</span>')+'</span><span class="tt">'+esc(ep.title)+'</span>'+(query?'<small>'+desc+'</small>':'')+'</button>'
  }).join('')||'<div class="empty"><b>暂无匹配</b>试试其他关键词或年份。<br><button onclick="resetAll()">清除筛选</button></div>';
  $('matches').textContent='共 '+selection.length+' 期';
 }
@@ -197,7 +218,7 @@ function locate(index,center=false){
 }
 function showHits(){
  $('found').hidden=!query;
- $('hittext').textContent=cur.hits.length?'本期命中 '+(pos+1)+' / '+cur.hits.length+' 处':cur.topicHit>=0?'匹配本期话题':'匹配本期标题';
+ $('hittext').textContent=cur.hits.length?'本期命中 '+(pos+1)+' / '+cur.hits.length+' 处':cur.topicHit>=0?'匹配本期话题':cur.guideHit?'匹配'+cur.guideHit.name+' · 查看节目手册':'匹配本期标题';
  $('prev').disabled=$('next').disabled=cur.hits.length<2;
 }
 function toHit(n){
@@ -231,6 +252,7 @@ function select(ep){
  const change=cur!==ep;
  if(change){
    A.pause();A.removeAttribute('src');A.load();if(localURL)URL.revokeObjectURL(localURL);localURL='';point=0;pending=null;$('file').value='';$('follow').checked=true;
+   if(guideDialog.open)guideDialog.close();
    cur=ep;$('skyEp').href='stars.html#ep='+encodeURIComponent(ep.n);$('title').textContent=cur.title;$('num').textContent=label(cur);$('day').textContent=cur.date.replaceAll('-','.');
    $('src').textContent=cur.note;$('home').href=cur.homepage;$('total').textContent=time(cur.d);$('scrub').max=cur.d;
    $('topic').innerHTML='<option value="-1">话题导航（'+cur.ch.length+'）</option>'+cur.ch.map(([s,t],i)=>'<option value="'+i+'">'+time(s)+'　'+esc(t)+'</option>').join('');
@@ -240,12 +262,14 @@ function select(ep){
  draw();pos=-1;page.scrollTop=0;showHits();
  if(query&&cur.hits.length)toHit(0);
  else if(query&&cur.topicHit>=0)gotoTopic(cur.topicHit,true);
+ else if(query&&cur.guideHit?.time!=null){seek(cur.guideHit.time,false);locate(near(cur.v,cur.guideHit.time*1000+999,x=>x[0]),true)}
  else if(point>0)update(point,true);
  for(const el of L.querySelectorAll('[data-ep]'))el.classList.toggle('active',el.dataset.ep===ep.n)
 }
 function update(t,highlight){
  if(!cur)return;point=Math.max(0,Math.min(t,cur.d));$('scrub').value=point;$('time').textContent=time(point);$('progress').style.width=100*point/cur.d+'%';
  const at=Math.min(Math.floor(point),cur.d-1);
+ readerGuide?.position(at);
  const key=cur.n+'@'+at;
  if($('atTicket').dataset.key!==key){
   $('atTicket').dataset.key=key;
@@ -337,7 +361,24 @@ function save(kind){
  const a=document.createElement('a');a.href=url;a.download=cur.file+'.'+kind;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),5000)
 }
 $('srt').onclick=()=>{if(cur)save('srt')};$('txt').onclick=()=>{if(cur)save('txt')};
-$('help').onclick=()=>$('about').showModal();
+const guideDialog=$('guideDialog');
+ let readerGuide=null;
+ function showGuide(view){
+  if(!cur||!PIE.guide)return;
+  $('guideTitle').textContent=cur.full;
+  readerGuide=PIE.guide.mount($('readerGuide'),cur,{open:view,play:t=>{
+   guideDialog.close();$('follow').checked=true;seek(t,true);
+   locate(near(cur.v,t*1000+999,x=>x[0]),true);
+  },toggle});
+  readerGuide.position(point);
+  guideDialog.showModal();guideDialog.scrollTop=0;
+ }
+ $('openGuide').hidden=!PIE.guide;
+ $('openGuide').onclick=()=>showGuide(cur?.guideHit?.name==='节目简介'?'info':'chapters');
+ $('closeGuide').onclick=()=>guideDialog.close();
+ guideDialog.onclose=()=>{readerGuide=null};
+ guideDialog.onclick=ev=>{if(ev.target===guideDialog)guideDialog.close()};
+ $('help').onclick=()=>$('about').showModal();
 $('openmenu').onclick=()=>{drawer(!document.body.classList.contains('open'));if(document.body.classList.contains('open'))Q.focus()};
 $('shade').onclick=()=>drawer(false);
 L.onclick=e=>{const item=e.target.closest('[data-ep]');if(!item)return;openEpisode(D.find(x=>x.n===item.dataset.ep));drawer(false)};
@@ -351,7 +392,7 @@ Q.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){clearTimeout(timer);runSearc
 $('clear').onclick=()=>{clearTimeout(timer);Q.value='';runSearch(true);Q.focus()};
 document.querySelectorAll('.quick button').forEach(b=>b.onclick=()=>{clearTimeout(timer);$('month').value='';Q.value=b.textContent;runSearch();drawer(false)});
 document.addEventListener('keydown',e=>{
- if($('about').open)return;
+ if($('about').open||$('guideDialog').open)return;
  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();if(innerWidth<=880)drawer(true);Q.focus();Q.select()}
  else if(e.key==='Escape')drawer(false);
  else if(e.code==='Space'&&e.target===document.body&&!$('main').hidden){e.preventDefault();toggle()}
@@ -367,6 +408,9 @@ $('copy').onclick=async()=>{
 };
 PIE.progress.watch(A,()=>cur,()=>!localURL);
 Q.value=params.get('q')||'';
-runSearch(false,params.get('ep')||'',Number(params.get('t')||0));
+runSearch(false,params.get('ep')||'',Number(params.get('t')||0)).then(()=>{
+ const view=params.get('guide');
+ if(view&&cur?.n===params.get('ep'))showGuide(view);
+});
 </script>
 </body></html>

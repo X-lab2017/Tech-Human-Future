@@ -11,12 +11,21 @@
  $('epNo').textContent=PIE.label(e);$('epDate').textContent=e.date.replaceAll('-','.');$('epTitle').textContent=e.title;
  if(e.title.length>9)$('epTitle').classList.add('long');
  $('original').href=e.homepage;$('episodeSky').href='stars.html#ep='+e.n;
+ const edition=PIE.guide?.edition(e);
+ const guide=PIE.guide?.mount($('edition'),e,{home:true,play:t=>move(t,true),toggle:()=>$('start').click()});
+ if(guide){
+  const intro=edition.intro;
+  $('epIntro').textContent=intro.length>90?intro.slice(0,87)+'…':intro;$('epIntro').hidden=!intro;
+  $('platforms').innerHTML=edition.links.replaceAll(' ↗</a>','</a>');
+  if(!edition.sections.length)$('seeEdition').textContent='节目资料 ↓';
+  $('seeEdition').onclick=()=>guide.select('chapters');
+ }else{$('seeEdition').hidden=true;$('original').hidden=false}
  $('length').textContent=time(e.d);bar.max=e.d;
  const quote=PIE.lines.find(q=>q[1]===e.n);
  $('echo').innerHTML=quote?'<a href="quotes.html#'+quote[0]+'"><small>本期摘句</small><strong>“'+escape(quote[4])+'”</strong> ↗</a>':'<a href="community.html'+path+'">从文字稿里选出本期第一条金句 ↗</a>';
  function showTopics(){
-  $('selectorName').textContent=expanded?'话题目录':themes[e.n]?'本期三问':'从这里听';
-  $('allChapters').textContent=expanded?'收起 ↑':'全部 '+e.ch.length+' 个话题 ↓';
+  $('selectorName').textContent=expanded?'快速定位':themes[e.n]?'本期三问':'从这里听';
+  $('allChapters').textContent=expanded?'收起 ↑':e.ch.length+' 个定位点 ↓';
   $('allChapters').setAttribute('aria-expanded',String(expanded));
   $('allChapters').hidden=!themes[e.n]&&items.length===e.ch.length;
   $('cuts').innerHTML=(expanded?e.ch:items).map(([t,label])=>'<button data-second="'+t+'"><span>▷ '+time(t)+'</span><strong>'+escape(label)+'</strong></button>').join('');
@@ -25,6 +34,7 @@
  function display(t){
   point=Math.min(Math.max(0,t||0),e.d);
   const sec=Math.floor(point),at=Math.min(sec,e.d-1),pct=point/e.d*100;
+  guide?.position(at);
   $('elapsed').textContent=time(sec);bar.value=sec;bar.setAttribute('aria-valuetext',time(sec));
   $('needle').style.left=pct+'%';$('ticks').style.setProperty('--p',pct+'%');
   $('readNow').href='listen.html'+path+'&t='+at;
@@ -35,10 +45,10 @@
   playing=isOn;
   $('start').innerHTML='<span aria-hidden="true">'+(isOn?'Ⅱ':'▶')+'</span> <b>'+(isOn?'暂停':failed?'重试播放':restored?'继续收听':point>0&&point<e.d?'从这里听':'播放本期')+'</b>';
   $('latest').classList.toggle('playing',isOn);
-  $('hint').textContent=msg;
+  $('hint').textContent=msg;guide?.status(isOn,msg);
  }
  function error(){
-  failed=true;pending=null;state(false,'原音暂时无法加载。可点「原节目」或在小宇宙收听。');
+  failed=true;pending=null;state(false,'原音暂时无法加载。可到声湃原节目或其他平台收听。');
  }
  function move(t,play){
   restored=false;display(t);pending=point;
