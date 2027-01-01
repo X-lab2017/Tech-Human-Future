@@ -66,7 +66,7 @@ h1{font-size:clamp(40px,4.9vw,68px);margin:27px 0 21px;line-height:1.23;letter-s
 .enter{display:flex;gap:26px;align-items:center;margin:29px 0 17px;font-weight:500;font-size:15px}
 .enter a:first-child{background:var(--ink);color:var(--paper);border-radius:25px;padding:12px 23px}
 .enter a+a{color:var(--red);border-bottom:1px solid #bc3f2885;padding:5px 0}
-.diorama{margin:0 -3% 0 -2%;width:105%;position:relative;isolation:isolate;background:var(--paper);mix-blend-mode:multiply}
+.diorama{margin:0 -3% 0 -2%;width:105%;position:relative;isolation:isolate;mix-blend-mode:multiply}
 .diorama img{display:block;width:100%;height:auto}
 .diorama a{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);height:44px;width:44px;display:grid;place-items:center}
 .diorama b{display:grid;place-items:center;border-radius:50%;border:2px solid #fff8ec;color:white;background:#af361d;width:32px;height:32px;box-shadow:0 0 0 5px #fffffc62,0 3px 12px #201d15b3;font:600 14px var(--mono);transition:.2s}

@@ -82,7 +82,7 @@ console.log('Verified all '+PIE.lines.length+' excerpts in original time order w
          break;
        }
        case 'soundprint.html':
-         assert.ok((key==='ticket'&&q.get('ep')===n)||(key==='tides'&&active(q.get('left'))&&active(q.get('right'))),at);
+         assert.ok((key==='ticket'&&q.get('ep')===n&&q.get('at')===String(t))||(key==='tides'&&active(q.get('left'))&&active(q.get('right'))),at);
          break;
        case 'lab.html':
          assert.match(key,/^0[1-8](&|$)/,at);

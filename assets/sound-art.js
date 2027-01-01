@@ -54,6 +54,12 @@
     return mat;
   }
   const url=s=>PIE.site+'listen.html?ep='+s.e.n+'&t='+(s.t||0);
+  // Keep a visitor's time on the ticket without changing the episode's default bookmark.
+  function atTime(s,sec){
+    if(!/^\d+$/.test(sec)||Number(sec)>=s.e.d)return s;
+    const t=Number(sec),topic=s.e.ch.findLast(c=>c[0]<=t)||s.e.ch[0];
+    return {...s,t,q:'我的片段　/　'+PIE.prints.clock(t)+'　'+topic[1],pinned:true};
+  }
   function ticket(cvs,s,words){
     const ctx=cvs.getContext('2d'), w=1040,h=488;
     cvs.width=w*2;cvs.height=h*2;ctx.scale(2,2);
@@ -84,6 +90,10 @@
       const col=m.n?colors[m.groups.indexOf(Math.max(...m.groups))]:'#a3ae9e';
       rect(x-dx*.35,307-l/2,dx*.7,l,col);
     });
+    if(s.pinned){
+      const x=44+(Math.floor(s.t/60)+.5)*dx;
+      rect(x-1,228,2,163,ink);dot(x,228,5,orange);dot(x,390,4,ink);
+    }
     rect(44,400,674,1,'#aab3a3');
     text(s.e.date.replaceAll('-','.'),44,448,24,ink,'monospace');
     text(PIE.prints.clock(s.duration),242,448,24,ink,'monospace');
@@ -99,5 +109,5 @@
     dot(764,0,14,'#000');dot(764,h,14,'#000');ctx.globalCompositeOperation='source-over';
     cvs.setAttribute('aria-label',PIE.label(s.e)+' '+s.e.title+'，'+(s.q||'')+' '+s.e.date+'，时长 '+PIE.prints.clock(s.duration));
   }
-  PIE.art={colors,years,ticket,qr,url};
+  PIE.art={colors,years,ticket,qr,url,atTime};
 })();

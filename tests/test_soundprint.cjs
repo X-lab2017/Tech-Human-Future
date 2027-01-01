@@ -43,6 +43,17 @@ async function verify(){
   assert.equal(pair.same,[...a.eps].filter(e=>b.eps.has(e)).length);
   assert.equal(pair.actual,P.together(b,a).actual);
   assert.equal(P.closest('2022-12-25').e.n,'44');
+  for(const s of P.shows){
+    const initial=PIE.art.url(s);
+    for(const offset of [0,Math.floor(s.e.d/2),s.e.d-1]){
+      const card=PIE.art.atTime(s,String(offset));
+      assert.equal(PIE.art.url(card),PIE.site+'listen.html?ep='+s.e.n+'&t='+offset);
+      assert.equal(PIE.art.qr(PIE.art.url(card)).length,33);
+      assert.ok(card.q.includes(PIE.prints.clock(offset)));
+    }
+    assert.equal(PIE.art.url(s),initial);
+    for(const invalid of [null,'',String(s.e.d),'-1','1.2','NaN'])assert.equal(PIE.art.atTime(s,invalid),s);
+  }
   console.log('声纹已核对',P.shows.length,'期 /',P.active.length,'词 /',P.totals.hits,'次词与段落匹配');
 }
 verify().catch(error=>{console.error(error);process.exitCode=1;});

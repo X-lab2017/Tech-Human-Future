@@ -453,7 +453,8 @@ function souvenir(){
     $('distance').textContent=diff?'离所选日期最近的一期，相隔 '+diff+' 天。':s.e.date+' 发布　·　'+PIE.label(s.e);
     ticket(cvs,s,P.words);
     image.alt=cvs.getAttribute('aria-label');
-    save.download='乱弹声纹-'+s.e.n+'.png';
+    save.download='乱弹声纹-'+s.e.n+(s.pinned?'-'+s.t+'s':'')+'.png';
+    if(s.pinned)$('distance').textContent+='　/　片段 '+clock(s.t);
     // A real PNG supports native save and long-press on touch browsers.
     const updateId=++serial;
     save.removeAttribute('href');
@@ -464,13 +465,14 @@ function souvenir(){
     else show(cvs.toDataURL('image/png'));
     $('ticketPlay').href=$('ticketLink').href=sound(s,s.t||0);
     $('ticketSky').href='stars.html#ep='+encodeURIComponent(s.e.n);
-    $('ticketPlay').textContent='读稿回听　↗';
+    $('ticketPlay').textContent='读稿回听　'+clock(s.t||0)+' ↗';
   }
   options.onchange=()=>update(P.byEp.get(options.value));
   day.onchange=()=>{if(day.value){const s=P.closest(day.value);if(s)update(s,day.value);}};
-  $('lucky').onclick=()=>update(pick(D,ticketShow));
+  $('lucky').onclick=()=>update(pick(D,P.byEp.get(ticketShow.e.n)));
   save.onclick=()=>msg('若未自动下载，可长按或右击票根保存图片');
-  update(ticketShow);
+  const pin=query.get('ep')===ticketShow.e.n&&location.hash==='#ticket'?query.get('at'):null;
+  update(PIE.art.atTime(ticketShow,pin));
 }
 function notes(){
   const reg=D.filter(s=>s.regular).length,extras=D.filter(s=>s.e.n.startsWith('X')).length;
@@ -498,7 +500,7 @@ function links(){
     const part=btn.dataset.share||sections[current].id;
     const values={top:{disc:album.e.n,speed:speedIndex},rhythm:{all:regular?0:1,dayEp:calendarShow.e.n},
       weave:fabricSelection,tides:{left:termA.name,right:termB.name,metric,year:Y[compareYear],...lineSelection},titles:{word:third.name,win,titleEp:titleShow.e.n},
-      pairs:{a:pairA.name,b:pairB.name,...pairSelection},once:{rare:rare.name},ticket:{ep:ticketShow.e.n}}[part]||{};
+      pairs:{a:pairA.name,b:pairB.name,...pairSelection},once:{rare:rare.name},ticket:{ep:ticketShow.e.n,...(ticketShow.pinned?{at:ticketShow.t}:{})}}[part]||{};
     const url=new URL('soundprint.html',PIE.site);
     url.search=new URLSearchParams(values);url.hash=part;
     try{await navigator.clipboard.writeText(url.href);msg('已复制'+(part==='ticket'?'票根':'本章')+'链接');}
