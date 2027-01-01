@@ -16,7 +16,8 @@
 <script defer src="assets/lines.js?v=3"></script>
 <script defer src="assets/post.js?v=1"></script>
 <script defer src="assets/community.js?v=2"></script>
-<script defer src="assets/board.js?v=1"></script>
+<script defer src="assets/discussions.js"></script>
+<script defer src="assets/board.js?v=2"></script>
 <script defer src="assets/museum.js?v=3"></script>
 <script defer src="assets/visits.js"></script></head>
 <body>
@@ -167,9 +168,9 @@
       <div class="board-feed">
         <div class="board-heading">
           <h3>最近有更新的讨论</h3>
-          <button id="boardLoad" aria-controls="boardFeed">从 GitHub 读取</button>
+          <button id="boardLoad" aria-controls="boardFeed">查看实时更新</button>
         </div>
-        <p>点击后，浏览器才会向 GitHub 请求仓库最近更新的 30 条记录，从中挑出这四类来信。本站只展示讨论概况。</p>
+        <p>官网随节目更新讨论摘要。点「查看实时更新」才会连接 GitHub，从最近更新的 30 条记录里查找四类来信。</p>
         <p id="boardStatus" role="status"></p>
         <ul id="boardFeed" aria-label="公开来信动态" hidden></ul>
         <p class="board-note">日期按北京时间显示。已关闭的来信仍可回看，是否采纳请看节目组在原帖里的回复。</p>

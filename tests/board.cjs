@@ -12,7 +12,7 @@ for(const url of links)assert.equal(url.origin+url.pathname,base);
 assert.deepEqual(links.map(u=>u.searchParams.get('q')),[
   'is:issue sort:updated-desc','is:issue author:@me sort:updated-desc',...kinds.map(k=>'is:issue in:title "['+k+']" sort:updated-desc')
 ]);
-function start(answers){
+function start(answers,snapshot){
   const visits=[],requests=[];
   function node(){
     return {children:[],textContent:'',append(...items){this.children.push(...items)},
@@ -21,7 +21,7 @@ function start(answers){
   const nodes=new Map(Array.from(board.matchAll(/\bid="([^"]+)"/g),m=>[m[1],node()]));
   const $=id=>{assert(nodes.has(id),id);return nodes.get(id)};
   let timeout,reply;
-  const env={document:{getElementById:$,createElement:node},AbortController,
+  const env={THFThreads:snapshot,document:{getElementById:$,createElement:node},AbortController,
     setTimeout(fn,t){timeout=fn;assert.equal(t,8000)},clearTimeout(){timeout=null},
     fetch(url,options){requests.push({url,options});return reply(options)}};
   // Isolate these tests from the editor's weekly changes.
@@ -30,6 +30,13 @@ function start(answers){
   return {$,visits,requests,expired(){timeout()},load(fn){reply=fn;return $('boardLoad').onclick()}};
 }
 (async()=>{
+  const cached=start([],{asOf:'2027-01-01',items:[{category:'听友来信',number:7,comments:0,state:'open',day:'2026-12-29'}]});
+  assert.equal(cached.$('boardFeed').children.length,1);
+  await cached.load(()=>Promise.reject(Error('offline')));
+  assert.match(cached.$('boardStatus').textContent,/2027-01-01 核对/);
+  assert.equal(cached.$('boardFeed').children.length,1);
+  await cached.load(()=>({ok:true,json:async()=>[]}));
+  assert.equal(cached.$('boardFeed').children.length,0);
   const {$,visits,requests,load,expired}=start([]);
   assert.equal($('boardReplies').hidden,true);
   assert.equal($('boardProcess').hidden,false);

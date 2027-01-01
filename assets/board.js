@@ -66,11 +66,22 @@ function item(issue){
   li.append(a);
   return li;
 }
+// Served with the site. Never replace these records with an empty array on fetch failure.
+const asOf=globalThis.THFThreads?.asOf;
+let current='';
+if(/^\d{4}-\d{2}-\d{2}$/.test(asOf)&&Array.isArray(globalThis.THFThreads?.items)){
+  const snapshot=globalThis.THFThreads.items.slice(0,30).filter(Boolean).map(row=>item({
+    number:row.number,state:row.state,comments:row.comments,title:'['+row.category+']',
+    updated_at:row.day+'T00:00:00+08:00'
+  })).filter(Boolean);
+  if(snapshot.length)feed.append(...snapshot);
+  feed.hidden=!snapshot.length;
+  current='官网摘要 · '+asOf+' 核对，'+(snapshot.length?'收录 '+snapshot.length+' 条近期讨论。':'当时的近期记录里还没有这四类来信。');
+  status.textContent=current;
+}
 load.onclick=async()=>{
   if(load.disabled)return;
   load.disabled=true;
-  feed.hidden=true;
-  feed.replaceChildren();
   status.textContent='正在读取公开讨论…';
   let timer,timedOut=false;
   try{
@@ -82,18 +93,20 @@ load.onclick=async()=>{
     const records=await response.json();
     if(!Array.isArray(records))throw new Error('invalid');
     const items=records.slice(0,30).map(item).filter(Boolean);
+    feed.replaceChildren();
+    feed.hidden=!items.length;
     if(items.length){
       feed.append(...items);
-      feed.hidden=false;
-      status.textContent='找到 '+items.length+' 条来信。点开原帖，查看回复或接着聊。';
-    }else status.textContent='最近更新的记录里暂时没有这四类来信。欢迎寄出你的第一封。';
+      current='刚从 GitHub 读取到 '+items.length+' 条来信。点开原帖，查看回复或接着聊。';
+    }else current='刚从 GitHub 读取的记录里暂时没有这四类来信。欢迎寄出你的第一封。';
+    status.textContent=current;
   }catch{
-    status.textContent=(timedOut?'读取 GitHub 超时。':'暂时读不到 GitHub 的更新。')+
+    status.textContent=(current?current+'　':'')+(timedOut?'读取 GitHub 超时。':'暂时读不到 GitHub 的更新。')+
       '可点「全部公开讨论」查看，或记下编号，稍后再来。';
   }finally{
     clearTimeout(timer);
     load.disabled=false;
-    load.textContent='重新读取';
+    load.textContent='查看实时更新';
   }
 };
 })();
