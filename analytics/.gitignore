@@ -1,8 +1,0 @@
-wrangler.toml
-.wrangler/
-.dev.vars*
-.env*
-node_modules/
-*.sqlite*
-*.sock
-.test-*/

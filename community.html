@@ -8,19 +8,20 @@
 <meta name="theme-color" content="#f6f1e7">
 <title>听友共建 · 后互联网时代的乱弹</title>
 <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
-<meta name="description" content="把节目金句、字幕勘误、选题建议和写给 2032 年的公开信带到仓库，在同一个 Issue 里等回音。">
-<link rel="stylesheet" href="assets/community.css?v=release1">
-<link rel="stylesheet" href="assets/post.css?v=release1">
-<link rel="stylesheet" href="assets/board.css?v=1">
-<script defer src="assets/catalog.js"></script>
-<script defer src="assets/core.js"></script>
-<script defer src="assets/lines.js?v=3"></script>
-<script defer src="assets/post.js?v=1"></script>
-<script defer src="assets/community.js?v=2"></script>
-<script defer src="assets/discussions.js"></script>
-<script defer src="assets/board.js?v=2"></script>
-<script defer src="assets/museum.js?v=release1"></script>
-<script defer src="assets/visits.js"></script></head>
+<meta name="description" content="把节目金句、听友勘误、选题建议和写给 2032 年的公开信带到仓库，在同一个 Issue 里等回音。">
+<link rel="stylesheet" href="assets/community.css?v=sound1">
+<link rel="stylesheet" href="assets/post.css?v=sound1">
+<link rel="stylesheet" href="assets/board.css?v=sound1">
+<script defer src="assets/catalog.js?v=sound1"></script>
+<script defer src="assets/core.js?v=sound1"></script>
+<script defer src="assets/lines.js?v=sound1"></script>
+<script defer src="assets/post.js?v=sound1"></script>
+<script defer src="assets/progress.js?v=sound1"></script>
+<script defer src="assets/community.js?v=sound1"></script>
+<script defer src="assets/discussions.js?v=sound1"></script>
+<script defer src="assets/board.js?v=sound1"></script>
+<script defer src="assets/museum.js?v=sound1"></script>
+<script defer src="assets/visits.js?v=sound1"></script></head>
 <body>
 <header><div class="wrap bar">
   <a href="index.html" class="brand">←　后互联网时代的乱弹</a>
@@ -47,7 +48,7 @@
   <noscript>请开启 JavaScript 或直接<a href="https://github.com/X-lab2017/Tech-Human-Future/issues/new/choose">在仓库选择投稿模板 ↗</a>。</noscript>
   <div class="paths" role="group" aria-label="选择参与方式">
    <button id="pickMode" aria-pressed="true" aria-controls="clips">金句提名</button>
-   <button id="fixMode" aria-pressed="false" aria-controls="clips">字幕勘误</button>
+   <button id="fixMode" aria-pressed="false" aria-controls="clips">听友勘误</button>
    <button id="writeMode" aria-pressed="false" aria-controls="letters">听友来信</button>
    <a href="five.html#letter">十年之约 ↗</a>
    <a href="#board">来信与回音 ↓</a>
@@ -56,7 +57,7 @@
     <a href="#board">已有编号？查回复 ↓</a></div>
   <div class="desk" id="clips">
     <section class="source" aria-labelledby="sourceTitle">
-      <div class="heading"><h2 id="sourceTitle"><i>01</i> 选一句话</h2><a id="wall" href="quotes.html#wall">从摘句墙挑一句 ↗</a></div>
+      <div class="heading"><h2 id="sourceTitle"><i>01</i> 先听原声</h2><a id="wall" href="quotes.html#wall">从摘句墙挑一句 ↗</a></div>
       <form id="jump" autocomplete="off">
         <div class="row">
           <select id="year" aria-label="节目年份"></select>
@@ -66,35 +67,32 @@
           <label for="time">跳到</label>
           <input id="time" type="text" value="00:00:00" aria-describedby="timeHint" aria-label="节目时间" maxlength="12">
           <button type="submit">定位</button>
-          <a id="listen" target="_blank" rel="noopener noreferrer" href="listen.html">▷ 读稿回听</a>
+          <a id="listen" target="_blank" rel="noopener noreferrer" href="listen.html">收听页 ↗</a>
         </div>
         <p id="timeHint" class="small">可输入时:分:秒、分:秒或总秒数</p>
       </form>
-      <div id="load" role="status">正在翻开本期文字稿…</div>
-      <button id="retry" hidden>重新载入</button>
-      <div id="picker" hidden>
-        <div class="tools">
-          <button id="prev">← 上一句</button>
-          <span id="count" aria-live="polite"></span>
-          <button id="next">下一句 →</button>
+      <div class="monitor">
+        <audio id="audio" preload="none"></audio>
+        <div class="transport">
+          <button id="play">▶ 从头听</button>
+          <span id="elapsed">00:00:00</span>
+          <button id="mark" disabled>标记此刻</button>
         </div>
-        <div id="cues" role="group" aria-label="字幕上下文，点一句重新选择起点"></div>
-        <div class="tools">
-          <button id="less">− 收回末句</button>
-          <button id="more">＋ 再选下一句</button>
-        </div>
-        <p class="small">点字幕换起点，可连选 1 到 6 条。字幕含机器转写，引用前请核对原音。</p>
+        <input type="range" id="seek" min="0" step="1" value="0" aria-label="调整播放位置和投稿时间">
+        <p class="small">边听边写，点「标记此刻」将投稿时间改为当前进度。</p>
       </div>
+      <p id="load" role="status"></p>
+      <p id="audioError" role="status"></p>
     </section>
     <section class="sheet" aria-labelledby="sheetTitle">
-      <div class="heading"><h2 id="sheetTitle"><i>02</i> <span id="sheetName">写下推荐理由</span></h2>
+      <div class="heading"><h2 id="sheetTitle"><i>02</i> <span id="sheetName">推荐一句话</span></h2>
         <a id="similar" href="#board" target="_blank" rel="noopener noreferrer">查看本期讨论 ↗</a>
       </div>
       <fieldset id="editor" disabled>
         <div class="origin"><b id="where"></b><a id="original" hidden>查看原卡 ↗</a></div>
-        <label for="excerpt" class="sr">摘句，可从首尾删短，保留连续原文</label>
-        <textarea id="excerpt" rows="3" spellcheck="false" aria-describedby="excerptHint"></textarea>
-        <div class="trim"><span id="excerptHint" class="small">可删去首尾、调整标点，保留连续原文。</span><button id="reset">还原摘句</button></div>
+        <label for="excerpt" class="sr">听到的原话</label>
+        <textarea id="excerpt" maxlength="100" rows="3" spellcheck="false" aria-describedby="excerptHint"></textarea>
+        <div class="trim"><span id="excerptHint" class="small">请按原音写下一句，限 100 字。</span><button id="reset" hidden>还原金句</button></div>
         <div class="reason"><label for="reason" id="reasonLabel">为什么选这句？</label><span id="length">0 / 100</span></div>
         <textarea id="reason" autocomplete="off" maxlength="100" rows="3" placeholder="它让你想起了什么？" required></textarea>
         <label class="check"><input id="heard" type="checkbox"> 我已回听并核对这段原音</label>
@@ -109,8 +107,8 @@
       <div class="kicker">听友来信　 /　 公开讨论</div>
       <h2>下一期，你想听我们聊什么？</h2>
       <p>一次没聊完的争论、一个值得追问的变化，或是一件想放进博物馆的展品，都欢迎写来。</p>
-      <p>回应某一期时，在文字稿里点「聊这段」，就能把当时的回听链接附在信里。</p>
-      <a href="listen.html" target="_blank" rel="noopener noreferrer">翻阅历年节目 ↗</a>
+      <p>回应某一期时，在收听页点「聊这段」，就能把当时的回听链接附在信里。</p>
+      <a href="listen.html" target="_blank" rel="noopener noreferrer">挑一期听 ↗</a>
     </section>
     <section class="sheet message" aria-labelledby="messageTitle">
       <div class="heading"><h2 id="messageTitle">给节目组和听友</h2>
@@ -131,7 +129,7 @@
     <div>
       <div class="kicker">听友精选　/　入选说明</div>
       <h2>怎样走进金句馆？</h2>
-      <p>请保留原话、期号和时间，把个人感受写在引文外。筛选时先回听原音、核对上下文，再看摘句能否独立读懂、推荐理由是否具体。相同片段可在已有提名下补充理由。</p>
+      <p>请按原音记录，保留期号和时间，把个人感受写在引文外。筛选时先回听原音、核对上下文，再看摘句能否独立读懂、推荐理由是否具体。相同片段可在已有提名下补充理由。</p>
     </div>
     <div class="vote">
       <a id="vote" href="https://github.com/X-lab2017/Tech-Human-Future/issues?q=is%3Aissue+in%3Atitle+%22%5B%E4%B9%B1%E5%BC%B9%E9%87%91%E5%8F%A5%5D%22+sort%3Areactions-%2B1-desc" target="_blank" rel="noopener noreferrer">看公开提名，投一票 ↗</a>
@@ -163,7 +161,7 @@
     <div class="board-right">
       <div class="board-answers">
         <h3>节目组回音</h3>
-        <p id="boardProcess">节目组的回复会留在原帖。改过的字幕、入选的金句或回应来信的节目，整理好后也会放在这里，方便直接回听。</p>
+        <p id="boardProcess">节目组的回复会留在原帖。已核对的问题、入选的金句或回应来信的节目，整理好后也会放在这里，方便直接回听。</p>
         <ul id="boardReplies" aria-label="节目组整理的更新" hidden></ul>
       </div>
       <div class="board-feed">
@@ -179,5 +177,5 @@
     </div>
   </section>
 </main>
-<footer class="wrap"><a href="index.html#halls">逛六馆</a><a href="quotes.html">乱弹金句馆</a><a href="five.html">五周年特展</a><a href="listen.html">全文搜索</a></footer>
+<footer class="wrap"><a href="index.html#halls">逛六馆</a><a href="quotes.html">乱弹金句馆</a><a href="five.html">五周年特展</a><a href="listen.html">去听节目</a></footer>
 </body></html>

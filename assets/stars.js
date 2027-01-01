@@ -27,14 +27,14 @@
   const book=sky.trails, data=sky.byName, color=w=>Cosmos.palette[w.group]||Cosmos.warm;
   const lookup=s=>data.get(s)||sky.active?.find(v=>v.label===s);
   const sound=(n,t)=>'listen.html?ep='+encodeURIComponent(n)+'&amp;t='+t;
-  const listen=(n,t,msg='读稿回听')=>'<a class="listen" href="'+sound(n,t)+'">'+icon('playCircle')+msg+'<span>'+clock(t)+'</span></a>';
+  const listen=(n,t,msg=t?'从这里听':'从头听')=>'<a class="listen" href="'+sound(n,t)+'">'+icon('playCircle')+msg+'<span>'+clock(t)+'</span></a>';
   const dot=w=>'<i class="dot" style="--color:'+color(w)+'"></i>';
   const title=w=>escape(w.label);
   const termKey=w=>w.kind==='episode'?{ep:w.e.n}:{term:w.name};
   const defaultTerm='开源';
   const puzzles=[['任天堂','知识网络'],['围棋','OpenDigger'],['怎样解题','开源之夏'],['罕见病','量子计算'],['OpenDigger','怎样解题'],['波利亚','智能体'],['基带','游戏机'],['开源之夏','任天堂']];
   let state={},mode='',focus,from,neighbors=[],visible=[],matches=[],shown=0,focusYear='',trail,step,chain=[];
-  let ready=false, timer, searchKind='',group='',epoch=0;
+  let ready=false, timer, searchKind='',group='';
   const pop=$('popup');
   function notify(text){
     clearTimeout(timer);$('toast').hidden=false;$('toast').textContent=text;
@@ -83,7 +83,7 @@
     }));
     Cosmos.set({kind:'wide',items,current:selected?.id??-1});
     html('clock',yearBar());
-    html('context','<span class="lineKey"></span>'+(selected?'连线表示跨类共现':'点星群选分类，点星星读原文'));
+    html('context','<span class="lineKey"></span>'+(selected?'连线表示跨类共现':'点星群选分类，点星星找节目'));
     html('subbar','<button data-mode="map">'+icon('back')+'词条漫游</button>'+
       (selected?'<button data-wide>'+icon('map')+'星图全景</button>':'<button data-find="all">'+icon('grid')+'全部词条</button>'));
     const top='<div class="eyebrow">'+icon('map')+'星图全景　/　'+(focusYear||'历年节目')+'</div>';
@@ -198,7 +198,7 @@
       yearBar());
     const groups=ep?'单期星图':sky.groups[focus.group];
     const episodeTop=ep?'<div class="eyebrow">'+icon('bars')+PIE.label(focus.e)+' · '+focus.e.date+'</div><h2>'+escape(focus.e.title)+'</h2>'+
-      '<p class="desc">'+escape(focus.q||focus.e.ch[0][1])+'</p>'+listen(focus.e.n,focus.t||0,'听这一段'):'';
+      '<p class="desc">'+escape(focus.q||focus.e.ch[0][1])+'</p>'+listen(focus.e.n,0,'从头听本期')+(focus.q&&focus.t?listen(focus.e.n,focus.t,'听这个问题'):''):'';
     const stat=ep?'':'<div class="eyebrow">'+dot(focus)+escape(groups)+'<span class="sep">/</span>'+escape(focusYear||'历年节目')+'</div>'+
       '<div class="trow"><h2>'+escape(focus.name)+'</h2><button class="connect" data-connect>'+icon('path')+'从这里寻路</button></div>'+
       '<p class="counts"><b>'+total+'</b> 期节目 <span>·</span> <b>'+num(hits.length)+'</b> 段提及</p>';
@@ -209,51 +209,29 @@
     const clear=from||focusYear?'<button data-clear>查看全部</button>':'';
     const tags=ep?chips(neighbors.slice(0,7).map(s=>s.w)):'';
     html('detail','<div class="headbox">'+episodeTop+stat+tags+promo+pair+hallLinks()+'</div>'+
-      '<div class="listTitle"><h3>'+(ep?'本期相关线索':from?'共同出现的段落':'回到节目')+'</h3>'+clear+
+      '<div class="listTitle"><h3>'+(ep?'本期相关线索':from?'一起提到的地方':'回到节目')+'</h3>'+clear+
       '<button id="sort" data-sort>最新在前 '+icon('switch')+'</button></div>'+
-      '<div id="results"></div><button id="more" data-more>展开更多段落</button>'+disclaimer());
+      '<div id="results"></div><button id="more" data-more>展开更多时间点</button>'+disclaimer());
     resetResults(ep);
   }
   function disclaimer(){
-    return '<p class="fine">词条按字幕匹配，原文含机器转写。导读是编辑整理，引用前请核对原音。<button data-help>读图指南</button></p>';
+    return '<p class="fine">时间标在谈话片段的开头。词条自动匹配，可能有误，请以原声为准。<button data-help>读图指南</button></p>';
   }
   function chips(words){
     return '<div class="chips">'+words.map(w=>'<button data-term="'+w.id+'">'+dot(w)+title(w)+'</button>').join('')+'</div>';
   }
-  // Load the original text only for the passages actually shown. Preserve the
-  // source wording. Cropping and highlighting never substitute for a transcript.
-  function snippet(el,row,terms,token){
-    const {e,t}=row;
-    PIE.load([e]).then(()=>{
-      if(token!==epoch||!el.isConnected)return;
-      const i=e.par.findIndex(p=>Math.floor(e.v[p][0]/1000)===t);
-      if(i<0){el.textContent='点击时间回到这一段';return;}
-      const txt=e.v.slice(e.par[i],e.par[i+1]).map(v=>v[2]).join('');
-      const raw=txt.normalize('NFKC').toLowerCase();
-      const marks=[];
-      for(const w of terms){
-        const first=w.forms.map(v=>[raw.indexOf(v),v.length]).filter(a=>a[0]>=0).sort((a,b)=>a[0]-b[0])[0];
-        if(first)marks.push(first);
-      }
-      marks.sort((a,b)=>a[0]-b[0]);
-      const first=marks[0]?.[0]||0;
-      const lo=Math.max(0,first-20),hi=Math.min(txt.length,Math.max(lo+68,(marks.at(-1)?.[0]||0)+23));
-      let pos=lo,body=lo?'…':'';
-      for(const [a,len]of marks){
-        if(a<pos||a>=hi)continue;
-        body+=escape(txt.slice(pos,a))+'<mark>'+escape(txt.slice(a,a+len))+'</mark>';
-        pos=a+len;
-      }
-      el.innerHTML=body+escape(txt.slice(pos,hi))+(hi<txt.length?'…':'');
-    }).catch(()=>{el.textContent='此段文字暂未加载，可打开原节目核对。';});
-  }
+  // Only use chapter titles and the term IDs already attached to this time.
   function card(row,terms,showEpisode=true){
-    const {e,t}=row;
+    const {e,t,ids}=row;
+    const chapter=e.ch.findLast(([start])=>start<=t)?.[1];
+    const tags=[...new Set([...terms,...ids.map(id=>sky.words[id])].map(w=>w.label))].slice(0,3);
+    const heading=showEpisode?e.title:chapter||e.title;
+    const hint=[showEpisode&&chapter!==heading&&chapter,tags.join(' · ')].filter(Boolean).join('　/　');
     const block=document.createElement('div');block.className='hit';
     block.innerHTML='<div class="hitmeta"><span>'+PIE.label(e)+'　'+e.date+'</span>'+
       (showEpisode?'<button data-episode="'+e.n+'">本期星图 '+icon('up')+'</button>':'')+'</div>'+
-      '<a class="hitlink" href="'+sound(e.n,t)+'"><div class="hittitle"><b>'+escape(e.title)+'</b><span>'+icon('playCircle')+clock(t)+'</span></div><p>正在读取这一段…</p></a>';
-    snippet(block.querySelector('p'),row,terms,epoch);
+      '<a class="hitlink" href="'+sound(e.n,t)+'"><div class="hittitle"><b>'+escape(heading)+'</b><span>'+icon('playCircle')+clock(t)+'</span></div>'+
+      (hint?'<p>'+escape(hint)+'</p>':'')+'</a>';
     return block;
   }
   function resetResults(asc){
@@ -271,7 +249,7 @@
     if(!asc){groups.reverse();if(single)groups[0]?.reverse();}
     matches=groups.map(g=>g[0]).concat(groups.flatMap(g=>g.slice(1)));
     html('results','');shown=0;
-    if(!matches.length)html('results','<p class="empty">该年没有匹配的段落。请切换到其他年份，或查看全部。</p>');
+    if(!matches.length)html('results','<p class="empty">该年没有匹配的节目。请切换到其他年份，或查看全部。</p>');
     more();
   }
   function more(){
@@ -280,7 +258,7 @@
       $('results').append(card(h,terms,focus.kind==='term'));shown++;
     }
     $('more').hidden=shown>=matches.length;
-    $('more').textContent='更多段落　'+shown+' / '+num(matches.length);
+    $('more').textContent='更多时间点　'+shown+' / '+num(matches.length);
   }
   function progression(len,active,what){
     html('clock','<button data-delta="-1" aria-label="上一步" '+(active<=0?'disabled':'')+'>'+icon('left')+'</button>'+
@@ -302,7 +280,7 @@
       '<h3>'+PIE.label(e)+' · '+escape(e.title)+'</h3><p>'+escape(note)+'</p>'+listen(id,t)+'</div>'+
       '<div class="subsection"><h3>沿线收听</h3>'+r.stops.map(([k,s,tag],i)=>
         '<button class="trackItem" data-step="'+i+'" aria-pressed="'+(i===step)+'">'+pad(i+1)+'<b>'+escape(tag)+'</b><span>'+PIE.label(sky.byEp.get(k).e)+'</span>'+icon('right')+'</button>').join('')+'</div>'+
-      '<div class="subsection"><h3>对读所得</h3><p class="desc">'+escape(r.note)+'</p></div>'+
+      '<div class="subsection"><h3>听后再想</h3><p class="desc">'+escape(r.note)+'</p></div>'+
       (fruit?'<div class="fruit"><div class="eyebrow">'+icon('spark')+'知识万灵果 · 一问</div><h3>'+escape(fruit[0])+'</h3><p class="desc">'+escape(fruit[1])+'</p>'+listen(fruit[2],fruit[3],'回到提问')+'</div>':'')+
       '<div class="subsection"><h3>从相关词继续</h3>'+chips(r.terms.map(s=>data.get(s)).filter(w=>w?.hits.length))+'</div>'+
       '<button class="secondary" data-trails>查看全部 '+book.length+' 条追问 '+icon('right')+'</button>'+disclaimer());
@@ -328,9 +306,9 @@
     html('detail','<div class="headbox"><div class="eyebrow">'+icon('path')+'星际寻路　/　'+(chain.length-1)+' 步抵达</div>'+
        '<h2 class="question">'+title(a)+' 和 '+title(b)+'，隔了几步？</h2>'+
        '<div class="chain">'+chain.map((w,i)=>(i?icon('next'):'')+'<button data-term="'+w.id+'">'+title(w)+'</button>').join('')+'</div>'+
-       '<p class="desc">每一步都在同一段字幕里出现过。沿线回听，看看两者的相遇意味着什么。</p></div>'+
+       '<p class="desc">相邻的两个词，都曾在同一段谈话里出现。听听它们是怎么碰上的。</p></div>'+
        '<div class="subsection"><h3>途经 '+(chain.length-1)+' 段连接</h3>'+chain.slice(1).map((w,i)=>'<button class="trackItem" data-step="'+i+'" aria-pressed="'+(i===step)+'">'+pad(i+1)+'<b>'+title(chain[i])+'　→　'+title(w)+'</b>'+icon('right')+'</button>').join('')+'</div>'+
-       '<div class="listTitle"><h3>这一步的原文</h3><span>'+evidence.eps.size+' 期 · '+ordered.length+' 段</span></div><div id="results"></div>'+
+       '<div class="listTitle"><h3>回听这一步</h3><span>'+evidence.eps.size+' 期 · '+ordered.length+' 段</span></div><div id="results"></div>'+
        '<button class="secondary" data-pair>更多同段提及 '+icon('right')+'</button><button class="secondary" data-random>'+icon('dice')+'换一组试试</button>'+disclaimer());
     ordered.slice(0,2).forEach(h=>$('results').append(card(h,[left,right])));
   }
@@ -341,7 +319,7 @@
   }
   function render(){
     if(!ready)return;
-    pop.close();epoch++;
+    pop.close();
     state=Object.fromEntries(new URLSearchParams(location.hash.slice(1)));
     const a=lookup(state.a),b=lookup(state.b);
     focus=sky.byEp.get(state.ep)||lookup(state.term);
@@ -434,17 +412,16 @@
     };
     next();
     $('count').textContent=found.length?(!txt && regular && all?sky.active.length+' 个词条　·　'+sky.shows.length+' 期节目　·　'+book.length+' 条追问':'找到 '+num(found.length)+' 项'):'没有匹配项，请换个词或放宽分类。';
-    if(txt&&regular)list.insertAdjacentHTML('beforeend','<a class="fulltext" href="listen.html?q='+encodeURIComponent($('query').value.trim())+'">到全部文字稿中搜索「'+escape($('query').value.trim())+'」'+icon('up')+'</a>');
+    if(txt&&regular)list.insertAdjacentHTML('beforeend','<a class="findAudio" href="listen.html?q='+encodeURIComponent($('query').value.trim())+'">在节目中找「'+escape($('query').value.trim())+'」'+icon('up')+'</a>');
   }
   function help(){
     openDialog('怎样逛这片星空？','<div class="guide">'+
       '<h3>'+icon('map')+'星图漫游</h3><p>点亮一颗星，查看它在哪些节目出现。亮线连向同一段里提到的其他词条，细线补充邻近词条的共现。选择年份只看当年的段落。单期星图中，亮线表示本期提到的词，细线表示本期同段提到的词。想找更多，点「关联词」。</p>'+
       '<p>拖动平移，滚轮或双指缩放，准星按钮复位。用 Tab 选择星点，方向键移动，按 / 搜索。点击中央星点可转到详情。</p><h3>'+icon('spark')+'星图全景</h3><p>每片星群是一类词条，提及期数越多，星点越亮。星群间的连线来自跨类词对的同段共现。星点的位置、星云和底色仅用于排布和装饰。</p>'+
-      '<h3>'+icon('route')+'跨期追问</h3><p>编辑导读按时间串起多期节目，有明确回顾，也有整理者提出的联系。选择片段即可跳回当时的文稿和原音。</p>'+
+      '<h3>'+icon('route')+'跨期追问</h3><p>编辑导读按时间串起多期节目，有明确回顾，也有整理者提出的联系。选择时间点，就能回到当时的谈话。</p>'+
       '<h3>'+icon('path')+'星际寻路</h3><p>点起点和终点，沿节目里同段提过的词找一条最短路径。步数相同时优先选较具体、共同提到的期数较多的连接。部分泛词不作中转。词语相遇并不说明两者存在因果关系。</p>'+
       '<h3>'+icon('spark')+'馆际导览</h3><p>五条特展路线按编辑选出的顺序连接展品。点击展品，可在对应展馆继续。参观手册能带你回到刚才的星图。词条下的柱子按年统计提及期数，选中一对词时只统计同段提及。</p>'+
-      '<h3>资料与校订</h3><p>涵盖 '+sky.shows.length+' 期节目。词条由词表匹配，可能有同名、漏识和转写误差。书籍可能涉及改编作品，计数按文字稿段落去重。请在引用前核对原音。</p>'+
-      '<a href="'+PIE.repo+'/issues/new?template=correction.md" target="_blank" rel="noopener">向节目组反馈字幕问题 '+icon('up')+'</a></div>');
+      '<h3>资料与校订</h3><p>涵盖 '+sky.shows.length+' 期节目。词条由词表匹配，可能有同名、漏识和转写误差。书籍可能涉及改编作品，计数按谈话段落去重。请在引用前核对原音。</p></div>');
   }
   function surprise(){
     if(tour){go({tour:pick(exhibits.filter(v=>v!==tour)).id});return;}

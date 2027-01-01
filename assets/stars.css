@@ -118,8 +118,7 @@ h3 {font:600 16px/1.6 "PingFang SC","Microsoft YaHei",sans-serif}
 .hittitle b {font-size:15px;line-height:1.55;font-weight:550}
 .hittitle span {gap:5px;font:12.6px var(--mono);color:var(--aqua);flex:none}
 .hittitle svg {width:16px;height:16px}
-.hitlink p {margin:7px 0 0;font-size:13.5px;line-height:1.8;color:#afc0d4}
-mark {background:none;color:var(--gold)}
+.hitlink p {overflow-wrap:anywhere;margin:7px 0 0;font-size:13.5px;line-height:1.8;color:#afc0d4}
 #more,.secondary,.homeBtn {color:var(--aqua);font-size:14px;padding:12px;border-radius:8px;border:1px solid var(--line);margin-top:17px;width:100%;gap:7px;justify-content:center}
 #more:hover,.secondary:hover {background:#132d37}
 .homeBtn {margin:0;border:0}
@@ -169,10 +168,10 @@ dialog::backdrop {background:#020917ad;backdrop-filter:blur(8px)}
 #options button small {font-size:12px;color:var(--quiet);padding-left:12px}
 #options button em {font:12px var(--mono);margin-left:auto;white-space:nowrap;color:#a8c4d3}
 #options button.pageMore {justify-content:center;color:var(--aqua)}
-.guide h3,.fulltext,.guide a {color:var(--aqua);gap:8px}
-.fulltext {display:block;margin-top:16px;overflow-wrap:anywhere}
+.guide h3,.findAudio,.guide a {color:var(--aqua);gap:8px}
+.findAudio {display:block;margin-top:16px;overflow-wrap:anywhere}
 .guide h3 {margin-top:20px}
-.guide a svg,.fulltext svg {vertical-align:middle}
+.guide a svg,.findAudio svg {vertical-align:middle}
 .allTrails {display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
 .allTrails button {display:block;text-align:left;border-radius:10px;padding:14px 16px;background:#16263b;border:1px solid var(--line)}
 .allTrails small {display:block;color:var(--gold);font-size:12px;line-height:1.7;margin-bottom:5px}

@@ -39,12 +39,13 @@ document.addEventListener('click',event=>{
  const a=event.composedPath().find(n=>n.tagName==='A'&&n.href);
  if(!a||a.target||a.hasAttribute('download'))return;
  if(a.getAttribute('href').startsWith('#'))return;
- if(a.matches('.logo')){event.preventDefault();window.scrollTo(0,0);return}
+ if(a.matches('.logo')&&$('halls')){event.preventDefault();window.scrollTo(0,0);return}
  const rel=a.getAttribute('rel');a.target='_blank';a.rel='noopener';
  setTimeout(()=>{a.removeAttribute('target');if(rel)a.rel=rel;else a.removeAttribute('rel')},0);
 },true);
 
 const drawing=document.querySelector('.diorama img');
+if(!drawing)return;
 function ready(){drawing.parentElement.classList.add('ready')}
 if(drawing.naturalWidth)ready();else drawing.addEventListener('load',ready);
 for(const item of document.querySelectorAll('[data-room]')){
@@ -61,7 +62,7 @@ function search(value){
  else window.open(dest,'_blank','noopener');
 }
 $('lookup').onsubmit=ev=>{ev.preventDefault();search($('query').value)};
-$('routes').innerHTML=PIE.guides.map((g,i)=>'<button class="mix" data-i="'+i+'"><span>'+esc(g.section)+'</span><strong>'+esc(g.title)+'</strong><em>'+g.items.length+' 段</em>'+arrow+'</button>').join('');
+$('routes').innerHTML=PIE.guides.map((g,i)=>'<button class="mix" data-i="'+i+'"><span>'+esc(g.section)+'</span><strong>'+esc(g.title)+'</strong><em>'+g.items.length+' 个时间点</em>'+arrow+'</button>').join('');
 function showGuide(g){
  $('inside').innerHTML='<div class="caption">'+esc(g.section)+'</div><h2 id="which">'+esc(g.title)+'</h2><p>'+esc(g.desc)+'</p>'+g.items.map(([id,t,note])=>{
   const e=PIE.byId.get(id);
@@ -91,7 +92,7 @@ function render(reset=true){
  $('matches').textContent='共 '+sel.length+' 期';
  $('list').innerHTML=sel.slice(0,limit).map(e=>{
   const cut=all&&group?e.ch.find(c=>c[2]===group):null;
-  const url=link(e,cut?.[0]||0);
+  const url=cut?link(e,cut[0]):'listen.html?ep='+encodeURIComponent(e.n);
   const topic=cut&&e.ch.length>1?'<small> · '+esc(cut[1])+'</small>':'';
   return '<a class="item" href="'+url+'"><span>'+PIE.label(e)+'</span><strong>'+esc(e.title)+topic+'</strong><time>'+e.date+'</time><span class="dur">'+time(e.d)+'</span>'+arrow+'</a>';
  }).join('')||'<p class="empty">没有符合条件的节目，换个年份或主题试试。</p>';

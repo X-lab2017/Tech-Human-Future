@@ -3,15 +3,15 @@
 'use strict';
 const $=id=>document.getElementById(id);
 const {episodes,byId,site,label}=PIE;
-const maxRows=6, maxChars=260, latest=episodes[episodes.length-1];
+const maxChars=100, latest=episodes[episodes.length-1];
 const clock=t=>[Math.floor(t/3600),Math.floor(t/60)%60,t%60].map(i=>String(i).padStart(2,'0')).join(':');
-const second=r=>Math.floor(r[0]/1000);
+const audio=$('audio');
 const plain=s=>s.replace(/[\p{P}\s]/gu,'');
 const compact=s=>s.replace(/\s+/gu,' ').trim();
 const link=(ep,t)=>'listen.html?ep='+encodeURIComponent(ep.n)+'&t='+t;
 const quotes=PIE.lines||[];
 let mode='pick',attached=null;
-let ep, first=0, last=0, original=null, generation=0;
+let ep, anchor=0, original=null, pending=null, failed=false;
 let drafts={pick:'',fix:''};
 
 function parseTime(s){
@@ -28,32 +28,13 @@ function readRoute(){
   const target=byId.get(n)||latest;
   const t=parseTime(get('t')??String(entry?.[2]??0));
   if(entry&&(entry[1]!==target.n||entry[2]!==t))entry=null;
-  const ok=byId.has(n)&&t!==null&&t>=0&&t<=target.d;
+  const ok=byId.has(n)&&t!==null&&t>=0&&t<target.d;
   let notice='';
   if(!byId.has(n))notice='找不到这个期号，已打开最新一期。';
   else if(!ok)notice='链接中的时间超出范围，已回到本期开头。';
-  else if(get('quote')&&!entry)notice='摘句与链接不匹配，请核对本期原文。';
+  else if(get('quote')&&!entry)notice='摘句与链接不匹配，请回听本期原音。';
   const kind=query.get('mode')??hash.get('mode');
   return {target,t:ok?t:0,entry:ok?entry:null,notice,kind:['write','fix'].includes(kind)?kind:'pick',explicit:ok&&!!(get('ep')||entry)};
-}
-// Recordings sometimes have multiple cues in one second. The museum points
-// to the first cue at its integer timestamp, even when the quote starts mid-cue.
-function locate(rows,time){
-  const equal=rows.findIndex(r=>second(r)===time);
-  if(equal>=0)return equal;
-  const after=rows.findIndex(r=>second(r)>time);
-  return after<0?rows.length-1:Math.max(0,after-1);
-}
-function source(i=first,j=last){
-  return ep.v.slice(i,j+1).map(r=>r[2]).join('');
-}
-function endpoint(i,entry){
-  const words=plain(entry[4]);
-  for(let j=i;j<ep.v.length&&j<i+maxRows;j++){
-    const start=plain(source(i,j)).indexOf(words);
-    if(start>=0&&start<plain(ep.v[i][2]).length)return j;
-  }
-  return -1;
 }
 function yearOptions(){
   for(const y of new Set(episodes.slice().reverse().map(e=>e.date.slice(0,4)))){
@@ -68,132 +49,165 @@ function episodeOptions(y){
 }
 function captions(){
   const fix=mode==='fix';
-  $('sheetName').textContent=fix?'写下勘误建议':'写下推荐理由';
-  $('github').textContent=fix?'预览字幕勘误 →':'预览金句提名 →';
-  $('clipGuide').textContent=fix?'建议附上公开依据，便于节目组回听核对。':'同一句话已有提名？可以在原帖补充理由，或点一个 👍。';
+  $('sheetName').textContent=fix?'写下勘误建议':'推荐一句话';
+  $('github').textContent=fix?'预览听友勘误 →':'预览金句提名 →';
+  $('clipGuide').textContent=fix?'可以只标记时间，写明需要核实的地方。':'同一句话已有提名？可以在原帖补充理由，或点一个 👍。';
   $('reason').value=drafts[mode];
-  $('reasonLabel').textContent=fix?'哪里有误？应该怎样改？':'为什么选这句？';
-  $('reason').placeholder=fix?'请把原文留在上方，在这里写建议改法和依据。':'它让你想起了什么？';
+  $('reasonLabel').textContent=fix?'哪里需要再听一遍？':'为什么选这句？';
+  $('reason').placeholder=fix?'请写建议改法或核对线索。':'它让你想起了什么？';
+  $('excerpt').placeholder=fix?'需要核对的片段（可不填）':'写下你听到的那句话…';
+  $('excerptHint').textContent=original?'原卡只可调整标点，勘误请写在下方。':'按原音记录，限 100 字。';
+  $('reset').hidden=!original;
 }
-async function openEpisode(target,t,entry,notice=''){
-  const mine=++generation;
-  if(ep!==target){drafts={pick:'',fix:''};$('reason').value=''}
-  ep=target;
+// The selected time stays fixed during playback. Only explicit user action
+// moves the reference that will be attached to the public contribution.
+function transport(){
+  const seconds=pending??Math.floor(audio.currentTime||0);
+  $('elapsed').textContent=clock(seconds);
+  $('seek').value=seconds;
+  $('seek').setAttribute('aria-valuetext',clock(seconds));
+  $('play').textContent=failed?'重试播放':!audio.paused?'Ⅱ 暂停':audio.ended?'▶ 再听':seconds?'▶ 从这听':'▶ 从头听';
+  $('mark').disabled=pending!==null||seconds===anchor||seconds>=ep.d;
+}
+function seek(t){
+  pending=t;
+  if(audio.readyState>=1&&!failed){
+    audio.currentTime=t;
+    pending=null;
+  }
+  transport();
+}
+function audioFailure(){
+  failed=true;
+  pending=anchor;
+  $('audioError').textContent='原音暂时无法播放。可打开收听页，在其他平台收听。';
+  transport();
+}
+audio.onloadedmetadata=()=>{if(pending!==null)seek(pending)};
+audio.onplaying=audio.onpause=audio.onended=audio.ontimeupdate=transport;
+audio.onerror=audioFailure;
+$('play').onclick=()=>{
+  if(!audio.paused&&!failed){audio.pause();return}
+  if(!applyTime())return;
+  const target=ep;
+  if(!audio.getAttribute('src')||failed){
+    failed=false;
+    $('audioError').textContent='';
+    audio.src=ep.audio;
+  }
+  if(audio.ended)seek(anchor);
+  audio.play().catch(err=>{if(err.name!=='AbortError'&&target===ep)audioFailure()});
+  transport();
+};
+// Coordinate playback across pages without overwriting an episode bookmark
+// for a short fact-check.
+PIE.progress?.watch(audio,()=>ep,()=>false);
+function updateURL(){
+  const query=new URLSearchParams();
+  if(mode!=='pick')query.set('mode',mode);
+  if(mode!=='write'||$('attach').checked){
+    query.set('ep',ep.n);query.set('t',String(anchor));
+    if(original)query.set('quote',original[0]);
+  }
+  try{history.replaceState(null,'','community.html?'+query)}catch{/* file:// */}
+}
+function select(t,entry=null,notice=''){
+  if(original!==entry||entry){
+    $('excerpt').value=entry?entry[4]:'';
+    original=entry;
+  }
+  anchor=t;
+  $('load').textContent=notice;
+  $('time').value=clock(t);
+  $('time').setAttribute('aria-invalid','false');
+  $('heard').checked=false;
+  captions();
+  refresh();
+}
+function move(t,keepPlaying=false){
+  select(t,original&&original[2]===t?original:null);
+  if(keepPlaying)transport();else seek(t);
+  updateURL();
+}
+$('seek').oninput=()=>move(+$('seek').value);
+$('mark').onclick=()=>{if(!$('mark').disabled)move(Math.floor(audio.currentTime),true)};
+function openEpisode(target,t,entry=null,notice=''){
+  if(ep!==target){
+    if(ep){
+      audio.pause();
+      audio.removeAttribute('src');
+      audio.load();
+    }
+    $('audioError').textContent='';
+    failed=false;
+    drafts={pick:'',fix:''};
+    $('excerpt').value='';
+    ep=target;
+  }
   $('year').value=ep.date.slice(0,4);
   episodeOptions($('year').value);
   $('episode').value=ep.n;
-  $('time').value=clock(t);
-  $('timeHint').textContent='本期 '+clock(ep.d)+'　·　可输入时:分:秒、分:秒或总秒数';
-  $('listen').href=link(ep,t);
-  $('load').textContent='正在翻开本期文字稿…';
-  $('editor').disabled=true;
-  $('picker').hidden=true;
-  $('retry').hidden=true;
-  $('error').textContent='';
-  $('excerpt').value=$('where').textContent='';
-  $('original').hidden=true;
-  $('heard').checked=false;
-  try{
-    await PIE.load([target]);
-    if(mine!==generation)return;
-    if(!ep.v?.length)throw new Error('empty');
-  }catch{
-    if(mine!==generation)return;
-    $('load').textContent='本期字幕暂未载入。可以稍后重试，或点「读稿回听」打开本期。';
-    $('retry').hidden=false;
-    $('retry').onclick=()=>openEpisode(target,t,entry,notice);
-    return;
-  }
-  const start=locate(ep.v,t);
-  const end=entry?endpoint(start,entry):start;
-  if(end<0)notice='暂时无法核对这张卡的原文，已定位到对应字幕，请重新选句。';
+  $('timeHint').textContent='本期 '+clock(ep.d)+' · 可填时:分:秒、分:秒或秒数';
+  $('seek').max=ep.d-1;
   $('editor').disabled=false;
-  $('picker').hidden=false;
-  select(start,Math.max(start,end),end<0?null:entry,notice);
+  select(t,entry,notice);
+  seek(t);
 }
-function select(i,j=i,entry=null,notice=''){
-  if(i<0||j>=ep.v.length||j<i||j-i>=maxRows)return;
-  first=i;last=j;original=entry;
-  $('load').textContent=notice;
-  $('time').value=clock(second(ep.v[first]));
-  $('excerpt').value=entry?entry[4]:source();
-  $('heard').checked=false;
-  $('prev').disabled=first===0;
-  $('next').disabled=first===ep.v.length-1;
-  $('less').disabled=last===first;
-  $('more').disabled=last-first+1>=maxRows||last===ep.v.length-1;
-  $('count').textContent='已选 '+(last-first+1)+' / '+maxRows+' 条';
-  $('cues').textContent='';
-  for(let k=Math.max(0,first-1);k<=Math.min(ep.v.length-1,last+2);k++){
-    const r=ep.v[k],btn=document.createElement('button');
-    btn.type='button';
-    btn.setAttribute('aria-pressed',String(k>=first&&k<=last));
-    const mark=document.createElement('span'),words=document.createElement('span');
-    mark.textContent=clock(second(r));
-    words.textContent=r[2];
-    btn.append(mark,words);
-    btn.onclick=()=>{select(k);$('cues').querySelector('[aria-pressed=true]')?.focus({preventScroll:true})};
-    $('cues').append(btn);
-  }
-  const active=$('cues').children[last-Math.max(0,first-1)];
-  // Reveal the newly selected row inside the cue list without moving the page.
-  if(active&&$('cues').scrollHeight>$('cues').clientHeight){
-    const bottom=active.offsetTop+active.offsetHeight-$('cues').clientHeight;
-    $('cues').scrollTop=Math.min(active.offsetTop,Math.max(0,bottom));
-  }
-  refresh();
-}
-// Trimming may drop a whole leading row. Keep the first *remaining* cue in
-// the card link. Edits are limited to punctuation and one continuous passage.
 function draft(){
   const raw=compact($('excerpt').value),reason=compact($('reason').value);
-  const needle=plain(raw);
-  if(!needle)return {error:'请在原文中保留一句话。'};
-  if(raw.length>maxChars)return {error:'这段有点长，请截取其中连续的 '+maxChars+' 字以内。'};
-  let offset=plain(source()).indexOf(needle),start=first;
-  if(offset<0)return {error:'请只删去首尾或调整标点。勘误时，请在下方填写建议，保留上方原文。'};
-  while(start<last&&offset>=plain(ep.v[start][2]).length)offset-=plain(ep.v[start++][2]).length;
-  const t=second(ep.v[start]),stamp=clock(t),fix=mode==='fix';
-  const entry=original&&plain(original[4])===needle?original:null;
+  const needle=plain(raw),fix=mode==='fix';
+  if(raw.length>maxChars)return {error:'请截取 '+maxChars+' 字以内的一句话。'};
+  if(!needle&&(!fix||raw))return {error:'请写下你听到的那句话。'};
+  if(original&&plain(original[4])!==needle)return {error:'请保留金句原文，勘误建议写在下方。'};
+  const t=anchor,stamp=clock(t),entry=original;
   const kind=fix?'勘误':entry?'听友精选提名':'摘句提名';
   const tag=fix?'建议':'理由';
-  const status=$('heard').checked?'我已核对原音':'据字幕，待核音';
+  const status=$('heard').checked?'我已核对原音':'请节目组回听核对';
   const title=(fix?'[乱弹勘误] ':'[乱弹金句] ')+label(ep)+' · '+stamp+' · '+kind;
   const back=site+link(ep,t);
   return {raw,reason,t,stamp,entry,title,status,back,tag,fix};
 }
 function refresh(){
-  const data=draft();
-  const t=data.t??second(ep.v[first]);
-  $('original').hidden=!data.entry;
-  if(data.entry){
-    $('original').href='quotes.html#'+encodeURIComponent(data.entry[0]);
+  $('original').hidden=!original;
+  if(original){
+    $('original').href='quotes.html#'+encodeURIComponent(original[0]);
     $('original').target='_blank';
     $('original').rel='noopener noreferrer';
   }
   $('similar').href='https://github.com/X-lab2017/Tech-Human-Future/issues?'+new URLSearchParams({q:'is:issue in:title "'+label(ep)+'" sort:updated-desc'});
-  $('where').textContent=label(ep)+'　/　'+clock(t);
-  $('listen').href=link(ep,t);
+  $('where').textContent=label(ep)+'　/　'+clock(anchor);
+  $('listen').href=link(ep,anchor);
   $('length').textContent=$('reason').value.length+' / 100';
-  $('error').textContent=data.error||'';
-  $('excerpt').setAttribute('aria-invalid',String(!!data.error));
-  return data;
+  $('error').textContent='';
+  $('excerpt').setAttribute('aria-invalid','false');
 }
-function validate(){
-  const data=refresh();
-  if(data.error){$('excerpt').focus();return null}
-  if(!data.reason){
-    $('error').textContent=data.fix?'请写明建议改法或需要核实的地方。':'请写一句推荐理由。';
-    $('reason').focus();return null;
+function applyTime(){
+  const t=parseTime($('time').value);
+  if(t===null||t>=ep.d){
+    $('time').setAttribute('aria-invalid','true');
+    $('load').textContent='请输入 00:00:00 至 '+clock(ep.d-1)+' 之间的时间，也可直接填秒数。';
+    $('time').focus();return false;
   }
-  return data;
+  if(t!==anchor)move(t);
+  else{
+    $('time').value=clock(t);
+    $('time').setAttribute('aria-invalid','false');
+    $('load').textContent='';
+  }
+  return true;
 }
 function previewClip(){
-  const d=validate();
-  if(!d)return;
+  if(!applyTime())return;
+  const d=draft();
+  if(d.error){$('error').textContent=d.error;$('excerpt').setAttribute('aria-invalid','true');$('excerpt').focus();return}
+  if(!d.reason){
+    $('error').textContent=d.fix?'请写明建议改法或需要核实的地方。':'请写一句推荐理由。';
+    $('reason').focus();return;
+  }
   if(!window.THFPost){$('error').textContent='预览未载入，请刷新后重试。';return}
-  const body=[ep.full+'　'+d.stamp,'[读稿回听]('+d.back+')',d.entry?'[原卡]('+site+'quotes.html#'+encodeURIComponent(d.entry[0])+')':'',
-    '**字幕摘句**',THFPost.literal(d.raw),'**'+d.tag+'**',THFPost.literal(d.reason),d.status].filter(Boolean).join('\n\n');
+  const body=[ep.full+'　'+d.stamp,'[回听原音]('+d.back+')',d.entry?'[原卡]('+site+'quotes.html#'+encodeURIComponent(d.entry[0])+')':'',
+    d.raw?(d.entry?'**金句原卡**':d.fix?'**听友标记的片段**':'**听友记录的原话**'):'',
+    d.raw?THFPost.literal(d.raw):'','**'+d.tag+'**',THFPost.literal(d.reason),d.status].filter(Boolean).join('\n\n');
   THFPost.preview({title:d.title,body,template:d.fix?'correction.md':'quote.md'});
 }
 function previewMessage(){
@@ -210,7 +224,7 @@ function previewMessage(){
 }
 function choose(kind){
   const write=kind==='write';
-  if(write&&mode!=='write'&&ep&&!$('editor').disabled)attached={ep,t:draft().t??second(ep.v[first])};
+  if(write&&mode!=='write'&&ep){audio.pause();attached={ep,t:anchor}}
   mode=kind;
   $('clips').hidden=write;$('letters').hidden=!write;
   $('rules').hidden=kind!=='pick'&&location.hash!=='#vote';
@@ -223,48 +237,31 @@ function choose(kind){
 }
 function switchKind(kind){
   if(kind===mode)return;
+  if(mode!=='write'&&!applyTime())return;
   choose(kind);
-  if(kind!=='write'){
-    if(!ep){
-      const r=readRoute();openEpisode(r.target,r.t,r.entry,r.notice);
-    }else if(!$('editor').disabled)refresh();
-  }
-  const query=new URLSearchParams(location.search);
-  if(kind==='pick')query.delete('mode');else query.set('mode',kind);
-  if(ep&&!$('editor').disabled){
-    query.set('ep',ep.n);query.set('t',String(second(ep.v[first])));
-    if(original)query.set('quote',original[0]);else query.delete('quote');
-  }
-  try{history.replaceState(null,'','community.html'+(query.toString()?'?'+query:''))}catch{/* file:// preview */}
+  if(kind!=='write')refresh();
+  updateURL();
 }
 function start(){
   const r=readRoute();
-  attached=r.explicit?{ep:r.target,t:r.t}:null;
-  choose(r.kind);
-  if(r.kind!=='write')return openEpisode(r.target,r.t,r.entry,r.notice).then(()=>{
-    // Expanded captions can move the requested board or voting section.
-    if(['#board','#vote'].includes(location.hash))$(location.hash.slice(1)).scrollIntoView();
-  });
+  choose(r.kind==='write'?'pick':r.kind);
+  openEpisode(r.target,r.t,r.entry,r.notice);
+  if(r.kind==='write'){
+    choose('write');
+    if(r.explicit){$('attach').checked=true;$('topic').value='聊节目'}
+    else{attached=null;$('attachRow').hidden=true}
+    $('messageError').textContent=r.notice;
+  }
 }
-$('prev').onclick=()=>select(first-1);
-$('next').onclick=()=>select(first+1);
-$('less').onclick=()=>select(first,last-1);
-$('more').onclick=()=>select(first,last+1);
-$('reset').onclick=()=>select(first,last,original);
+$('reset').onclick=()=>{if(original){$('excerpt').value=original[4];$('heard').checked=false;refresh()}};
 $('year').onchange=()=>{
   const target=episodes.slice().reverse().find(e=>e.date.startsWith($('year').value));
-  if(target)openEpisode(target,0);
+  if(target){openEpisode(target,0);updateURL()}
 };
-$('episode').onchange=()=>openEpisode(byId.get($('episode').value),0);
-$('jump').onsubmit=e=>{
-  e.preventDefault();
-  const t=parseTime($('time').value);
-  if(t===null||t>ep.d){
-    $('load').textContent='请输入 00:00:00 到 '+clock(ep.d)+' 之间的时间，可直接填秒数。';
-    $('time').focus();return;
-  }
-  openEpisode(ep,t);
-};
+$('episode').onchange=()=>{openEpisode(byId.get($('episode').value),0);updateURL()};
+$('jump').onsubmit=e=>{e.preventDefault();const t=anchor;if(applyTime()&&t===anchor)seek(anchor)};
+$('listen').onclick=e=>{if(!applyTime())e.preventDefault()};
+$('attach').onchange=updateURL;
 for(const kind of ['pick','fix','write'])$(kind+'Mode').onclick=()=>switchKind(kind);
 $('subject').oninput=()=>{$('messageError').textContent=''};
 $('message').oninput=()=>{$('messageCount').textContent=$('message').value.length+' / 2000';$('messageError').textContent=''};

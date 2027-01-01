@@ -11,7 +11,7 @@
   const encoded=n=>encodeURIComponent(n);
   const all=new Map(), keys=new Map();
   const {notes,paths,desk,early,titles}=PIE.reading;
-  const labels=['待辨线索','文稿提及','节目荐读'];
+  const labels=['待辨线索','节目提及','节目荐读'];
   const swatches=[
     ['#cfa547','#372a1a'],['#27534f','#ffe3a4'],['#903a29','#ffe7b9'],['#243947','#f5d19a'],
     ['#ede2c4','#6f391e'],['#a85735','#fff1c9'],['#526243','#f7dfab'],['#7b3032','#f9dfae'],
@@ -24,12 +24,12 @@
     const ids=JSON.parse(localStorage.getItem(storageKey)||'[]');
     if(Array.isArray(ids))saved=new Set(ids.filter(v=>typeof v==='string'));
   }catch{local=false;}
-  let shelf=0,section='all',limit=18,selected=null,version=0,returnTo='',ping;
+  let shelf=0,section='all',limit=18,selected=null,returnTo='',ping;
   const summarize=book=>book.status===0?book.word.name:book.printName||book.name;
   const refs=book=>new Set(book.hits.map(h=>h.e.n)).size;
-  const link=n=>'#book='+encoded(n);
+  const link=(n,hit)=>'#book='+encoded(n)+(hit?'&ep='+encoded(hit.e.n)+'&t='+hit.t:'');
   const tone=b=>'--cloth:'+swatches[b.color][0]+';--foil:'+swatches[b.color][1];
-  const play=(e,t)=>'<a class="play" href="'+listen(e,t)+'"><span aria-hidden="true">▷</span> '+PIE.label(e)+'　'+time(t)+'</a>';
+  const play=(e,t)=>'<a class="play" aria-label="回听'+PIE.label(e)+'，从 '+time(t)+' 开始" href="'+listen(e,t)+'"><span aria-hidden="true">▷</span> '+PIE.label(e)+'　'+time(t)+'</a>';
   const order=(a,b)=>a.e.date.localeCompare(b.e.date)||a.e.n.localeCompare(b.e.n,'en',{numeric:true})||a.t-b.t;
   function index(){
     for(const [i,[name,n,t,note,r,author]] of notes.entries()){
@@ -57,12 +57,15 @@
       b.printName=printName;b.biblio=source;
       keys.set(printName,b);
     }
-    for(const [n,id,full=n] of early){
+    for(const [n,,full=n] of early){
       const b=all.get(n);if(!b)continue;
-      b.archive='books/'+id+'.txt';b.full=full;
+      b.full=full;
       keys.set(full,b);
     }
-    $('early').innerHTML=early.map(([n,id,full=n])=>'<a href="books/'+id+'.txt">'+id.slice(3,5)+' 月 · '+escape(full)+' ↗</a>').join('');
+    $('early').innerHTML=early.map(([n,,full=n])=>{
+      const {e,t}=all.get(n).source;
+      return '<a href="'+listen(e,t)+'">▷ '+escape(full)+'<small>'+PIE.label(e)+' · '+time(t)+'</small></a>';
+    }).join('');
     for(const b of all.values()){
       b.hits.sort(order);
       b.search=clean([b.name,b.printName,b.full,b.word?.name,b.author,b.note,...(b.word?.forms||[]),...new Set(b.hits.flatMap(r=>[r.e.title,PIE.label(r.e),r.e.n]))].join(' '));
@@ -109,7 +112,7 @@
     const ids=['all','2','1','0','saved'];
     const group=(b,v)=>v==='all'||(v==='saved'?saved.has(b.name):b.status===Number(v));
     const list=choices.filter(b=>group(b,section));
-    $('filters').innerHTML=ids.map((key,i)=>'<button data-category="'+key+'" aria-pressed="'+(section===key)+'">'+['全部','节目荐读','文稿提及','待辨线索','我的书架'][i]+' <small>'+choices.filter(b=>group(b,key)).length+'</small></button>').join('');
+    $('filters').innerHTML=ids.map((key,i)=>'<button data-category="'+key+'" aria-pressed="'+(section===key)+'">'+['全部','节目荐读','节目提及','待辨线索','我的书架'][i]+' <small>'+choices.filter(b=>group(b,key)).length+'</small></button>').join('');
     $('listHeading').textContent=section==='saved'?'我的书架':'翻查书目与线索';
     $('count').textContent='共 '+list.length+' 条'+(year?' · '+year+' 年的节目':'')+(section==='saved'?(local?' · 仅存于当前浏览器':' · 本次浏览有效'):'');
     const view=b=>year?b.hits.filter(h=>h.year===year):b.hits;
@@ -117,8 +120,8 @@
     list.sort((a,b)=>({old:()=>order(view(a)[0],view(b)[0]),new:()=>order(view(b).at(-1),view(a).at(-1)),count:()=>count(b)-count(a),desk:()=>b.status-a.status||a.rank-b.rank})[sort]());
     $('items').innerHTML=list.slice(0,limit).map(b=>{
       const h=sort==='new'?view(b).at(-1):sort==='desk'&&b.source&&(!year||year===b.source.year)?b.source:view(b)[0];
-      return '<article class="entry" style="'+tone(b)+'"><a href="'+link(b.name)+'"><i aria-hidden="true">'+marks[b.rank%marks.length]+'</i><div><small>'+labels[b.status]+'　/　'+count(b)+' 期</small><h3>'+escape(summarize(b))+'</h3><span>'+h.e.date+' · '+PIE.label(h.e)+'</span></div></a>'+markButton(b)+'</article>';
-    }).join('')||'<p class="empty">'+(section==='saved'&&!saved.size?'打开一本书，点「加入书架」留给下次阅读。':'没有找到，试试书名中的几个字，或换个年份。')+'</p>';
+      return '<article class="entry" style="'+tone(b)+'"><a href="'+link(b.name,h)+'"><i aria-hidden="true">'+marks[b.rank%marks.length]+'</i><div><small>'+labels[b.status]+'　/　'+count(b)+' 期</small><h3>'+escape(summarize(b))+'</h3><span>'+h.e.date+' · '+PIE.label(h.e)+'</span></div></a>'+markButton(b)+'</article>';
+    }).join('')||'<p class="empty">'+(section==='saved'&&!saved.size?'打开一本书，点「加入书架」留给下次收听。':'没有找到，试试书名中的几个字，或换个年份。')+'</p>';
     $('more').hidden=limit>=list.length;
   }
   function clear(filter='all'){
@@ -145,21 +148,12 @@
       if(!local)$('count').textContent+=' · 当前浏览器仅支持临时收藏';
     }
   }
-  async function paragraph(i){
-    const stamp=++version,b=selected,h=b.hits[i],e=h.e;
+  function selectMoment(i){
+    const {e,t}=selected.hits[i];
     $('passage').value=i;
-    $('excerpt').textContent='正在取出这一段文字…';
-    $('here').innerHTML=play(e,h.t)+'<span>'+escape(e.title)+'</span>';
-    $('kind').textContent=(h===b.source?'导读出处':'词条匹配')+' · 字幕原段';
-    try{
-      await PIE.load([e]);
-      if(stamp!==version||!modal.open)return;
-      const index=e.par.findIndex(j=>e.v[j]&&Math.floor(e.v[j][0]/1000)===h.t);
-      if(index<0)throw Error('no matching passage');
-      $('excerpt').textContent=e.v.slice(e.par[index],e.par[index+1]).map(r=>r[2]).join('');
-    }catch{
-      if(stamp===version)$('excerpt').textContent='暂时未能载入文字，可通过上方的时间链接读稿回听。';
-    }
+    $('playingTitle').textContent=PIE.label(e)+' · '+e.title;
+    $('here').innerHTML='<a class="play" href="'+listen(e,0)+'">▶ 从头听本期</a>'+
+      (t?'<a class="jump" href="'+listen(e,t)+'">从 '+time(t)+' 听</a>':'');
   }
   function display(b,ep,t){
     selected=b;
@@ -167,21 +161,22 @@
     const picked=id>=0?id:b.source?b.hits.indexOf(b.source):0;
     const path=paths.find(p=>p.slice(4).some(row=>row[0]===b.name));
     const trails=b.word||b.name==='柏林'?' <a href="'+star(b.word?.name||b.name)+'">去星图 ↗</a>':'';
-    $('detail').innerHTML='<div class="lead"><div class="cover" aria-hidden="true" style="'+tone(b)+'"><i>'+marks[b.rank%marks.length]+'</i><strong>'+escape(b.printName||b.name)+'</strong><small>THF　/　03</small></div><div class="guide"><div class="small">'+labels[b.status]+(b.status?'　/　编辑导读':'　/　请结合原段辨认')+'</div><h2 id="detailName">'+escape(summarize(b))+'</h2><p>'+escape(b.note||'词表在节目中匹配到这条线索，暂未确认是书、改编作品还是同名用语。')+'</p>'+
-      (b.biblio?'<small>字幕题名「'+escape(b.name)+'」已按<a class="source" href="'+escape(b.biblio)+'" target="_blank" rel="noopener noreferrer">书目信息 ↗</a>整理。</small>':'')+
+    $('detail').innerHTML='<div class="lead"><div class="cover" aria-hidden="true" style="'+tone(b)+'"><i>'+marks[b.rank%marks.length]+'</i><strong>'+escape(b.printName||b.name)+'</strong><small>THF　/　03</small></div><div class="guide"><div class="small">'+labels[b.status]+(b.status?'':'　/　听原音辨认')+'</div><h2 id="detailName">'+escape(summarize(b))+'</h2><p>'+escape(b.note||'这里聊的是书、改编作品，还是恰巧同名？')+'</p>'+
+      (b.biblio?'<small>书名按<a class="source" href="'+escape(b.biblio)+'" target="_blank" rel="noopener noreferrer">书目信息 ↗</a>整理。</small>':'')+
       (b.author?'<small>相关人物　'+escape(b.author)+'</small>':'')+
       '<div class="actions">'+markButton(b)+'<button data-copy>复制书签 ↗</button></div></div></div>'+
-      '<div class="pick"><label for="passage">'+refs(b)+' 期 · '+b.hits.length+' 段</label><select id="passage" aria-label="选择节目片段">'+b.hits.map((h,i)=>'<option value="'+i+'">'+h.e.date+'　'+PIE.label(h.e)+'　'+time(h.t)+(h===b.source?'　导读出处':'')+'</option>').join('')+'</select></div>'+
-      '<div id="here"></div><small id="kind"></small><blockquote id="excerpt"></blockquote><small>口述文字含机器转写，书名可能有误，请以原音为准。</small><div class="actions related">'+(path?'<a href="#route='+path[0]+'">沿「'+escape(path[1])+'」读下去 →</a>':'')+(b.archive?'<a href="'+b.archive+'">荐书单篇 ↗</a>':'')+trails+'<button data-random>再抽一本 ↻</button></div>';
+      '<div class="pick"><label for="passage">'+refs(b)+' 期 · '+b.hits.length+' 段</label><select id="passage" aria-label="选择节目片段">'+b.hits.map((h,i)=>'<option value="'+i+'">'+h.e.date+'　'+PIE.label(h.e)+'　'+time(h.t)+(h===b.source?'　书房选听':'')+'</option>').join('')+'</select></div>'+
+      '<div id="playingTitle" aria-live="polite"></div><div id="here"></div>'+
+      '<div class="actions related">'+(path?'<a href="#route='+path[0]+'">沿「'+escape(path[1])+'」听下去 →</a>':'')+trails+'<button data-random>再抽一本 ↻</button></div>';
     $('notice').hidden=$('copyBox').hidden=true;
-    $('passage').onchange=()=>paragraph(+$('passage').value);
+    $('passage').onchange=()=>selectMoment(+$('passage').value);
     if(!modal.open)modal.showModal();
     modal.scrollTop=0;
-    paragraph(picked);
+    selectMoment(picked);
   }
   async function copy(){
     const hit=selected.hits[+$('passage').value];
-    const href=PIE.site+'library.html'+link(selected.name)+'&ep='+encoded(hit.e.n)+'&t='+hit.t;
+    const href=PIE.site+'library.html'+link(selected.name,hit);
     try{await navigator.clipboard.writeText(href);toast('已复制这本书和所选片段的链接');}
     catch{$('copyBox').hidden=false;$('address').value=href;$('address').focus();$('address').select();}
   }
@@ -208,7 +203,7 @@
     await PIE.sky.initialize();index();shelve();showPath(paths[0]);
     const list=[...all.values()];
     $('year').innerHTML='<option value="">所有年份</option>'+PIE.sky.years.slice().reverse().map(y=>'<option value="'+y+'">'+y+' 年</option>').join('');
-    $('census').textContent='已沿节目文稿整理 '+list.filter(b=>b.status).length+' 条书目，其中 '+list.filter(b=>b.status===2).length+' 条有明确荐读。另有 '+list.filter(b=>b.status===0).length+' 条星图线索待辨。';
+    $('census').textContent='从节目里整理出 '+list.filter(b=>b.status).length+' 条书目，其中 '+list.filter(b=>b.status===2).length+' 条有明确荐读。另有 '+list.filter(b=>b.status===0).length+' 条星图线索待辨。';
     $('status').hidden=true;$('routes').hidden=$('catalog').hidden=false;
     $('other').onclick=()=>{shelf=(shelf+1)%desk.length;shelve();};
     $('lucky').onclick=lucky;
@@ -233,6 +228,6 @@
     catalog();route();
   }
   boot().catch(err=>{
-    console.error(err);$('status').hidden=false;$('status').innerHTML='书架未完整载入。<a href="library.html">重新打开</a>，或<a href="listen.html">直接读稿回听</a>。';
+    console.error(err);$('status').hidden=false;$('status').innerHTML='书架未完整载入。<a href="library.html">重新打开</a>，或<a href="listen.html">去听节目</a>。';
   });
 })();

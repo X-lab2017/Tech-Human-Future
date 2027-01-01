@@ -9,7 +9,7 @@ button:disabled{cursor:default}button:hover:not(:disabled),a:hover{color:var(--r
 svg{display:block;width:100%;height:auto;font-family:var(--mono)}
 body{background:radial-gradient(ellipse at 76% 210px,#e4ece055,transparent 39rem)}
 .wrap{width:min(89vw,1190px);margin:0 auto}
-.row,.nav,.brand,.seg,.now,.speeds,#summary,.kicker,.actions,.termPick,.tickets,.more,.pickerRow,.browseInfo,.legend,.controls,#palette,.yearPick,.switch{display:flex;align-items:center}
+.row,.nav,.brand,.seg,.now,#summary,.kicker,.actions,.termPick,.tickets,.more,.pickerRow,.browseInfo,.legend,.controls,#palette,.yearPick,.switch{display:flex;align-items:center}
 .row{justify-content:space-between}.flex,.legend,.actions,.more,#palette,.controls{flex-wrap:wrap}
 #wait,noscript{display:block;padding:18vh 8vw;text-align:center;color:var(--sub);letter-spacing:.04em}
 #wait a{color:var(--teal);text-decoration:underline}
@@ -35,11 +35,9 @@ h1 span{color:var(--red);margin-left:-.05em}
 #timeValue{margin:13px 0 21px;line-height:1.15;font-size:16px;color:var(--sub);white-space:nowrap}
 #timeValue b{font:500 clamp(38px,4vw,56px)/1 Georgia,serif;font-variant-numeric:lining-nums tabular-nums;color:var(--red);margin:0 4px 0 10px}
 #timeValue b:first-child{margin-left:0}
-.speeds{gap:16px;justify-content:flex-start;flex-wrap:wrap}
 .seg{width:max-content;gap:3px;border:1px solid var(--rule);border-radius:25px;padding:4px;max-width:100%;line-height:1.3}
 .seg button,.yearPick button{font-size:13px;white-space:nowrap;padding:8px 16px;border-radius:22px}
 .seg button[aria-pressed=true],.yearPick button[aria-pressed=true]{background:var(--ink);color:#fffaf1}
-#speed button{font:14px/1.1 var(--mono);padding:7px 13px}
 #hrs,.note,figcaption p,#distance{font-size:13px;line-height:1.8;color:var(--sub)}
 #summary{border-top:1px solid var(--rule);padding-top:22px;margin-top:clamp(32px,4.5vh,53px);width:min(98%,465px);justify-content:space-between}
 #summary div{display:grid;flex:1;gap:3px}#summary div+div{border-left:1px solid var(--rule);padding-left:8%}
@@ -173,8 +171,7 @@ details{font-size:13px;color:var(--sub)}summary{cursor:pointer}details p{margin-
 #draw .row{gap:12px}#draw button{font-size:14px}.spin{color:var(--red)}
 #found>small{display:block;color:var(--sub);margin-top:27px}
 #found h3{font:700 33px/1.5 var(--serif);overflow-wrap:anywhere;margin-top:3px}
-#snippet{font:17px/1.95 var(--serif);margin:14px 0 23px;min-height:118px;overflow-wrap:anywhere}
-mark{background:#f9dd9f;color:inherit}
+.prompt{font:17px/1.95 var(--serif);margin:14px 0 23px;overflow-wrap:anywhere}
 #found .epLabel{margin-bottom:16px;border-top:1px solid var(--rule);padding-top:18px}
 #found .play{font-size:13px;padding:9px 15px}
 .tickets{flex-wrap:wrap;gap:16px;font-size:14px}
@@ -208,7 +205,7 @@ dialog input{width:100%;margin:17px 0 9px}
  .wrap{width:92vw}.hero{gap:0;min-height:0}.nav{gap:21px}
  .stamp{font-size:11px}.duet{gap:4%}.compare{padding-left:6%}
  #contents>div{gap:22px}#summary div+div{padding-left:6%}
- .seg button{padding:8px 11px}.speeds{gap:8px}#speed button{padding:6px 10px}
+ .seg button{padding:8px 11px}
  #dots>div{grid-template-columns:45px repeat(var(--cols),minmax(6px,1fr));gap:3px}
  #bridges button{gap:8px;grid-template-columns:126px 1fr 74px;font-size:13px}
  #freq button{grid-template-columns:78px 1fr 38px;gap:9px}
@@ -220,7 +217,7 @@ dialog input{width:100%;margin:17px 0 9px}
  .nav{gap:18px;font-size:13px}.nav>a:first-child{display:none}
  .hero{grid-template-columns:1fr;text-align:center;padding:36px 0}
  .lead{padding:0}.deck{font-size:18px}.invitation{margin-top:25px}
- #timeValue{margin:8px 0 16px}.speeds{justify-content:center}
+ #timeValue{margin:8px 0 16px}
  #summary{margin:22px auto 0;padding:18px 0 0;width:min(455px,100%)}#summary div+div{padding-left:0}
  .record{margin-top:18px}.platter{max-width:545px}
  #contents>div{width:100%;padding-inline:5vw;gap:21px;height:50px}
@@ -246,7 +243,6 @@ dialog input{width:100%;margin:17px 0 9px}
  #label small{font-size:2.43cqw}#label b{font-size:4.9cqw}#label span{font-size:2.8cqw}
  .now{font-size:14px;gap:9px}.now a{max-width:72%}
  #hrs,figcaption p,.note,#distance{font-size:12px}
- #speed button{font-size:12px;padding:6px 8px}
  .section{padding:47px 0}.narrative{font-size:15px;margin:17px 0 25px}.kicker{font-size:13px;margin-bottom:12px}
  h2{font-size:29px;line-height:1.4}h3{font-size:17px}h3 small{font-size:12px;margin-left:9px}
  #days button{height:36px}#days{grid-template-columns:40px repeat(7,1fr)}
@@ -268,14 +264,14 @@ dialog input{width:100%;margin:17px 0 9px}
  .bigPair{font-size:28px;gap:6px}.bigPair small{font-size:13px}
  #freq button{grid-template-columns:71px 1fr 30px;gap:6px;font-size:12px}
  #freq b{font-size:15px}#draw{padding:21px}#found h3{font-size:26px}
- #snippet{font-size:16px}#keepsake{padding:12px 2.5% 22px;margin-inline:-3vw}
+ .prompt{font-size:16px}#keepsake{padding:12px 2.5% 22px;margin-inline:-3vw}
  .tickets label:first-child{width:100%}.tickets select{max-width:none;flex:1}.tickets input,.tickets select{font-size:14px}
  .tickets{gap:10px}.tickets label{font-size:13px}.tickets .outline{margin-left:auto}
  .actions{gap:8px 13px}.outline,.action,.actions .outline{font-size:13px;padding:10px 13px}
  #ticketPlay{margin-left:0}#notes{padding:38px 0}.more{gap:15px}
  dialog{padding:18px}#classTabs button{padding:5px 7px}
 }
-@media(max-width:360px){.nav a{display:none}.stamp{font-size:9px}#summary b{font-size:20px}#speed button{padding:6px}.yearPick button{padding-inline:5px}}
+@media(max-width:360px){.nav a{display:none}.stamp{font-size:9px}#summary b{font-size:20px}.yearPick button{padding-inline:5px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
 
 .nav [data-museum]:hover,#ticketSky:hover{color:var(--teal);text-decoration:underline}

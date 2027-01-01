@@ -7,7 +7,7 @@
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-body,h1,h2,h3,p,blockquote{margin:0}
+body,h1,h2,h3,p{margin:0}
 body:has(dialog[open]){overflow:hidden}
 a{text-decoration:none;color:inherit}
 button,input,select{font:inherit;color:inherit;max-width:100%;min-width:0;background:transparent;border:0;padding:0}
@@ -124,7 +124,7 @@ h3{font-size:23px;line-height:1.45}
 .entry a{gap:17px;height:100%;padding:19px 29px 19px 1px}
 .entry i{display:grid;place-items:center;flex:none;width:55px;height:82px;font:24px Georgia;border-radius:2px;box-shadow:2px 4px 5px #463c2720,0 1px #2718014d;background:linear-gradient(90deg,#20120640,transparent 6%,#1b0c0759 9%,transparent 11%),var(--cloth);color:var(--foil);outline:1px solid #f2eac66b;outline-offset:-6px}
 .entry h3{overflow-wrap:anywhere;font-size:20px;margin:4px 0;font-weight:600}
-.entry a small,.entry a span,#kind,article small{font-size:13px;line-height:1.55;color:var(--olive)}
+.entry a small,.entry a span,article small{font-size:13px;line-height:1.55;color:var(--olive)}
 .entry [data-save]{position:absolute;right:-2px;top:14px;padding:10px;color:#817861}
 .entry [data-save] span{display:none}
 [data-save][aria-pressed=true],.entry [data-save]:hover{color:var(--rust)}
@@ -157,9 +157,12 @@ dialog::backdrop{background:#0e1a16ac;backdrop-filter:blur(5px)}
 .actions{margin-top:14px}
 .actions [data-save]{display:flex;gap:9px;align-items:center;border:1px solid var(--line);border-radius:4px;padding:7px 12px}
 .pick{border-top:1px solid var(--line);margin:25px 0 8px;padding-top:19px;justify-content:space-between}
-#here{margin-bottom:14px;overflow-wrap:anywhere}
-#here .play{background:var(--ink);color:var(--paper);padding:6px 12px;border-radius:5px}
-#excerpt{font:16px/1.8 var(--serif);overflow-wrap:anywhere;margin:8px 0 5px;border-left:2px solid #bb9462;padding:0 15px}
+#playingTitle{margin:12px 0 9px;font-weight:600;overflow-wrap:anywhere}
+#here{margin-bottom:16px;gap:6px 14px}
+#here .play{background:var(--ink);color:var(--paper);font:600 15px/1.6 "PingFang SC","Microsoft YaHei",Arial,sans-serif;padding:10px 15px;border-radius:5px}
+#here .play:hover{background:#325842}
+#here .jump{display:inline-flex;align-items:center;min-height:44px;color:var(--rust);font-variant-numeric:tabular-nums}
+#here .jump:hover{text-decoration:underline}
 .related{border-top:1px solid var(--line);padding-top:12px}
 .related button{margin-left:auto}
 #address{display:block;width:100%;font-size:14px}
@@ -172,7 +175,9 @@ dialog::backdrop{background:#0e1a16ac;backdrop-filter:blur(5px)}
   .spine span{margin-top:5.8cqw}
 }
 #early{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 18px}
-#early a{color:var(--rust)}#early a:hover{text-decoration:underline}
+#early a{color:var(--rust);padding:8px 0;line-height:1.65}
+#early small{display:block;color:var(--olive);font-size:13px}
+#early a:hover{text-decoration:underline}
 #archive+details{margin-top:17px}
 @media(max-width:780px){
   #early{grid-template-columns:1fr}
@@ -220,7 +225,7 @@ dialog::backdrop{background:#0e1a16ac;backdrop-filter:blur(5px)}
   .dialogBar{padding:11px 0;margin-bottom:6px}
   .lead{grid-template-columns:1fr}.cover{display:none}
   #detailName{font-size:25px}
-  .guide p,#excerpt{font-size:16px}
+  .guide p{font-size:16px}
   .guide{padding-left:13px;border-left:4px solid var(--rust)}
   .pick{gap:7px;margin-top:19px;padding-top:14px}
   #passage{width:100%;font-size:14px;padding:5px 8px}

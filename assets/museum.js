@@ -53,7 +53,7 @@ section strong{font-size:16px;display:block}section small{display:block}
  <section aria-label="六座展馆"></section>
  <p id="trophy" hidden>六枚印章已集齐。<a href="listen.html?ep=44&amp;t=2830">回听第 44 期，知识网络的设想</a></p>
  <nav class="ft" aria-label="更多去处">
-  <a href="five.html">五周年特展</a><a href="index.html#archive">往期节目</a><a href="index.html#guides">主题听单</a><a href="listen.html">全文搜索</a><a href="community.html">听友共建</a><a href="stats.html">来访与隐私</a>
+  <a href="five.html">五周年特展</a><a href="index.html#archive">往期节目</a><a href="index.html#guides">主题听单</a><a href="listen.html">找节目</a><a href="community.html">听友共建</a><a href="stats.html">来访与隐私</a>
  </nav>
  <a id="return"></a>
  <div class="status"><small id="privacy"></small><button id="clear">清空印章</button></div>

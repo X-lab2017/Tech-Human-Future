@@ -14,7 +14,7 @@
  }
  function watch(audio,episode,allow=()=>true){
   let started=null,prev=-1;
-  // One listener may switch between the cover and a transcript in another tab.
+  // One listener may switch between the cover and a show in another tab.
   // Send a pause signal only. No audio data, history or episode identifier crosses tabs.
   let channel;
   try{

@@ -14,7 +14,7 @@ header a:first-child{font-weight:600}header nav a{font-weight:400!important}
 .seal b{font:italic 55cqw/.84 Georgia,"Times New Roman",serif;transform:translate(-4%,-9%)}
 .seal small{position:absolute;bottom:27%;letter-spacing:.3em;font-size:3cqw;left:50%;transform:translateX(-44%)}
 .eyeline{letter-spacing:.1em;font:13px/1.6 ui-monospace,monospace;color:var(--sun)}
-h1,h2,h3,blockquote{font-family:var(--serif);margin:0;line-height:1.4;text-wrap:balance}
+h1,h2,h3{font-family:var(--serif);margin:0;line-height:1.4;text-wrap:balance}
 h1{font-size:clamp(46px,6.7vw,89px);margin-block:25px 15px;line-height:1.19;letter-spacing:.012em}
 h1 span{color:#dd855a}
 .banner p{font-size:clamp(17px,1.6vw,22px);margin:18px 0 33px;color:#bcd1c5;letter-spacing:.045em}
@@ -35,11 +35,11 @@ h2{font-size:clamp(29px,2.9vw,38px)}
 #rail button[aria-pressed=true],#rail button:hover{color:var(--red);font-weight:bold;background:#a73a2110}
 #rail button[aria-pressed=true] b:before{content:"› ";font-weight:bold}
 #fragment{background:#fffcf5;box-shadow:0 12px 34px #3625170b,0 2px 5px #3625170c;padding:clamp(24px,3vw,42px);grid-area:1/2/3/3;border:1px solid #e0d9c8;border-top:5px solid var(--red);scroll-margin-top:20px}
-#fragment .eyeline{color:var(--red)}h3{font-size:23px;margin-top:18px}blockquote{line-height:1.9;font-size:17px;border-left:2px solid #c77f4d;padding-left:19px;margin:20px 0 8px}
-#fragment small{color:#746b59;font-size:12px}
+#fragment .eyeline{color:var(--red)}h3{font-size:23px;margin-top:18px}.routes.listen{justify-content:flex-start;column-gap:clamp(14px,2vw,26px);font-variant-numeric:tabular-nums}
+.routes.listen a{padding-block:10px}
 .routes{flex-wrap:wrap;gap:10px;margin-top:23px;font-size:14px;color:var(--red)}
 .routes .go{background:var(--red);color:white;font-size:14px;padding-inline:16px}
-.bottom{border-top:1px dashed var(--line);padding-top:16px;color:#175651}
+.bottom button{margin-left:auto}.bottom{border-top:1px dashed var(--line);padding-top:16px;color:#175651}
 .routes a:hover,.routes button:hover,.question:hover{color:#82301a;text-decoration:underline}.routes .go:hover{background:#752518;color:white}
 .question{font:600 18px/1.65 var(--serif)}.question small{display:block;font:13px/2.5 "PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;color:var(--red)}
 .letter{padding:85px 0;margin:0 auto}.letter h2{margin-top:19px}.letter p{color:#d0dfd4}.letter>div{min-width:0}

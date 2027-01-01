@@ -11,7 +11,7 @@ const between=(n,a,b)=>Math.max(a,Math.min(b,n));
 const pick=(a,avoid)=>{const b=a.filter(v=>v!==avoid);return b.length?b[Math.floor(Math.random()*b.length)]:a[0];};
 const query=new URLSearchParams(location.search);
 const sound=(s,t=0)=>'listen.html?ep='+encodeURIComponent(s.e.n)+'&t='+t;
-const play=(s,t=0,msg='读稿回听')=>'<a class="play" href="'+esc(sound(s,t))+'">▷　'+msg+'　'+clock(t)+'</a>';
+const play=(s,t=0,msg=t?'从这里听':'从头听')=>'<a class="play" href="'+esc(sound(s,t))+'">▷　'+msg+'　'+clock(t)+'</a>';
 const atlas=w=>'<a class="inlineLink" href="lab.html#04&amp;word='+encodeURIComponent(w.name)+'">按季度看趋势 ↗</a>'+
   (w.group===11?'<a class="inlineLink" href="map.html?place='+encodeURIComponent(w.label)+'">去人生地图 ↗</a>':'')+
   (w.group===9||w.name==='柏林'?'<a class="inlineLink" href="library.html#book='+encodeURIComponent(w.name)+'">去书房 ↗</a>':'')+
@@ -43,8 +43,8 @@ function browse(id,list,describe,selected=0){
   draw();
 }
 let P,D,Y,T,album,regular=true,termA,termB,third,metric=0,win=180,compareYear;
-let pairA,pairB,rare,range=0,rareVersion=0,ticketShow,calendarShow,titleShow;
-let lineSelection={},pairSelection={},fabricSelection={},speedIndex=between(parseInt(query.get('speed'),10)||0,0,3);
+let pairA,pairB,rare,range=0,ticketShow,calendarShow,titleShow;
+let lineSelection={},pairSelection={},fabricSelection={};
 const usable=name=>{const w=P.byName.get(name);return w?.hits.length?w:null;};
 const find=(key,other)=>usable(query.get(key))||usable(other)||P.active[0];
 const yearColor=i=>yearInk[i%yearInk.length];
@@ -55,13 +55,9 @@ function msg(v){
 }
 function hero(){
   $('dates').textContent=Y[0]+' — '+Y.at(-1);
-  const speed=i=>{
-    speedIndex=i;
-    const [d,h,m]=days(T.duration/[1,1.25,1.5,2][i]);
-    html('timeValue','<b>'+d+'</b> 天 <b>'+pad(h)+'</b> 小时 <b>'+pad(m)+'</b> 分');
-  };
-  segment('speed',['1×','1.25×','1.5×','2×'],speedIndex,speed);speed(speedIndex);
-  $('hrs').textContent='原速约 '+one(T.duration/3600)+' 小时';
+  const [d,h,m]=days(T.duration);
+  html('timeValue','<b>'+d+'</b> 天 <b>'+pad(h)+'</b> 小时 <b>'+pad(m)+'</b> 分');
+  html('hrs','约 '+one(T.duration/3600)+' 小时　<a class="play" href="'+esc(sound(D[0]))+'">▷　从第一期听起</a>');
   html('summary',[[D.length,'期节目'],[number(T.pars),'个正文段落'],[Number((T.han/10000).toFixed(2)),'万汉字']].map(([n,cap])=>'<div><b>'+n+'</b><small>'+cap+'</small></div>').join(''));
   const tau=2*Math.PI,N=D.length,root=$('vinyl'),max=Math.max(...D.map(s=>s.duration));
   const xy=(i,r)=>[330+r*Math.sin(tau*i/N),330-r*Math.cos(tau*i/N)];
@@ -399,7 +395,7 @@ function pairs(){
     html('pairResult','<p class="bigPair">'+r.same+' <small>期同时提及</small><span>→</span> '+r.shared+' <small>期同段出现</small></p>'+
       bar('实际同段数',r.actual,teal)+bar('打散参照值',r.expected,'#b0bca9')+
       '<p class="note">按段计算，每期可以贡献多个段落。单纯的词形嵌套不算连接。</p>'+
-      (r.actual?'<div id="pairEpisode"></div><a class="inlineLink" href="stars.html#term='+encodeURIComponent(a.name)+'&amp;from='+encodeURIComponent(b.name)+'">在星图查看全部 '+r.actual+' 段 ↗</a>':
+      (r.actual?'<div id="pairEpisode"></div><a class="inlineLink" href="stars.html#term='+encodeURIComponent(a.name)+'&amp;from='+encodeURIComponent(b.name)+'">在星图找 '+r.actual+' 处回听线索 ↗</a>':
         '<p>暂未找到两个词独立出现的同段记录。</p><a class="inlineLink" href="stars.html#a='+encodeURIComponent(a.name)+'&amp;b='+encodeURIComponent(b.name)+'">去星图试试间接寻路 ↗</a>'));
     pairSelection={};
     const chosen=r.rows.findIndex(hit=>hit.e.n===query.get('pairEp')&&hit.t===Number(query.get('t')));
@@ -418,24 +414,14 @@ function surprise(){
   const source=usable('开源').eps.size,n=P.singles.length;
   $('coincidence').textContent=(n===source?'一个巧合。':'')+'“开源”在 '+source+' 期里出现过。换个方向数，'+(n===source?'恰好也':'还')+'有 '+n+' 个词条只在一期里出现过。比如“知识网络”，就能把我们带回第 44 期当时的设想。';
   html('freq',counts.map((words,i)=>'<button data-bin="'+i+'" '+(words.length?'':'disabled')+'><span>'+captions[i]+'</span><span class="specks">'+words.map(w=>'<i style="background:'+colors[w.group]+'"></i>').join('')+'</span><b>'+words.length+'</b></button>').join(''));
-  async function flip(w){
-    const id=++rareVersion;rare=w;range=counts.findIndex(a=>a.includes(w));
+  function flip(w){
+    rare=w;range=counts.findIndex(a=>a.includes(w));
     Array.from($('freq').children).forEach((el,j)=>el.setAttribute('aria-pressed',String(j===range)));
     $('bucket').textContent=captions[range]+'　·　'+counts[range].length+' 词　⌄';
     const hit=w.hits[0],s=P.byEp.get(hit.e.n);
-    html('found','<small>'+esc(P.groups[w.group])+'　/　最早匹配的段落</small><h3>'+esc(w.name)+'</h3><p id="snippet">正在读取原文…</p><div class="epLabel"><small>'+s.e.date+'　/　'+PIE.label(s.e)+'</small><b>'+esc(s.e.title)+'</b></div><div class="row flex">'+play(s,hit.t)+atlas(w)+'</div>');
-    try{
-      const e=s.e;await PIE.load([e]);
-      if(id!==rareVersion)return;
-      const pos=e.par.findIndex(i=>Math.floor(e.v[i][0]/1000)===hit.t);
-      if(pos<0)throw new Error('找不到段落');
-      const body=e.v.slice(e.par[pos],e.par[pos+1]).map(v=>v[2]).join('');
-      const lower=body.toLowerCase();
-      const form=w.forms.find(f=>lower.includes(f));
-      const i=form?lower.indexOf(form):0,end=i+(form?.length||0);
-      const lo=Math.max(0,i-38),hi=Math.min(body.length,Math.max(end+38,lo+105));
-      html('snippet',(lo?'…':'')+esc(body.slice(lo,i))+(form?'<mark>'+esc(body.slice(i,end))+'</mark>':'')+esc(body.slice(end,hi))+(hi<body.length?'…':''));
-    }catch{if(id===rareVersion)$('snippet').textContent='暂时未能加载这一段，请点下方链接读完整文字稿。';}
+    const other=hit.ids.find(id=>w.edges.get(P.words[id])?.rows.includes(hit));
+    const prompt=other===undefined?'这次谈话，怎么会提到这个词？':'它和「'+P.words[other].label+'」怎么聊到了一起？';
+    html('found','<small>'+esc(P.groups[w.group])+'　/　最早的回听线索</small><h3>'+esc(w.name)+'</h3><p class="prompt">'+esc(prompt)+'</p><div class="epLabel"><small>'+s.e.date+'　/　'+PIE.label(s.e)+'</small><b>'+esc(s.e.title)+'</b></div><div class="row flex">'+play(s,hit.t)+atlas(w)+'</div>');
   }
   $('freq').onclick=e=>{const b=e.target.closest('button');if(b)flip(pick(counts[b.dataset.bin],rare));};
   $('shuffle').onclick=()=>flip(pick(counts[range],rare));
@@ -465,7 +451,7 @@ function souvenir(){
     else show(cvs.toDataURL('image/png'));
     $('ticketPlay').href=$('ticketLink').href=sound(s,s.t||0);
     $('ticketSky').href='stars.html#ep='+encodeURIComponent(s.e.n);
-    $('ticketPlay').textContent='读稿回听　'+clock(s.t||0)+' ↗';
+    $('ticketPlay').textContent='听原声　'+clock(s.t||0)+' ↗';
   }
   options.onchange=()=>update(P.byEp.get(options.value));
   day.onchange=()=>{if(day.value){const s=P.closest(day.value);if(s)update(s,day.value);}};
@@ -477,7 +463,7 @@ function souvenir(){
 function notes(){
   const reg=D.filter(s=>s.regular).length,extras=D.filter(s=>s.e.n.startsWith('X')).length;
   html('method','<p><b>节目范围</b>'+D[0].e.date+' 至 '+D.at(-1).e.date+'，共 '+reg+' 期正片、'+extras+' 期番外和 '+(D.length-reg-extras)+' 期特别篇，按北京时间归年。'+T.estimate+' 期时长根据末条字幕估算。收听时间不计停顿，取整到分。</p>'+
-    '<p><b>文字来源</b>'+number(T.cues)+' 条整理字幕对应 '+number(T.pars)+' 个分段。仅统计口播正文中的汉字。节目长短和转写方式随年份变化，早期与近期的字幕条数不宜直接比较。原文含机器转写，引用请核对原音。</p>'+
+    '<p><b>文字来源</b>'+number(T.cues)+' 条整理字幕对应 '+number(T.pars)+' 个分段。仅统计口播正文中的汉字。节目长短和转写方式随年份变化，早期与近期的字幕条数不宜直接比较。自动匹配可能有误，请以原声为准。</p>'+
     '<p><b>词条与段落</b>沿用乱弹星图的 '+number(P.words.length)+' 组检索式，匹配到 '+number(P.active.length)+' 个词条。每词每段只计一次，共 '+number(T.hits)+' 次匹配，分布在 '+number(T.matched)+' 段里。同名和别称可能造成误判，未命中也可能只是换了说法。</p>'+
     '<p><b>怎样读图</b>“智能体”包括 agent、agents、agentic 等写法。亮度与色块反映词条的文字分布。复现与共现只提供回听线索，无法说明观点、因果或受欢迎程度。声纹是节目数据的视觉表达，未对主播声音进行识别。</p>');
 }
@@ -498,7 +484,7 @@ function links(){
   window.addEventListener('scroll',()=>{if(!pending){pending=true;requestAnimationFrame(position);}},{passive:true});
   for(const btn of document.querySelectorAll('[data-share]'))btn.onclick=async()=>{
     const part=btn.dataset.share||sections[current].id;
-    const values={top:{disc:album.e.n,speed:speedIndex},rhythm:{all:regular?0:1,dayEp:calendarShow.e.n},
+    const values={top:{disc:album.e.n},rhythm:{all:regular?0:1,dayEp:calendarShow.e.n},
       weave:fabricSelection,tides:{left:termA.name,right:termB.name,metric,year:Y[compareYear],...lineSelection},titles:{word:third.name,win,titleEp:titleShow.e.n},
       pairs:{a:pairA.name,b:pairB.name,...pairSelection},once:{rare:rare.name},ticket:{ep:ticketShow.e.n,...(ticketShow.pinned?{at:ticketShow.t}:{})}}[part]||{};
     const url=new URL('soundprint.html',PIE.site);

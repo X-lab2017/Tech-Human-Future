@@ -15,7 +15,7 @@ const deg=Math.PI/180,pi=Math.PI;
 const off=(w,h=w)=>{const el=document.createElement('canvas');el.width=w;el.height=h;return el;};
 const userMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
 const params=new URLSearchParams(location.search);
-let places,place,hit,globe,group='',mode='全部线索',page=0,year='',serial=0;
+let places,place,hit,globe,group='',mode='全部线索',page=0,year='';
 const per=6;
 const curated=['足迹','记忆','阅读','观察','想象'];
 const guide={
@@ -32,7 +32,7 @@ function indexPlaces(){
   }));
   places=PIE.sky.active.filter(w=>PIE.sky.groups[w.group]==='城市与区域').map(w=>{
     const [roman,lat,lon]=PIE.journey.anchors[w.label]||['',null,null];
-    const rows=w.hits.map(({e,t})=>({e,t,...annotations.get(w.label+':'+e.n+':'+t)}));
+    const rows=w.hits.map(row=>({...row,...annotations.get(w.label+':'+row.e.n+':'+row.t)}));
     const notes=rows.filter(r=>r.kind);
     return {w,roman,name:w.label,lat,lon,rows,notes};
   });
@@ -238,7 +238,7 @@ function dir(){
   const matching=places.map(p=>[p,group?p.notes.filter(h=>h.kind===group):p.rows]).filter(([p,rows])=>rows.length&&(p.w.name+p.roman).toLowerCase().replace(/[^a-z0-9\u4e00-\u9fff]/g,'').includes(q));
   const total=new Set(matching.flatMap(([,a])=>a.map(h=>h.e))).size;
   $('cities').innerHTML=matching.map(([p,rows])=>'<button data-i="'+p.w.id+'"'+(p===place?' aria-current="true"':'')+'>'+esc(p.name)+'<span>'+new Set(rows.map(h=>h.e)).size+' 期</span></button>').join('')||'<p>没有找到对应地点。试试别的地名或切回全部。</p>';
-  $('cityNote').textContent=(guide[group]||'全部按节目正文中的地名线索统计，地名可出现在书名、组织名或转写错误中。')+' 此处列出 '+matching.length+' 个地点、'+total+' 期节目。';
+  $('cityNote').textContent=(guide[group]||'全部按节目中的地名线索统计，地名可出现在书名、组织名或转写错误中。')+' 此处列出 '+matching.length+' 个地点、'+total+' 期节目。';
 }
 function updateURL(){
   const q=new URLSearchParams({place:place.name,ep:hit.e.n,t:hit.t});
@@ -262,7 +262,7 @@ function selectPlace(p,h,first=false){
   $('place').textContent=p.name;
   $('latin').textContent=p.roman;
   $('coordinates').textContent=p.lat===null?'位置待补':coordinates(p);
-  $('stats').textContent=p.w.eps.size+' 期提及　/　'+p.rows.length+' 段线索　/　'+p.notes.length+' 则导读　↓';
+  $('stats').textContent=p.w.eps.size+' 期提及　/　'+p.rows.length+' 段线索　/　'+p.notes.length+' 则导听　↓';
   $('heading').textContent=p.name+'的声音';
   $('skyLink').href='stars.html#term='+encodeURIComponent(p.w.name);
   $('post').disabled=p.lat===null;
@@ -271,16 +271,16 @@ function selectPlace(p,h,first=false){
 function detail(){
   const h=hit,e=h.e;
   $('earth').setAttribute('aria-label',place.name+'。方向键转动地球仪，加减键缩放，回车键选择正面最近的地点。下方另有可搜索的地名索引。');
-  $('kind').textContent=h.kind?h.kind+'　·　编者导读':'地名线索　·　尚未校核';
+  $('kind').textContent=h.kind?h.kind+'　·　编者导听':'地名线索　·　尚未校核';
   $('when').textContent=e.date;
-  $('episode').textContent=PIE.label(e)+'　'+e.title;
-  $('play').href=$('episode').href=listening(h);
-  $('play').textContent='▷　读稿回听　'+hms(h.t);
+  $('episode').textContent='从头听 · '+PIE.label(e)+'　'+e.title;
+  $('episode').href=listening({e,t:0});
+  $('play').href=listening(h);
+  $('play').textContent='▷　从这里听　'+hms(h.t);
   const a=steps();
   $('position').textContent=(a.indexOf(h)+1)+' / '+a.length;
   $('prev').disabled=$('next').disabled=a.length===1;
-  $('caption').textContent=h.text||'正在加载字幕…';
-  if(!h.text)snippet(place,h).then(v=>{if(hit===h)$('caption').textContent=v;});
+  $('caption').textContent=h.text||hint(place,h);
   const links=[];
   if(place.name==='柏林')links.push(['library.html#route=berlin','柏林书架'],['quotes.html#berlin','金句馆']);
   if(place.name==='西安'||place.name==='上海'&&h.kind==='阅读')links.push(['library.html#route=library','图书馆书架']);
@@ -301,27 +301,20 @@ function chooseFilter(kind){
   for(const b of $('filters').children)b.setAttribute('aria-pressed',String(b.dataset.k===kind));
   dir();
 }
-async function snippet(p,h){
-  const {e,t}=h;
-  try{
-    await PIE.load([e]);
-    const pos=e.par.findIndex(i=>Math.floor(e.v[i][0]/1000)===t);
-    if(pos<0)throw Error();
-    const line=e.v.slice(e.par[pos],e.par[pos+1]).map(v=>v[2]).join('');
-    const i=Math.max(0,...p.w.forms.map(f=>line.indexOf(f)));
-    const start=Math.max(0,i-18),end=start+52;
-    return (start?'…':'')+line.slice(start,end)+(line.length>end?'…':'');
-  }catch{return '此处的字幕暂未载入，点「读稿回听」打开对应段落。';}
+function hint(p,h){
+  const other=h.ids.map(id=>PIE.sky.words[id]).find(w=>
+    p.w.edges.get(w)?.rows.some(r=>r.e===h.e&&r.t===h.t));
+  if(other)return '「'+p.name+'」和「'+other.label+'」怎么聊到了一起？';
+  const chapter=h.e.ch.findLast(([start])=>start<=h.t)?.[1];
+  return chapter&&chapter!==h.e.title?'话题线索 · '+chapter:'这段谈话里，为什么会提到「'+p.name+'」？';
 }
 function archive(){
-  const id=++serial;
   const rows=(mode==='全部线索'?place.rows:place.notes).filter(h=>!year||h.e.date.startsWith(year));
   const pages=Math.ceil(rows.length/per);page=clamp(page,0,Math.max(0,pages-1));
   for(const b of $('type').children)b.setAttribute('aria-pressed',String(b.textContent===mode));
-  $('tally').textContent='共 '+new Set(rows.map(h=>h.e)).size+' 期、'+rows.length+' 个段落。未标导读的片段为字幕摘录，可能存在同名或转写偏差。';
+  $('tally').textContent='共 '+new Set(rows.map(h=>h.e)).size+' 期、'+rows.length+' 处回听线索。地名自动匹配，可能有同名或转写偏差。';
   const view=rows.slice(page*per,(page+1)*per);
-  $('passages').innerHTML=view.map((h,i)=>'<article'+(h===hit?' class="current"':'')+'><div><small>'+h.e.date+'　/　'+PIE.label(h.e)+'</small><b>'+esc(h.e.title)+'</b></div><p>'+(h.text?'<strong>'+h.kind+'　</strong>'+esc(h.text):'<span id="excerpt'+i+'">正在加载字幕…</span>')+'</p><aside><a class="play" href="'+esc(listening(h))+'">▷ '+hms(h.t)+'</a><button data-index="'+place.rows.indexOf(h)+'">选中此段 ↑</button></aside></article>').join('')||'<p>这一年还没有相应的记录。可以切换年份或查看全部线索。</p>';
-  for(const [i,h] of view.entries())if(!h.text)snippet(place,h).then(s=>{if(id===serial)$('excerpt'+i).textContent=s;});
+  $('passages').innerHTML=view.map(h=>'<article'+(h===hit?' class="current"':'')+'><div><small>'+h.e.date+'　/　'+PIE.label(h.e)+'</small><b>'+esc(h.e.title)+'</b></div><p>'+(h.text?'<strong>'+h.kind+'　</strong>'+esc(h.text):esc(hint(place,h)))+'</p><aside><a class="play" href="'+esc(listening(h))+'">▷ '+hms(h.t)+'</a><button data-index="'+place.rows.indexOf(h)+'">选中此段 ↑</button></aside></article>').join('')||'<p>这一年还没有相应的记录。可以切换年份或查看全部线索。</p>';
   $('page').textContent=(pages?page+1:0)+' / '+pages;
   $('more').disabled=page>=pages-1;$('back').disabled=page===0;
 }
@@ -356,8 +349,8 @@ function postcard(){
   rect(832,179,744,2,'#9fa391');
   print(p.name,827,324,99,ink,serif,700,680);
   print(p.roman.toUpperCase(),832,386,37,coral,mono,500,728);
-  print(h.kind?h.kind+'　/　编者导读':'地名线索　/　待核对',832,470,28,ink);
-  let s=h.text||('这期节目里也出现了“'+p.name+'”的文字线索。扫码从原段开始听。');
+  print(h.kind?h.kind+'　/　编者导听':'地名线索　/　待核对',832,470,28,ink);
+  let s=h.text||hint(p,h);
   c.font='500 38px '+serif;
   let line='',row=0;
   for(const ch of s){
@@ -389,7 +382,7 @@ function postcard(){
 }
 function events(){
   const listeners=places.flatMap(p=>p.rows);
-  $('counts').textContent='从 '+new Set(listeners.map(h=>h.e)).size+' 期节目中，找到 '+places.length+' 个城市与区域的文字线索。挑一种方式，读一读 '+places.reduce((s,p)=>s+p.notes.length,0)+' 则编者导读。';
+  $('counts').textContent=new Set(listeners.map(h=>h.e)).size+' 期节目里，提到了 '+places.length+' 个城市与区域。跟着 '+places.reduce((s,p)=>s+p.notes.length,0)+' 则编者导听，回到当时的谈话。';
   $('filters').innerHTML=['',...curated].map(k=>'<button data-k="'+k+'">'+(k||'全部')+'</button>').join('');
   $('filters').onclick=e=>{if(e.target.dataset.k!==undefined)chooseFilter(e.target.dataset.k);};
   $('search').oninput=dir;
@@ -400,7 +393,7 @@ function events(){
   };
   $('year').innerHTML='<option value="">全部年份</option>'+PIE.sky.years.map(y=>'<option>'+y+'</option>').join('');
   $('year').onchange=e=>{year=e.target.value;page=0;archive();};
-  $('type').innerHTML='<button>全部线索</button><button>只读导读</button>';
+  $('type').innerHTML='<button>全部线索</button><button>编辑精选</button>';
   $('type').onclick=e=>{if(e.target.tagName==='BUTTON'){mode=e.target.textContent;page=0;archive();}};
   $('passages').onclick=e=>{
     const i=e.target.dataset.index;if(i===undefined)return;
