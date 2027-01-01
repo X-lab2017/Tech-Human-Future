@@ -1,4 +1,4 @@
-#postReview{position:fixed;inset:0;margin:auto;box-sizing:border-box;padding:clamp(18px,3vw,32px);width:min(94%,640px);max-width:none;max-height:92vh;max-height:92dvh;overflow:auto;overscroll-behavior:contain;color:#193933;background:#fffaf0;border:1px solid #cfc4ad;box-shadow:0 18px 65px #061c1b44;border-radius:7px;font:15px/1.65 system-ui,"PingFang SC","Microsoft Yahei",sans-serif}
+#postReview{position:fixed;inset:0;margin:auto;box-sizing:border-box;padding:clamp(18px,3vw,32px);width:min(94%,640px);max-width:none;max-height:92vh;max-height:92dvh;overflow:auto;overscroll-behavior:contain;color:#193933;background:#fffaf0;border:1px solid #cfc4ad;box-shadow:0 18px 65px #061c1b44;border-radius:7px;font:15px/1.65 "PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
 #postReview::backdrop{background:#092222ae}
 #postReview [hidden]{display:none!important}
 #postReview button,#postReview a{font:inherit;color:#195349;cursor:pointer;text-decoration:none;background:none;border:0;padding:0}
@@ -8,8 +8,8 @@
 #postReview .post-top{font-size:13px;color:#953820;border-bottom:1px solid #ccbea4;padding-bottom:7px}
 #postReview #postClose{font-size:28px;line-height:1;min-width:32px;min-height:32px}
 #postReview #postTitle{font:650 clamp(20px,3vw,25px)/1.45 var(--serif);margin:16px 0 6px;overflow-wrap:anywhere}
-#postReview p,#postReview label{font:14px/1.72 system-ui,"PingFang SC","Microsoft Yahei",sans-serif;color:#564f43;display:block;margin:0 0 10px}
-#postReview #postBody{box-sizing:border-box;display:block;width:100%;color:#17342e;background:#fffdf9;text-align:left;resize:vertical;border-radius:4px;padding:12px 14px;border:1px solid #cfc4ad;cursor:text;font:15px/1.6 system-ui,"PingFang SC","Microsoft Yahei",sans-serif;max-height:32vh;overflow-wrap:anywhere}
+#postReview p,#postReview label{font:14px/1.72 "PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;color:#564f43;display:block;margin:0 0 10px}
+#postReview #postBody{box-sizing:border-box;display:block;width:100%;color:#17342e;background:#fffdf9;text-align:left;resize:vertical;border-radius:4px;padding:12px 14px;border:1px solid #cfc4ad;cursor:text;font:15px/1.6 "PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;max-height:32vh;overflow-wrap:anywhere}
 #postReview .post-check{display:flex;align-items:flex-start;gap:9px;margin-block:16px 13px;color:#752e1c;cursor:pointer}
 #postOK{width:18px;height:18px;flex:none;margin:3px 0 0;accent-color:#1a5549;cursor:pointer}
 #postReview .post-actions{align-items:stretch;flex-wrap:wrap}

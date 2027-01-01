@@ -1,5 +1,5 @@
 :root{--ink:#12373c;--aqua:#006c65;--orange:#aa4122;--paper:#f8f6ed;--muted:#536762;--line:#d5ddd3;--serif:"Songti SC",STSong,"Noto Serif CJK SC",serif;--mono:Consolas,monospace}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);font:16px/1.75 system-ui,"Microsoft YaHei",sans-serif;color:var(--ink)}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);font:16px/1.75 "PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;color:var(--ink)}
 .bound{width:min(89%,1140px);margin:auto}header,nav,footer,.hd,.tabs,.axis,.share,.floating{display:flex;align-items:center;justify-content:space-between;gap:18px}
 header,footer{padding:22px 0;font-size:14px}header>a{font:600 19px var(--serif)}nav{gap:28px}footer{border-top:1px solid var(--line)}
 button,select,input{font:inherit;color:inherit}button,a,select{cursor:pointer}
@@ -33,7 +33,7 @@ h2{font-size:clamp(22px,2.3vw,30px)}.sheet p,#blank p{font-size:14px;color:var(-
 #daily button i{width:100%;max-width:78px;border-radius:4px 4px 0 0;background:#3a857c}
 #daily button[aria-pressed=true] i,#daily button:hover i{background:#c4502c}
 #daily button.missing{background:repeating-linear-gradient(-55deg,#edece4 0 2px,transparent 2px 6px)}
-#daily button.missing i{visibility:hidden}.axis{margin-top:16px;flex-wrap:wrap}.axis strong{color:var(--ink);font-family:system-ui}
+#daily button.missing i{visibility:hidden}.axis{margin-top:16px;flex-wrap:wrap}.axis strong{color:var(--ink);font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
 .axis i{display:inline-block;height:10px;width:90px;background:linear-gradient(90deg,#f0f5ec,#006763)}
 .twins{display:grid;grid-template-columns:1fr 1fr;gap:20px}.twins .switch{margin-top:16px}
 .ranks{margin:19px 0;max-height:398px;overflow:auto;scrollbar-width:thin}

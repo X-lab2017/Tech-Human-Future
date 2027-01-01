@@ -1,62 +1,112 @@
-/* Shared, local-only museum guide. The archive and every hall also work independently. */
+/* A local stamp book shared by the programme and its six galleries. */
 (()=>{
 'use strict';
 const halls=[
-  ['stars','星图','沿着一个词出发','#345989'],['soundprint','声纹','听见时间的纹理','#bb4a2b'],
-  ['library','书房','循着书去读书','#835325'],['quotes','金句馆','带走一句话','#a33626'],
-  ['map','人生地图','到一座城听故事','#126858'],['lab','实验室','动手做个实验','#266782']
+ ['stars','星图','从一个词开始','#345989'],['soundprint','声纹','读懂节目数据','#bb4a2b'],
+ ['library','书房','翻阅节目荐书','#835325'],['quotes','金句馆','收藏一句话','#a33626'],
+ ['map','人生地图','到一座城听故事','#126858'],['lab','实验室','探索词频与话题','#266782']
 ];
-const path=location.pathname.split('/').pop().split('.')[0],here=halls.findIndex(h=>h[0]===path);
-const key='thf.museum.v1';
-let seen=new Set();
-try{
- const arr=JSON.parse(localStorage.getItem(key));
- if(Array.isArray(arr))seen=new Set(arr.filter(i=>Number.isInteger(i)&&halls[i]));
-}catch{}
-if(here>=0)seen.add(here);
-let kept=true;
-function save(){try{localStorage.setItem(key,JSON.stringify([...seen]))}catch{kept=false}}
-if(here>=0)save();
-const passport=document.getElementById('passport');
-if(passport&&seen.size)passport.textContent=seen.size===6?'六馆已集齐　·　查看参观手册 ↗':'已走过 '+seen.size+' / 6 馆　·　参观手册 ↗';
-if(passport&&seen.size){passport.tabIndex=0;passport.setAttribute('role','button');passport.style.cursor='pointer';passport.dataset.museum='';passport.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();passport.click()}}}
+const path=location.pathname.split('/').pop().split('.')[0];
+const here=halls.findIndex(h=>h[0]===path),home=!path||path==='index';
+const passport=document.getElementById('passport'),key='thf.museum.v1';
+let seen=new Set(),kept=true;
+function read(){
+ if(!kept)return;
+ let raw;
+ try{raw=localStorage.getItem(key)}catch{kept=false;return}
+ let items;
+ try{items=JSON.parse(raw)}catch{}
+ seen=new Set(Array.isArray(items)?items.filter(i=>Number.isInteger(i)&&i>=0&&i<halls.length):[]);
+}
+function save(){
+ try{localStorage.setItem(key,JSON.stringify([...seen]))}catch{kept=false}
+}
+// Only a fresh visit can add a stamp. A stale tab must not undo a clear.
+read();
+if(here>=0&&!seen.has(here)){seen.add(here);save()}
+
 const host=document.createElement('div');host.style.display='contents';document.body.append(host);
 const root=host.attachShadow({mode:'open'});
 root.innerHTML=`<style>
-*{box-sizing:border-box}dialog{color-scheme:light;width:min(94vw,604px);max-height:89dvh;overflow:auto;overscroll-behavior:contain;position:fixed;inset:0;margin:auto;padding:clamp(18px,4vw,32px);color:#153935;background:#fcf6e9;border:1px solid #f9eacc;border-radius:10px;font:15px/1.55 "PingFang SC","Microsoft Yahei",sans-serif;text-align:left;box-shadow:0 18px 85px #0004}dialog::backdrop{background:#07171f99;backdrop-filter:blur(6px)}
-a,button{color:inherit;cursor:pointer;text-decoration:none}button{border:0;background:none;font:inherit;padding:0}button:hover,a:hover{color:#b73918}button:focus-visible,a:focus-visible{outline:3px solid #dd6c36}h2{font:700 26px "Songti SC","Noto Serif CJK SC",serif;margin:7px 0}small{font:12px/1.6 system-ui;color:#58635d}.hd,.ft,.status{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap}.hd{font-size:13px;color:#a83620}.hd button{font-size:24px;border-radius:50%;width:34px;border:1px solid #c8c2b6;line-height:32px}
-section{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:19px 0}
-section a{display:flex;align-items:center;gap:12px;padding:13px 10px;border:1px solid #c9c1ae;border-radius:4px;line-height:1.55}section a:hover,section a[aria-current]{background:#efe7d5}
-section b{display:grid;place-items:center;height:43px;width:43px;border-radius:50%;font:italic 21px Georgia;color:#918978;border:1px dashed;flex:none}
-section .ok b{background:var(--c);color:#fff7d6;transform:rotate(-10deg);border:3px double #fcf7e9}
-section strong{font-size:16px;display:block}.ft{border-top:1px solid #d0c2a6;padding-top:15px;font-size:14px}.ft a:first-child{font-weight:bold;color:#a63521}
-.community{display:flex;gap:14px;justify-content:space-between;flex-wrap:wrap;font-size:14px;padding-top:12px;color:#14534d}#return{display:block;margin-top:12px;color:#146451}#return:empty{display:none}
-.status{margin-top:21px;font-size:12px}.status button{text-decoration:underline}#trophy{font:normal 16px/1.75 serif;border-left:3px solid #b34829;padding-left:12px}
-@media(max-width:515px){section a{display:grid;gap:8px}section strong{font-size:15px}section b{height:35px;width:35px;font-size:17px}}
-</style><dialog aria-labelledby="museumHead"><div class="hd"><a href="index.html">后互联网时代的乱弹　/　总馆</a><button aria-label="合上参观手册">×</button></div>
-<h2 id="museumHead">我的参观手册</h2><small id="count"></small><section></section><div class="ft"><a href="five.html">五周年特展 ↗</a><a href="index.html#archive">历年节目</a><a href="index.html#guides">主题听单</a><a href="listen.html">全文搜索</a></div><div class="community"><a href="community.html">听友共建 ↗</a><a href="stats.html">来访足迹与统计设置 ↗</a></div><a id="return"></a>
-<div class="status"><small id="privacy"></small><button id="clear">清空印章</button></div><p id="trophy" hidden>六枚印章已集齐。2022 年，节目里有人提过要用开源的方式构造一个知识网络。<a href="listen.html?ep=44&t=2830"><u>听听当时的设想 ↗</u></a></p></dialog>`;
-const $=s=>root.querySelector(s),dlg=$('dialog');
-function stamp(){
- $('#count').textContent='已到访 '+seen.size+' / 6 馆　·　每进一馆，自动盖一枚印章';
- $('#privacy').textContent=kept?'印章只保存在当前浏览器，清空不会影响收藏。':'此浏览器暂不支持保存印章。';
- $('#trophy').hidden=seen.size!==6;
- $('section').innerHTML=halls.map(([id,title,detail,c],i)=>'<a href="'+id+'.html" style="--c:'+c+'" class="'+(seen.has(i)?'ok':'')+'" '+(here===i?'aria-current="page"':'')+'><b>0'+(i+1)+'</b><div><strong>乱弹'+title+'</strong><small>'+(here===i?'当前展馆':detail)+'</small></div></a>').join('');
+*{box-sizing:border-box}
+dialog{color-scheme:light;width:min(94vw,584px);max-height:89vh;max-height:89dvh;overflow:auto;overscroll-behavior:contain;position:fixed;inset:0;margin:auto;padding:clamp(17px,4vw,30px);color:#153935;background:#fcf6e9;border:1px solid #d8cebc;border-radius:14px;font:15px/1.55 "PingFang SC","Microsoft Yahei",sans-serif;text-align:left;box-shadow:0 18px 85px #0004}
+dialog::backdrop{background:#07171f99;backdrop-filter:blur(5px)}
+a,button{color:inherit;cursor:pointer;text-decoration:none}button{border:0;background:none;font:inherit;padding:0}button:hover:not(:disabled),a:hover{color:#aa3923}button:disabled{cursor:default;color:#747971}button:focus-visible,a:focus-visible{outline:2px solid #ad3d21;outline-offset:2px}
+h2{font:700 25px "Songti SC","Noto Serif CJK SC",serif;margin:0}small{font-size:13px;line-height:1.6;color:#58635d}
+.hd,.row,.ft,.status{display:flex;align-items:center;justify-content:space-between;gap:6px 14px;flex-wrap:wrap}
+.hd{font-size:13px;color:#a83620;margin-bottom:8px}.hd button{font-size:24px;width:38px;height:38px;line-height:1;border-radius:50%;border:1px solid #d8cebc}
+section{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:16px 0}
+section a{display:flex;align-items:center;gap:11px;padding:13px 10px;border:1px solid #d8cebc;border-radius:9px}section a:hover,section a[aria-current]{background:#f4ebd8}
+section b{display:grid;place-items:center;height:42px;width:42px;border-radius:50%;font:italic 20px Georgia,serif;color:#746b59;border:1px dashed;flex:none}
+section .ok b{background:var(--c);color:#fff7d6;transform:rotate(-9deg);border:3px double #fcf7e9}
+section strong{font-size:16px;display:block}section small{display:block}
+.ft{border-top:1px solid #d8cebc;padding-top:8px;justify-content:flex-start;gap:0 22px;font-size:14px;color:#14534d}
+.ft a{padding:7px 0}.ft a:first-child{color:#ab3922}
+#return{display:block;margin-top:6px;color:#146451}#return:empty{display:none}
+.status{margin-top:10px;font-size:13px}.status button{padding:7px 0;text-decoration:underline;text-underline-offset:3px}
+#trophy{border-left:2px solid #b34829;padding-left:12px;margin:0 0 15px;font-size:14px}#trophy a{color:#a83620}
+@media(max-width:515px){section a{display:grid;gap:7px;padding:10px}section strong{font-size:15px}section b{height:34px;width:34px;font-size:17px}.ft{gap:0 18px}.status small,section small{font-size:12px}}
+</style>
+<dialog aria-labelledby="museumHead">
+ <div class="hd"><a href="index.html">← 后互联网时代的乱弹</a><button aria-label="合上参观手册" autofocus>×</button></div>
+ <div class="row"><h2 id="museumHead">参观手册</h2><small id="count" role="status"></small></div>
+ <section aria-label="六座展馆"></section>
+ <p id="trophy" hidden>六枚印章已集齐。<a href="listen.html?ep=44&amp;t=2830">回听第 44 期，知识网络的设想</a></p>
+ <nav class="ft" aria-label="更多去处">
+  <a href="five.html">五周年特展</a><a href="index.html#archive">往期节目</a><a href="index.html#guides">主题听单</a><a href="listen.html">全文搜索</a><a href="community.html">听友共建</a><a href="stats.html">来访与隐私</a>
+ </nav>
+ <a id="return"></a>
+ <div class="status"><small id="privacy"></small><button id="clear">清空印章</button></div>
+</dialog>`;
+const $=s=>root.querySelector(s),dlg=$('dialog'),clear=$('#clear');
+$('section').innerHTML=halls.map(([id,title,detail,c],i)=>
+ '<a href="'+id+'.html" style="--c:'+c+'" '+(here===i?'aria-current="page"':'')+'><b aria-hidden="true">0'+(i+1)+'</b><div><strong>乱弹'+title+'</strong><small>'+(here===i?'当前展馆':detail)+'</small></div></a>'
+).join('');
+const tiles=root.querySelectorAll('section a');
+function paint(){
+ if(passport)passport.textContent='参观手册'+(seen.size?' · '+seen.size+'/'+halls.length:'');
+ $('#count').textContent=seen.size?'已到访 '+seen.size+' / '+halls.length+' 馆':'每到一馆，自动盖章';
+ $('#privacy').textContent=kept?'印章仅存于本机，清空不影响收藏。':'浏览器无法保存印章。';
+ $('#trophy').hidden=seen.size!==halls.length;
+ clear.disabled=!seen.size;
+ clear.textContent='清空印章';
+ tiles.forEach((a,i)=>{
+  a.classList.toggle('ok',seen.has(i));
+  const [,name,detail]=halls[i];
+  a.setAttribute('aria-label','乱弹'+name+'，'+(here===i?'当前展馆':detail)+(seen.has(i)?'，已到访':''));
+ });
 }
+function refresh(){read();paint()}
+paint();
+window.addEventListener('storage',event=>{if(event.key===key||event.key===null)refresh()});
+window.addEventListener('pageshow',event=>{if(event.persisted)refresh()});
+
 const trailKey='thf.lastStar';
 function remember(){try{sessionStorage.setItem(trailKey,location.hash||'#term=开源')}catch{}}
 if(path==='stars'){remember();window.addEventListener('hashchange',remember)}
 function open(){
- stamp();$('#clear').textContent='清空印章';$('#clear').disabled=!seen.size;
+ refresh();
  if(path!=='stars')try{
-   const h=sessionStorage.getItem(trailKey);
-   if(h&&h.startsWith('#')){$('#return').href='stars.html'+h;$('#return').textContent='↶ 回到刚才那张星图'}
+   const h=sessionStorage.getItem(trailKey),link=$('#return');
+   if(h&&h.startsWith('#')){link.href='stars.html'+h;link.textContent='↶ 回到刚才那张星图'}
+   else{link.removeAttribute('href');link.textContent=''}
  }catch{}
  if(!dlg.open)dlg.showModal();
 }
+if(home){
+ $('.hd a').href='#latest';
+ root.querySelectorAll('a[href^="index.html#"]').forEach(a=>a.setAttribute('href',a.hash));
+}
 $('.hd button').onclick=()=>dlg.close();
-dlg.onclick=e=>{if(e.target===dlg&&!inside(e,dlg.getBoundingClientRect()))dlg.close()};
-function inside(e,r){return e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom}
-$('#clear').onclick=()=>{if($('#clear').textContent==='清空印章'){$('#clear').textContent='确认清空';return}seen.clear();save();stamp();$('#clear').textContent='已清空';$('#clear').disabled=true;if(passport)passport.textContent='打开参观手册 ↗'};
+dlg.onclick=e=>{
+ if(e.target.closest('a[href^="#"]')){dlg.close();return}
+ if(e.target!==dlg)return;
+ const r=dlg.getBoundingClientRect();
+ if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dlg.close();
+};
+clear.onclick=()=>{
+ if(clear.textContent==='清空印章'){clear.textContent='确认清空';return}
+ seen.clear();save();paint();clear.textContent='已清空';
+};
 document.querySelectorAll('[data-museum]').forEach(b=>b.addEventListener('click',open));
 })();

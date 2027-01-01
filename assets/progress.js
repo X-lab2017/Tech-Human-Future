@@ -14,6 +14,14 @@
  }
  function watch(audio,episode,allow=()=>true){
   let started=null,prev=-1;
+  // One listener may switch between the cover and a transcript in another tab.
+  // Send a pause signal only. No audio data, history or episode identifier crosses tabs.
+  let channel;
+  try{
+   channel=new BroadcastChannel('thf.playback');
+   channel.onmessage=event=>{if(event.data==='pause'&&!audio.paused)audio.pause()};
+   audio.addEventListener('playing',()=>{if(!audio.paused)channel.postMessage('pause')});
+  }catch{}
   function save(force){
    const e=episode(),t=Math.floor(audio.currentTime);
    if(!e||started!==e.n||!allow()||!Number.isFinite(t)||t<1||t>=e.d||audio.ended||(!force&&Math.abs(prev-t)<5))return;

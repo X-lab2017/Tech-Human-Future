@@ -58,7 +58,21 @@ async function open({store=new Map(),next}={}){
   assert.ok(i>=0);
   pie.episodes.length=i+1;
   if(next)pie.episodes.push(next);
-  for(const name of ['core','lines','progress','onair'])run('assets/'+name+'.js');
+  for(const name of ['core','lines','progress','latest-wave'])run('assets/'+name+'.js');
+  const historical=!next&&pie.wave.n!=='245';
+  if(!historical){
+    run('assets/onair.js');
+    assert.equal(pie.episodes.at(-1).v,next?.v,'打开首页无需下载整月字幕');
+  }
+  if(!next){
+    await pie.load([pie.episodes.at(-1)]);
+    if(pie.wave.n!=='245'){
+      // When the real home page has moved on, derive the historical fixture from the archived cues.
+      const e=pie.episodes.at(-1),minutes=Array(Math.ceil(e.d/60)).fill(0);
+      for(const [ms] of e.v)minutes[Math.min(minutes.length-1,Math.floor(ms/60000))]++;
+      pie.wave={n:e.n,minutes};run('assets/onair.js');
+    }
+  }
   await new Promise(resolve=>setImmediate(resolve));
   const e=pie.episodes.at(-1);
   const seconds=()=>Array.from(ui.cuts.innerHTML.matchAll(/data-second="(\d+)"/g),m=>+m[1]);

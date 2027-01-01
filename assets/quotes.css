@@ -30,7 +30,7 @@ footer{padding:31px 0;border-top:1px solid var(--rule)}#msg{position:fixed;botto
 @media(max-width:400px){nav a:first-child{display:none}}
 #propose{display:flex;gap:18px;flex-wrap:wrap;margin-top:19px;font-size:14px;color:var(--red)}
 #near{gap:9px 18px}#near,.options,#filters,.actions{flex-wrap:wrap}
-#when{font:14px system-ui;border:1px solid var(--rule);padding:6px;color:var(--ink);border-radius:4px;background:#fffaf2;margin-left:auto}
+#when{font:14px "PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;border:1px solid var(--rule);padding:6px;color:var(--ink);border-radius:4px;background:#fffaf2;margin-left:auto}
 .ballot{background:#143f38;color:var(--bg);padding:23px 28px;border-radius:8px;display:flex;justify-content:space-between;align-items:center;gap:20px}
 .ballot strong{font:600 21px var(--serif)}.ballot p{color:#d6e3d8;margin-top:7px;font-size:14px}
 .ballotLinks,#picks{display:flex;gap:12px;flex-wrap:wrap}.ballotLinks a{font-size:14px;white-space:nowrap;color:#ffdbaf}

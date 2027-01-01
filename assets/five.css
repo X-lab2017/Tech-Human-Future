@@ -1,6 +1,6 @@
 :root{--ink:#102c2b;--sun:#f7d199;--paper:#f9f4e9;--red:#a63822;--line:#d6cdbc;--serif:"Songti SC","Noto Serif CJK SC","Source Han Serif SC",STSong,SimSun,serif}
 *{box-sizing:border-box}
-body{background:radial-gradient(ellipse 48% 28% at 70% 16%,#22463e,transparent),var(--ink);margin:0;color:var(--paper);font:16px/1.8 system-ui,"PingFang SC","Microsoft Yahei",sans-serif}
+body{background:radial-gradient(ellipse 48% 28% at 70% 16%,#22463e,transparent),var(--ink);margin:0;color:var(--paper);font:16px/1.8 "PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
 .wrap{margin-inline:auto;width:min(1160px,88%)}
 a,button{color:inherit;cursor:pointer;text-decoration:none}button,select,textarea{font:inherit;cursor:pointer}button{border:0;background:none;padding:0}
 a:hover,button:hover{color:var(--sun)}:focus-visible{outline:3px solid #e28755;outline-offset:4px}
@@ -10,7 +10,7 @@ header a:first-child{font-weight:600}header nav a{font-weight:400!important}
 [data-museum]{border:1px solid #d5dec778;border-radius:40px;padding:4px 15px}
 .banner{display:flex;flex-direction:row-reverse;align-items:center;justify-content:space-between;gap:16px;padding:62px 3% 74px}
 .seal{width:45%;aspect-ratio:1;position:relative;display:grid;place-items:center;color:var(--sun);container-type:inline-size}
-.seal svg{width:100%;position:absolute;inset:0;transform:rotate(-32deg)}
+.seal{overflow:clip;overflow-clip-margin:4px}.seal svg{width:100%;position:absolute;inset:0;transform:rotate(-32deg)}
 .seal b{font:italic 55cqw/.84 Georgia,"Times New Roman",serif;transform:translate(-4%,-9%)}
 .seal small{position:absolute;bottom:27%;letter-spacing:.3em;font-size:3cqw;left:50%;transform:translateX(-44%)}
 .eyeline{letter-spacing:.1em;font:13px/1.6 ui-monospace,monospace;color:var(--sun)}
@@ -41,7 +41,7 @@ h2{font-size:clamp(29px,2.9vw,38px)}
 .routes .go{background:var(--red);color:white;font-size:14px;padding-inline:16px}
 .bottom{border-top:1px dashed var(--line);padding-top:16px;color:#175651}
 .routes a:hover,.routes button:hover,.question:hover{color:#82301a;text-decoration:underline}.routes .go:hover{background:#752518;color:white}
-.question{font:600 18px/1.65 var(--serif)}.question small{display:block;font:13px/2.5 system-ui;color:var(--red)}
+.question{font:600 18px/1.65 var(--serif)}.question small{display:block;font:13px/2.5 "PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;color:var(--red)}
 .letter{padding:85px 0;margin:0 auto}.letter h2{margin-top:19px}.letter p{color:#d0dfd4}.letter>div{min-width:0}
 #letterNotice{font-size:14px;border-left:2px solid #e18e61;padding-left:15px;margin-block:24px 17px}
 #letterNotice strong{display:block;color:var(--sun);font-weight:600}

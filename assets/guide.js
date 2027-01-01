@@ -44,21 +44,21 @@ function related(e){
  for(const group of PIE.guides)for(const [n,t,label] of group.items)if(n===e.n)clips.push([t,'主题听单 · '+label]);
  return clips.length?'<div class="g-more"><strong>展馆选段</strong>'+clips.sort((a,b)=>a[0]-b[0]).map(([s,n])=>seek(s,n)).join('')+'</div>':'';
 }
-function info(g){
- const {e,summary,links}=g;
+function info(g,home){
+ const {e,summary,links}=g,clips=related(e);
  return '<div class="g-info"><div><strong>节目简介</strong>　'+out(e.homepage,'声湃原页')+
-  '<p>'+safe(summary||g.intro||e.title)+'</p></div><div><strong>在其他平台收听</strong><div class="g-links">'+links+
-  '</div><small>「节目页」和「合集」可浏览往期。不同平台剪辑和时间码可能有差异。</small>'+
-  (!g.sections.length?'<p>这一期还没有分章。记得某个话题从哪里开始？欢迎附上时间点，帮大家补充目录。</p>'+out(speak(e),'提供时间点'):'')+related(e)+'</div></div>';
+  '<p>'+safe(summary||g.intro||e.title)+'</p></div><div>'+ (home&&clips?'':'<strong>在其他平台收听</strong><div class="g-links">'+links+
+  '</div><small>「节目页」和「合集」可浏览往期。不同平台剪辑和时间码可能有差异。</small>')+
+  (!g.sections.length?'<p>这一期还没有分章。记得某个话题从哪里开始？欢迎附上时间点，帮大家补充目录。</p>'+out(speak(e),'提供时间点'):'')+clips+'</div></div>';
 }
 function replies(g,here){
  const {e,talks}=g;
  return talks.map(t=>'<div class="g-origin"><span>'+safe(t.platform)+' · '+t.plays.toLocaleString('zh-CN')+' 播放　'+
-  (t.danmu!=null?t.danmu+' 弹幕　':'')+t.comments+' 评论</span>'+out(t.url,'去'+t.platform+'看原讨论')+'</div>'+
+  (t.danmu!=null?t.danmu+' 弹幕　':'')+t.comments+' 评论</span>'+out(t.url,'去 '+t.platform+' 看原讨论')+'</div>'+
   '<div class="g-cards">'+t.notes.map(([at,note])=>'<div><p>'+safe(note)+'</p><div class="g-links">'+
   (at==null?'':here?seek(at,'回听相关片段','g-short'):out(read(e,at),'回听 '+clock(at)))+
   out(speak(e,at),at==null?'公开来信':'聊这段')+'</div></div>').join('')+'</div>'+
-  '<small>公开页读数 · '+safe(t.date)+' 采集，可能滞后。留言经匿名归纳，回听点对应相关节目内容。</small>').join('');
+  '<small>公开讨论摘意 · 读数采集于 '+safe(t.date)+'</small>').join('');
 }
 function community(g,home){
  const {e,ask}=g;
@@ -74,24 +74,46 @@ function community(g,home){
 function mount(host,e,{play,toggle,home=false,open='chapters'}){
  const g=edition(e);
  const sectionIds=g.sections.length?['chapters','info','talk']:['info','talk'];
- const labels={chapters:'本期目录',info:'节目资料',talk:'听友回声'};
- const panels={chapters:()=>outline(g),info:()=>info(g),talk:()=>community(g,home)};
+ const quick=home&&host.querySelector('#quick'),bonus=home&&host.querySelector('#accessories');
+ const indexBtn=home&&host.querySelector('#allChapters'),cuts=home&&host.querySelector('#cuts');
+ if(quick)sectionIds.unshift('quick');
+ const labels={quick:'本期三问',chapters:'本期目录',info:'节目资料',talk:'听友回声'};
+ const panels={quick:()=>'',chapters:()=>outline(g),info:()=>info(g,home),talk:()=>community(g,home)};
  const q=s=>host.querySelector(s);
- host.innerHTML='<div class="g-top"><div role="group" aria-label="节目手册">'+sectionIds.map(k=>'<button type="button" data-view="'+k+'" aria-controls="'+host.id+'-'+k+'">'+labels[k]+'</button>').join('')+
+ host.innerHTML='<div class="g-top"><div role="group" aria-label="节目手册">'+sectionIds.map(k=>'<button type="button" '+(k==='quick'?'id="selectorName" ':'')+'data-view="'+k+'" aria-controls="'+host.id+'-'+k+'">'+labels[k]+'</button>').join('')+
   '</div><div class="g-player"><button type="button" data-toggle>播放</button><span data-clock>00:00:00</span>'+
   '<button type="button" data-share>复制回听链接</button><a data-speak target="_blank" rel="noopener noreferrer">聊这段 ↗</a></div></div>'+
   '<div role="status" class="g-message"></div>'+
   sectionIds.map(k=>'<div hidden data-panel="'+k+'" id="'+host.id+'-'+k+'">'+panels[k]()+'</div>').join('');
  const chapters=[...host.querySelectorAll('[data-start]')],jumps=[...host.querySelectorAll('.g-chapters [data-jump-to]')];
- const first=g.talks.find(t=>t.notes?.length);
- if(home&&first&&g.sections.length){
-  const [at,note]=first.notes[0];
-  q('[data-panel="chapters"]').insertAdjacentHTML('beforeend','<div class="g-teaser"><b>'+safe(first.platform)+' · 留言摘意</b><span>'+safe(note)+'</span>'+(at!=null?seek(at,'回听','g-short'):'')+'<button type="button" data-read-talk>看讨论 →</button></div>');
+ if(quick){
+  q('[data-panel="quick"]').append(quick);
+  q('[data-panel="info"]').append(bonus);
+  if(g.sections.length){
+   const origin=q('.g-origin'),tools=document.createElement('div');
+   tools.className='indices';
+   const expand=q('[data-expand]');
+   if(expand)tools.append(expand);
+   tools.append(indexBtn);origin.append(tools);
+  }else indexBtn.hidden=true;
+  // Only the primary player handles transport. Keep two context actions in the guide.
+  q('[data-toggle]').hidden=true;q('[data-clock]').hidden=true;
+  const narrow=matchMedia('(max-width:680px)');
+  function place(){(narrow.matches?host:q('.g-top')).append(q('.g-player'))}
+  place();narrow.addEventListener?.('change',place);
  }
  const display=q('[data-clock]'),toggleBtn=q('[data-toggle]'),share=q('[data-share]'),write=q('[data-speak]'),msg=q('.g-message');
  let point=-1,current=-1,copyTimer;
+ function indices(show){
+  if(!quick||!g.sections.length)return;
+  q('.g-chapters').hidden=show;
+  const expand=q('[data-expand]');
+  if(expand)expand.hidden=show;
+  (show?q('[data-panel="chapters"]'):quick).append(cuts);
+ }
  function select(view){
   const which=sectionIds.includes(view)?view:sectionIds[0];
+  if(quick&&which!=='chapters'&&indexBtn.getAttribute('aria-expanded')==='true')indexBtn.click();
   for(const id of sectionIds){
    q('[data-view="'+id+'"]').setAttribute('aria-pressed',String(which===id));
    q('[data-panel="'+id+'"]').hidden=which!==id;
@@ -111,12 +133,11 @@ function mount(host,e,{play,toggle,home=false,open='chapters'}){
  }
  function status(on,message=''){
   toggleBtn.textContent=on?'Ⅱ 暂停':'▶ 播放';
-  msg.textContent=message;
+  msg.textContent=home&&message.includes('无法加载')?message:'';
  }
  host.onclick=async event=>{
   const b=event.target.closest('button');if(!b)return;
   if(b.dataset.jumpTo!=null){play(Number(b.dataset.jumpTo));return}
-  if(b.hasAttribute('data-read-talk')){select('talk');q('[data-view="talk"]').focus({preventScroll:true});host.scrollIntoView({block:'start'});return}
   if(b.dataset.view){select(b.dataset.view);return}
   if(b===toggleBtn){toggle();return}
   if(b===share){
@@ -137,7 +158,7 @@ function mount(host,e,{play,toggle,home=false,open='chapters'}){
   if(other)q('[data-history]').innerHTML=replies(edition(other),false);
  };
  select(open);position(0);status(false);
- return {position,status,select};
+ return {position,status,select,indices};
 }
 PIE.guide={edition,mount};
 })();

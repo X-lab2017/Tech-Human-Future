@@ -2,7 +2,7 @@
   --paper:#f6f1e7;--ink:#262b25;--muted:#655f51;--rust:#a03620;--green:#184f45;--rule:#d7cdb9;
   --serif:"Songti SC",STSong,"Noto Serif CJK SC","Source Han Serif SC",SimSun,serif;
   --type:Consolas,"Liberation Mono",monospace;
-  font:16px/1.7 system-ui,"PingFang SC","Microsoft Yahei",sans-serif;
+  font:16px/1.7 "PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
   background:var(--paper);color:var(--ink);scroll-padding:14px;
 }
 *{box-sizing:border-box}

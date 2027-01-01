@@ -323,6 +323,17 @@ def markdown(indexes,eps,guides,root=ROOT):
            "[来源与归档说明](catalog/README.md)　·　[校审记录](review/README.md)　·　[每周更新](CONTRIBUTING.md)","", "Tech-Human-Future　·　Tech, Human, Future",""]
     files["README.md"]="\n".join(main)
     return files
+
+
+def latest_wave(episode, cues):
+    """按字幕起点统计每分钟条数。末尾超出标称时长的字幕算在最后一分钟。"""
+    minutes = [0] * ((episode["duration"] + 59) // 60)
+    for start, _, _ in cues:
+        minutes[min(start // 60000, len(minutes) - 1)] += 1
+    data = {"n": episode["id"], "minutes": minutes}
+    return b"window.PIE.wave=" + encode(data).rstrip() + b";\n"
+
+
 def web_files(indexes,eps,guides,root=ROOT):
     meta=[]
     months=collections.defaultdict(dict)
@@ -351,6 +362,8 @@ def web_files(indexes,eps,guides,root=ROOT):
     reg=dict(episodes=meta,guides=guides,groups=indexes[-1]["groups"],rss=indexes[-1]["rss"],
              total=sum(e['cues'] for e in eps),repo=REPO,site=SITE)
     yield "assets/catalog.js",b"window.PIE="+encode(reg).rstrip()+b";\n"
+    latest = eps[-1]
+    yield "assets/latest-wave.js", latest_wave(latest, months[latest["date"][:7]][latest["id"]][0])
     for month,data in sorted(months.items()):
         yield f"assets/text/{month}.js",b"PIE.register("+encode(data).rstrip()+b");\n"
 

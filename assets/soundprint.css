@@ -241,7 +241,7 @@ dialog input{width:100%;margin:17px 0 9px}
  .hero{padding:31px 0 26px}h1{font-size:clamp(51px,14.3vw,74px);margin:13px 0 3px}.deck{font-size:16px}.stamp{font-size:10px;letter-spacing:.05em}
  .invitation{font-size:15px}#timeValue{font-size:14px}#timeValue b{font-size:33px;margin-right:0}
  #summary small{font-size:12px}#summary b{font-size:23px}#summary{padding-top:12px;margin-top:18px}
- .platter{width:104%;margin:0 -2%;min-width:0}
+ .platter{width:100%;margin:0 auto;min-width:0;overflow:clip;overflow-clip-margin:3px}
  #vinyl{touch-action:pan-y pinch-zoom}
  #label small{font-size:2.43cqw}#label b{font-size:4.9cqw}#label span{font-size:2.8cqw}
  .now{font-size:14px;gap:9px}.now a{max-width:72%}

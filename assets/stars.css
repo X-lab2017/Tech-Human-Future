@@ -86,7 +86,7 @@ main {display:grid;height:calc(100dvh - var(--bar));min-height:550px;grid-templa
 #clock {border:1px solid #97bed342;border-radius:30px;padding:4px;gap:2px;max-width:100%;overflow:auto;scrollbar-width:none;background:#0d1d30da;color:#c0cfe2;font:13px var(--mono)}
 #clock button {flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:0 12px;min-height:31px;border-radius:19px}
 #clock span {white-space:nowrap;padding:0 8px}
-#clock button:first-child {font:13px sans-serif;white-space:nowrap}
+#clock button:first-child {font:13px "PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;white-space:nowrap}
 #clock button[aria-pressed="true"] {color:#082129;background:#9ae5d4;font-weight:600}
 #tip {position:absolute;width:max-content;transform:translate(-50%,-50%);background:#10243aee;border:1px solid #548094;color:#d6eefa;box-shadow:0 5px 24px #0006;padding:6px 11px;font-size:12.5px;border-radius:7px;pointer-events:none;max-width:78%;text-align:center}
 #loading,noscript {position:absolute;top:44%;width:100%;text-align:center;color:var(--aqua)}
