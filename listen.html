@@ -32,7 +32,11 @@ a.brand,a.ret{color:inherit;text-decoration:none}a.ret{color:#f3f6ec;font-size:1
 .refine #month{width:auto}.refine{gap:5px}.stats{gap:18px}
 @media(max-width:580px){.stats #copy{font-size:13px}.stats a.ret{display:none}.brand svg{width:23px}.stats{gap:10px}.tools{flex-shrink:0}.kicker .source,.sdot{display:none}.brand b{font-size:16px}.mast{padding:0 11px}.stats #help{display:none}}
 @media(max-width:380px){.brand b{font-size:14px}.stats{gap:6px}}
-</style></head>
+.stats [data-museum]{font-size:14px}.stats [data-museum] svg{display:none}#skyEp{color:inherit;text-decoration:none}
+@media(max-width:800px){.stats [data-museum] svg{display:block;width:19px;height:19px}.stats{gap:11px}.stats [data-museum] span{display:none}}
+@media(max-width:580px){.stats{gap:8px}.tools{gap:8px}.mast{gap:5px}}
+@media(max-width:380px){.mast{padding-inline:8px}.stats,.tools{gap:6px}.brand svg{display:none}.brand b{font-size:14px}.stats #openmenu{font-size:13px}}
+</style><script defer src="assets/museum.js"></script></head>
 <body>
 <svg aria-hidden="true" style="width:0;height:0;position:absolute"><defs>
 <symbol id="ii-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5.2 5.2"/></symbol>
@@ -50,7 +54,7 @@ a.brand,a.ret{color:inherit;text-decoration:none}a.ret{color:#f3f6ec;font-size:1
  <header class="mast">
   <a href="index.html" class="brand" title="返回听众首页"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M3 17v6m6-13v20m6-26v32m6-24v16m6-11v6m6-11v16" stroke="#f5f2e3" stroke-width="3.6" fill="none" stroke-linecap="round"/><circle cx="33" cy="5" r="3.5" fill="#ff895c"/></svg><b>后互联网时代的乱弹</b><span class="year">读稿与回听</span></a>
   <div class="stats">
-   <a href="index.html" class="ret">首页</a><button id="copy" title="复制当前时间的节目出处">复制出处</button>
+   <button data-museum aria-label="参观手册" title="参观手册"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg><span>参观手册</span></button><button id="copy" title="复制当前时间的节目出处">复制出处</button>
    <button id="openmenu" class="mobile" aria-label="打开目录与搜索"><svg class="i"><use href="#ii-search"/></svg>目录</button>
    <button id="help" aria-label="使用说明"><svg class="i"><use href="#ii-help"/></svg><span>使用说明</span></button>
   </div>
@@ -68,7 +72,7 @@ a.brand,a.ret{color:inherit;text-decoration:none}a.ret{color:#f3f6ec;font-size:1
   <div class="head wide">
    <div class="top">
     <div class="kicker"><span class="episode" id="num"></span><span class="dot"></span><span id="day"></span><span class="dot sdot"></span><span id="src" class="source"></span></div>
-    <div class="tools"><button class="tool" id="srt" title="导出本期 SRT 字幕"><svg class="i"><use href="#ii-down"/></svg>SRT</button><button class="tool" id="txt" title="导出本期 TXT 文稿"><svg class="i"><use href="#ii-down"/></svg>TXT</button><a id="home" class="tool" target="_blank" rel="noopener noreferrer" aria-label="打开节目网页"><span>节目页</span><svg class="i"><use href="#ii-link"/></svg></a></div>
+    <div class="tools"><a id="skyEp" class="tool" title="展开这一期的星图">星图</a><button class="tool" id="srt" title="导出本期 SRT 字幕"><svg class="i"><use href="#ii-down"/></svg>SRT</button><button class="tool" id="txt" title="导出本期 TXT 文稿"><svg class="i"><use href="#ii-down"/></svg>TXT</button><a id="home" class="tool" target="_blank" rel="noopener noreferrer" aria-label="打开节目网页"><span>节目页</span><svg class="i"><use href="#ii-link"/></svg></a></div>
    </div>
    <h1 id="title" class="ttl"></h1>
    <div class="audio">
@@ -227,7 +231,7 @@ function select(ep){
  const change=cur!==ep;
  if(change){
    A.pause();A.removeAttribute('src');A.load();if(localURL)URL.revokeObjectURL(localURL);localURL='';point=0;pending=null;$('file').value='';$('follow').checked=true;
-   cur=ep;$('title').textContent=cur.title;$('num').textContent=label(cur);$('day').textContent=cur.date.replaceAll('-','.');
+   cur=ep;$('skyEp').href='stars.html#ep='+encodeURIComponent(ep.n);$('title').textContent=cur.title;$('num').textContent=label(cur);$('day').textContent=cur.date.replaceAll('-','.');
    $('src').textContent=cur.note;$('home').href=cur.homepage;$('total').textContent=time(cur.d);$('scrub').max=cur.d;
    $('topic').innerHTML='<option value="-1">话题导航（'+cur.ch.length+'）</option>'+cur.ch.map(([s,t],i)=>'<option value="'+i+'">'+time(s)+'　'+esc(t)+'</option>').join('');
    $('line').innerHTML='<i id="progress"></i>'+cur.ch.slice(1).map(c=>'<span class="tick" style="left:'+(100*c[0]/cur.d)+'%"></span>').join('');

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#f1f5f9">
+<title>乱弹实验室 · 后互联网时代的乱弹</title>
+<meta name="description" content="在八个可交互的实验里，观察节目里词语怎样累积、相遇、跨越领域。调整参数，带走数据，回听原段。">
+<link rel="stylesheet" href="assets/lab.css">
+<script defer src="assets/catalog.js"></script>
+<script defer src="assets/core.js"></script>
+<script defer src="assets/stars/index.js"></script>
+<script defer src="assets/star-index.js"></script>
+<script defer src="assets/sound-facts.js"></script>
+<script defer src="assets/sound-stats.js"></script>
+<script defer src="assets/lab.js"></script>
+<script defer src="assets/museum.js"></script>
+</head>
+<body>
+<header><div class="wrap row">
+  <a class="museum" href="index.html"><span aria-hidden="true">←</span> 后互联网时代的乱弹</a>
+  <nav><a href="five.html">五周年特展</a><a href="stars.html">乱弹星图</a><a href="soundprint.html">乱弹声纹</a><a href="#method">读数说明</a><button data-museum>参观手册</button></nav>
+</div></header>
+<main>
+  <div class="hero">
+    <div class="wrap heroGrid">
+      <div class="intro">
+        <div class="reg"><i></i> THF　/　06　OPEN LAB　<span id="season"></span></div>
+        <h1>乱弹实验室</h1>
+        <p>一场谈话，能给知识网络带来什么？</p>
+        <div id="totals" class="row" aria-live="polite">正在读取各年度节目索引…</div>
+      </div>
+      <figure class="orbit" aria-label="各类词条的分布">
+        <div id="orbit"></div><figcaption id="orbitNote"></figcaption>
+      </figure>
+    </div>
+  </div>
+  <noscript>实验需要启用 JavaScript。可先访问<a href="https://github.com/X-lab2017/Tech-Human-Future">文字稿档案</a>。</noscript>
+  <div class="wrap" id="bench" hidden>
+    <nav id="tabs" aria-label="八个实验"></nav>
+    <article aria-labelledby="question">
+      <div class="row introRow">
+        <div class="reg" id="station"></div>
+        <div class="row tools">
+          <button id="share">复制实验链接 ↗</button>
+          <a id="csv" download>数据 CSV ↓</a>
+        </div>
+      </div>
+      <h2 id="question"></h2>
+      <div id="controls"></div>
+      <div class="work">
+        <figure class="plot"><div id="graph"></div><figcaption id="caption"></figcaption></figure>
+        <aside id="observation" aria-label="实验读数与节目出处"></aside>
+      </div>
+      <details id="formula"><summary>这组数据怎么算？</summary><p id="explain"></p></details>
+      <div class="row arrows"><a id="prev"></a><a id="next"></a></div>
+    </article>
+    <section id="method">
+      <div class="reg">FIELD NOTES</div><h2>先问数据能回答什么</h2>
+      <div class="notes">
+        <section><h3>一次提及</h3><p id="source"></p></section>
+        <section><h3>一条连接</h3><p>两个词在同一段独立出现，记作一次同段共现。同一对词在多段出现，网络里仍只有一条无向边。词形重叠造成的嵌套命中不连边。</p></section>
+        <section><h3>一次发现</h3><p>“首次”只限当前档案与词表。同名词、转写误差、段落长短都会影响结果。节目主题与现实热度、主播立场、因果关系之间不能直接画等号。沿时间码核对原话。</p></section>
+      </div>
+      <p class="meta">所有计算均在本机完成。复制链接会保留当前实验的参数。CSV 包含本次实验的计算结果。每周增录或校订后，同一链接的读数可能变化。</p>
+      <div class="refs"><a href="https://github.com/X-lab2017/Tech-Human-Future/blob/main/catalog/star-terms.json">检索词表 ↗</a><a href="https://github.com/X-lab2017/Tech-Human-Future/blob/main/assets/lab.js">计算代码 ↗</a><a href="https://github.com/X-lab2017/Tech-Human-Future/tree/main/transcripts">逐期文字稿 ↗</a></div>
+    </section>
+  </div>
+</main>
+<footer><div class="wrap row"><a class="museum" href="index.html">← 思想博物馆</a><nav><a href="stars.html">星图</a><a href="soundprint.html">声纹</a><a href="library.html">书房</a><a href="quotes.html">金句馆</a><a href="map.html">人生地图</a><a href="five.html">五周年特展</a></nav></div></footer>
+<div id="toast" role="status" hidden></div>
+<dialog id="finder" aria-label="查找观察词">
+  <div class="row"><h3>查找观察词</h3><button id="cancel" aria-label="关闭词条搜索">×</button></div>
+  <input type="search" id="finderText" aria-label="词条名称或别名" placeholder="输入词条名或别名">
+  <p id="found" aria-live="polite"></p><div id="matches"></div>
+</dialog>
+<dialog id="manual"><form method="dialog"><label>实验链接<input id="copy" readonly></label><button>关闭</button></form></dialog>
+</body>
+</html>

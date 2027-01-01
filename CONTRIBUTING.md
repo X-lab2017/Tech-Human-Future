@@ -62,13 +62,33 @@ python3 tools/pie.py check
 - 票根链接形如 [第 44 期](https://www.x-lab.info/Tech-Human-Future/soundprint.html?ep=44#ticket)。二维码编码节目回听网址，默认落点来自 `star-questions.json`，没有编辑提问的新一期从头播放。图像在浏览器内生成，网页不保存听众选择的纪念日。
 - 更新后可核对唱片首尾两期、年度格子和票根回听。前端统计另有可选检查 `node tests/test_soundprint.cjs`，无需安装外部包。
 
+## 思想博物馆的每周增补
+
+六馆共用节目编号、时间和词表，听众可以从[柏林这颗星](https://www.x-lab.info/Tech-Human-Future/stars.html#term=柏林)走到一段原声，也可以在[一张网](https://www.x-lab.info/Tech-Human-Future/stars.html#tour=network)里按编辑选择的顺序回听。两种连线分别呈现同段提及和策展顺序。所有展品以读稿页的期号和起始秒数为出处。
+
+1. 按上文更新字幕、文稿和索引。首页、星图、声纹及实验室将读取新一期。已有词表能识别的新片段会进入书房和人生地图。没有新书或新摘句时可只更新档案，无需为凑数改动展品。
+2. [乱弹书房](https://www.x-lab.info/Tech-Human-Future/library.html)的线索由星图“书籍线索”分组提供。在 `assets/book-notes.js` 补入核过上下文的书名、出处、导读，只有明确推荐时才标为荐读。修正展示名请保留原检索名与旧链接。
+3. [乱弹人生地图](https://www.x-lab.info/Tech-Human-Future/map.html)按“城市与区域”分组匹配。新增地点在 `assets/places.js` 补近似坐标。城市被提及不等同于有人去过，标注亲历、阅读或记忆需核对叙述上下文。地图底图来源和说明见 `assets/coasts.js`。
+4. [乱弹金句馆](https://www.x-lab.info/Tech-Human-Future/quotes.html)在 `assets/lines.js` 记录短摘句。核对起始字幕和连续文字，标点可整理，编辑解读另放。正式对外引用前请回听原音。
+5. [乱弹实验室](https://www.x-lab.info/Tech-Human-Future/lab.html)的八个实验在浏览器中重算。新一期可能改变某一历史节点占当前总量的比例。CSV 反映打开时的数据与选项。
+6. [五周年特展](https://www.x-lab.info/Tech-Human-Future/five.html)和星图的馆际导览共用 `assets/exhibits.js`。保持路线标识与旧站序稳定。展品页按时间读取整段字幕，跨期串联、标题和提问属于编辑文字。手册印章和收藏由听众浏览器保存，给未来的信仅在页面暂存，由听众下载保管。
+
+改动后在仓库根目录核对内容、链接和路由。配合原有 build、check 步骤运行下列测试。
+
+```sh
+python3 -m unittest discover -s tests
+for test_file in tests/*.cjs; do node "$test_file" || exit 1; done
+```
+
+上线后从星图进入一处展品，用参观手册返回，检查先前的词条、年份或路线步骤是否恢复。另抽查新一期在读稿、声纹票根和实验室中的定位。每周由节目组发起更新。
+
 ## 收到纠错
 
 对照期号、时间和原音确定改动。保留 `originals/`，在 `subtitles/` 与 `transcripts/` 同步修订，更新对应年度目录的摘要与统计，另记修改前后文字、时间和核对依据。再运行 build 和 check，检索修正后的用词。仍有争议的专名先保留原文与时间，不替说话人补全意见。
 
 ## 更新在线门户
 
-门户直接使用根目录的 `index.html`、`listen.html`、`stars.html`、`soundprint.html`、`assets/` 和 `.nojekyll`。只有静态文件，不依赖后端和私钥。[听众知识库](https://www.x-lab.info/Tech-Human-Future/) 由 GitHub Pages 提供。每周更新时先提交到 main，核对提交包含的文件，再将 gh-pages 快进到同一个提交。两个分支有分歧时先核对差异，不强推。
+门户直接使用根目录的 `index.html`、`listen.html`、`stars.html`、`soundprint.html`、`library.html`、`quotes.html`、`map.html`、`lab.html`、`five.html`、`assets/` 和 `.nojekyll`。只有静态文件，不依赖后端和私钥。[听众知识库](https://www.x-lab.info/Tech-Human-Future/) 由 GitHub Pages 提供。每周更新时先提交到 main，核对提交包含的文件，再将 gh-pages 快进到同一个提交。两个分支有分歧时先核对差异，不强推。
 
 在已经提交并推送到 main 的工作副本中，可以用以下命令同步。命令先检查本地提交确实是主分支最新版本，再检查发布分支能否快进。
 

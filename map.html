@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#092f37">
+<meta name="description" content="转动《后互联网时代的乱弹》的地球仪，跟着一段谈话旅行。在足迹、记忆、阅读、观察与想象之间，收藏一张能回听的城市明信片。">
+<title>乱弹人生地图 · 后互联网时代的乱弹</title>
+<link rel="stylesheet" href="assets/journey.css">
+<script defer src="assets/museum.js"></script>
+<script defer src="assets/catalog.js"></script>
+<script defer src="assets/core.js"></script>
+<script defer src="assets/stars/index.js"></script>
+<script defer src="assets/star-index.js"></script>
+<script defer src="assets/sound-art.js"></script>
+<script defer src="assets/coasts.js"></script>
+<script defer src="assets/places.js"></script>
+<script defer src="assets/journey.js"></script>
+</head>
+<body>
+<header class="bound"><a class="brand" href="index.html"><span aria-hidden="true">✳</span> 后互联网时代的乱弹</a>
+<nav><button data-museum>参观手册</button><a href="#register">地名索引</a><a href="#archive">回听目录</a><button data-copy>分享 ↗</button></nav></header>
+<main>
+<section id="intro" class="bound">
+  <div class="brass number">05 &ensp; / &ensp; THF &ensp; · &ensp; ATLAS</div>
+  <div class="line"><h1>乱弹人生地图</h1><p>有些地方，我们亲自走过。<br>有些地方，是在一本书里抵达的。</p></div>
+</section>
+<p id="loading" class="bound" role="status">正在展开地图…</p>
+<noscript><p class="bound">地球仪需要启用 JavaScript。也可前往<a href="index.html">听众首页</a>。</p></noscript>
+<div id="journey" hidden>
+<section id="atlas" class="bound">
+ <div class="instrument">
+  <div class="sphere">
+   <canvas width="700" height="700" tabindex="0" id="earth" aria-label="可转动的地球仪。方向键转动，加减键缩放，回车键选择正面最近的地点。下方另有可搜索的地名索引。"></canvas>
+   <div class="zoom"><button id="in" aria-label="放大">＋</button><button id="out" aria-label="缩小">−</button></div>
+   <button id="center" aria-label="回到所选地点">◎ 定位</button>
+   <span id="tooltip" hidden></span>
+  </div>
+  <div class="legend"><span><i></i>地名线索</span><span><i></i>所选地点</span><span>拖动旋转，点选地点</span></div>
+ </div>
+ <div class="desk">
+  <div class="slip">
+   <div class="rule"><div id="coordinates"></div><div class="postmark" aria-hidden="true">THF<br>✳<br>05</div></div>
+   <div class="city"><h2 id="place"></h2><span id="latin"></span></div>
+   <a id="stats" href="#archive"></a>
+   <div class="story">
+    <div class="rule"><b id="kind"></b><span id="when"></span></div>
+    <p id="caption" aria-live="polite"></p>
+    <a id="episode"></a>
+   </div>
+   <div class="rule buttons"><a class="play" id="play"></a>
+   <div class="steps"><button id="prev" aria-label="上一段">‹</button><span id="position"></span><button id="next" aria-label="下一段">›</button></div></div>
+   <p id="related"></p>
+  </div>
+  <div class="rule tools"><button id="post">✉　制作明信片</button><button id="lucky">去下一座城　↗</button></div>
+ </div>
+</section>
+<section id="register">
+ <div class="bound">
+  <div class="eyebrow">01 &nbsp; / &nbsp; GAZETTEER</div>
+  <div class="line"><h2>下一站，去哪里？</h2><input type="search" name="city" id="search" aria-label="查找地名" placeholder="查找地名或英文名"></div>
+  <p id="counts"></p>
+  <div id="filters" role="group" aria-label="按导读类型筛选"></div>
+  <div id="cities"></div>
+  <p class="fine" id="cityNote"></p>
+ </div>
+</section>
+<section id="archive" class="bound">
+ <div class="eyebrow">02 &nbsp; / &nbsp; FIELD NOTES</div>
+ <div class="line"><h2 id="heading"></h2><a href="#atlas">回到地球仪 ↑</a></div>
+ <div class="controls"><div id="type" role="group" aria-label="选择回听范围"></div><label>年份 <select id="year"></select></label><a id="skyLink">在星图中查看 ↗</a></div>
+ <p id="tally" class="fine"></p>
+ <div id="passages"></div>
+ <div class="pages"><button id="back">← 上一页</button><span id="page"></span><button id="more">下一页 →</button></div>
+</section>
+</div>
+</main>
+<footer>
+ <div class="bound">
+ <h3>关于这张地图</h3>
+ <p>节目里的城市既可能来自亲身足迹，也可能是朋友的故事、一本书、公司的名字，甚至一座虚构的城市。导读由编辑根据节目文字稿整理，记录谈话内容，未逐段核验原音。地图仅呈现节目公开讨论的地点。</p>
+ <p>全部线索沿用乱弹星图，每个地名每段只计一次。同名及转写误差会带来误匹配，例如“苏州河”也会命中“苏州”。这里的点位仅示意地名，不代表主播行程、居住地或真实活动位置。示意地球仪仅用陆地轮廓，不绘制行政边界。</p>
+ <p>陆地轮廓取自 <a href="https://www.naturalearthdata.com/downloads/110m-physical-vectors/110m-land/">Natural Earth · 1:110m Land</a>，公有领域。所有明信片都在本地生成。</p>
+ <nav><a href="index.html">博物馆首页</a><a href="stars.html">乱弹星图</a><a href="soundprint.html">乱弹声纹</a><a href="library.html">乱弹书房</a><a href="quotes.html">乱弹金句馆</a><a href="lab.html">乱弹实验室</a><a href="five.html">五周年特展</a></nav>
+ </div>
+</footer>
+<dialog id="studio" aria-label="城市明信片"><div class="rule"><h3>乱弹明信片</h3><button aria-label="关闭" class="exit">×</button></div>
+<img id="paper" width="1680" height="1040" alt="城市明信片">
+<div class="rule"><a id="save" download class="play">保存明信片 PNG ↓</a><button data-copy>复制本段地图链接 ↗</button></div>
+<p class="fine">也可以长按或右击保存图片。扫码进入这期节目的对应时刻。</p></dialog>
+<dialog id="copy" aria-label="复制当前地图链接"><div class="rule"><h3>复制当前地图链接</h3><button class="exit" aria-label="关闭">×</button></div><input id="copyUrl" aria-label="地图链接" readonly></dialog>
+<div id="toast" hidden role="status"></div>
+</body>
+</html>

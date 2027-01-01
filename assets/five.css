@@ -1,0 +1,51 @@
+:root{--ink:#102c2b;--sun:#f7d199;--paper:#f9f4e9;--red:#a63822;--line:#d6cdbc;--serif:"Songti SC","Noto Serif CJK SC","Source Han Serif SC",STSong,SimSun,serif}
+*{box-sizing:border-box}
+body{background:radial-gradient(ellipse 48% 28% at 70% 16%,#22463e,transparent),var(--ink);margin:0;color:var(--paper);font:16px/1.8 system-ui,"PingFang SC","Microsoft Yahei",sans-serif}
+.wrap{margin-inline:auto;width:min(1160px,88%)}
+a,button{color:inherit;cursor:pointer;text-decoration:none}button,select,textarea{font:inherit;cursor:pointer}button{border:0;background:none;padding:0}
+a:hover,button:hover{color:var(--sun)}:focus-visible{outline:3px solid #e28755;outline-offset:4px}
+header,footer,nav,.heading,.routes{display:flex;align-items:center;justify-content:space-between;gap:24px}
+header,footer{font-size:14px;padding-block:21px;border-bottom:1px solid #d3e4cf38}
+header a:first-child{font-weight:600}header nav a{font-weight:400!important}
+[data-museum]{border:1px solid #d5dec778;border-radius:40px;padding:4px 15px}
+.banner{display:flex;flex-direction:row-reverse;align-items:center;justify-content:space-between;gap:16px;padding:62px 3% 74px}
+.seal{width:45%;aspect-ratio:1;position:relative;display:grid;place-items:center;color:var(--sun);container-type:inline-size}
+.seal svg{width:100%;position:absolute;inset:0;transform:rotate(-32deg)}
+.seal b{font:italic 55cqw/.84 Georgia,"Times New Roman",serif;transform:translate(-4%,-9%)}
+.seal small{position:absolute;bottom:27%;letter-spacing:.3em;font-size:3cqw;left:50%;transform:translateX(-44%)}
+.eyeline{letter-spacing:.1em;font:13px/1.6 ui-monospace,monospace;color:var(--sun)}
+h1,h2,h3,blockquote{font-family:var(--serif);margin:0;line-height:1.4;text-wrap:balance}
+h1{font-size:clamp(46px,6.7vw,89px);margin-block:25px 15px;line-height:1.19;letter-spacing:.012em}
+h1 span{color:#dd855a}
+.banner p{font-size:clamp(17px,1.6vw,22px);margin:18px 0 33px;color:#bcd1c5;letter-spacing:.045em}
+.go{display:inline-block;background:var(--sun);color:var(--ink);padding:10px 22px;border-radius:5px;font-weight:650;font-size:15px}
+.go:hover{background:#ffe6c6;color:#381e17}
+.paper{background:var(--paper);color:var(--ink);padding:48px 0 67px}
+.heading{font-size:14px;color:#706c5e;margin-bottom:18px}
+.heading span:first-child{color:var(--red);font-weight:650;font-size:17px}
+#tours{display:grid;grid-template-columns:repeat(5,1fr);gap:0;border:1px solid var(--ink);border-radius:6px;overflow:hidden}
+#tours button{padding:13px 0;border-left:1px solid var(--ink);outline-offset:-4px}#tours button:first-child{border:none}
+#tours button[aria-pressed=true],#tours button:hover{color:white;background:var(--ink)}
+#show,.letter{display:grid;grid-template-columns:1fr 1.15fr;column-gap:7%;row-gap:31px;margin-top:50px;align-items:start}
+h2{font-size:clamp(29px,2.9vw,38px)}
+#show p,.letter p{margin:15px 0 23px}#show p{color:#46534d}
+#rail{border-top:1px solid var(--line)}
+#rail button{display:flex;width:100%;align-items:center;text-align:left;padding:13px 10px 13px 5px;gap:18px;border-bottom:1px solid var(--line)}
+#rail b{font:italic 18px Georgia,serif}#rail small{margin-left:auto;white-space:nowrap}
+#rail button[aria-pressed=true],#rail button:hover{color:var(--red);font-weight:bold;background:#a73a2110}
+#rail button[aria-pressed=true] b:before{content:"› ";font-weight:bold}
+#fragment{background:#fffcf5;box-shadow:0 12px 34px #3625170b,0 2px 5px #3625170c;padding:clamp(24px,3vw,42px);grid-area:1/2/3/3;border:1px solid #e0d9c8;border-top:5px solid var(--red);scroll-margin-top:20px}
+#fragment .eyeline{color:var(--red)}h3{font-size:23px;margin-top:18px}blockquote{line-height:1.9;font-size:17px;border-left:2px solid #c77f4d;padding-left:19px;margin:20px 0 8px}
+#fragment small{color:#746b59;font-size:12px}
+.routes{flex-wrap:wrap;gap:10px;margin-top:23px;font-size:14px;color:var(--red)}
+.routes .go{background:var(--red);color:white;font-size:14px;padding-inline:16px}
+.bottom{border-top:1px dashed var(--line);padding-top:16px;color:#175651}
+.routes a:hover,.routes button:hover,.question:hover{color:#82301a;text-decoration:underline}.routes .go:hover{background:#752518;color:white}
+.question{font:600 18px/1.65 var(--serif)}.question small{display:block;font:13px/2.5 system-ui;color:var(--red)}
+.letter{padding:85px 0;margin:0 auto}.letter h2{margin-top:19px}.letter p{color:#c4d3c8}.letter label{font-size:14px;color:var(--sun)}
+textarea,select{display:block;cursor:text;border-radius:6px;border:1px solid #dee3d466;background:#f7fffb08;color:white;padding:12px;width:100%;margin:9px 0 16px;font-size:16px;resize:vertical}
+.letter>div{min-width:0}select{cursor:pointer;text-overflow:ellipsis}option{background:var(--ink)}textarea::placeholder{color:#bfd6ca}
+#status{font-size:13px}footer{border-top:1px solid #d3e4cf38;border-bottom:none;justify-content:flex-start;flex-wrap:wrap}
+@media(max-width:920px){.wrap{width:92%}.banner{padding-inline:0}#show,.letter{column-gap:4%}#tours button{font-size:14px}#fragment{padding:20px}}
+@media(max-width:770px){header nav a{display:none}.wrap{width:89%}.banner{position:relative;padding:42px 0}.seal{position:absolute;right:-3%;width:38%;top:21%}h1{font-size:8.7vw}.eyeline{font-size:12px}#show,.letter{grid-template-columns:100%;margin-top:32px;gap:22px}#fragment{grid-area:auto}.heading{display:block}.heading span{display:block}.heading span:last-child{font-size:12px}#tours button{font-size:13px;line-height:1.5;padding:9px 0}#tours button span{display:block;font:italic 14px/1.7 Georgia,serif}.paper{padding:30px 0}.letter{padding:23px 0 38px}.letter p{margin:12px 0}header,footer{font-size:13px;gap:9px;flex-wrap:wrap}footer{column-gap:20px}}
+@media(max-width:505px){.banner .eyeline{letter-spacing:0;font-size:10px}.seal{top:25%;width:39%}.banner p{font-size:15px;margin-bottom:24px}.banner h1{font-size:10.3vw;line-height:1.35}.seal small{display:none}#tours button{font-size:12px}#rail button{gap:12px;font-size:15px}#fragment h3{font-size:21px}.routes{font-size:13px}.routes .go{padding-inline:11px}header{font-size:12px}[data-museum]{padding:5px 9px}}

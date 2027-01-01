@@ -277,3 +277,8 @@ dialog input{width:100%;margin:17px 0 9px}
 }
 @media(max-width:360px){.nav a{display:none}.stamp{font-size:9px}#summary b{font-size:20px}#speed button{padding:6px}.yearPick button{padding-inline:5px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
+
+.nav [data-museum]:hover,#ticketSky:hover{color:var(--teal);text-decoration:underline}
+#hiddenTerm,.actions{flex-wrap:wrap}#ticketSky{font-size:14px}
+@media(max-width:740px){.nav a{display:none}}
+@media(max-width:460px){.nav button.share{display:none}}

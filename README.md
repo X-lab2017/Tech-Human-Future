@@ -1,8 +1,10 @@
 # 后互联网时代的乱弹
 
-自由轻松聊科技、人与未来的谈话节目。
+一座持续生长的思想博物馆。自由轻松聊科技、人与未来。
 
-**[进入听众知识库，搜历年文稿、回听原音](https://www.x-lab.info/Tech-Human-Future/)**　·　**[探索乱弹星图](https://www.x-lab.info/Tech-Human-Future/stars.html)**　·　**[乱弹声纹 · 数据肖像](https://www.x-lab.info/Tech-Human-Future/soundprint.html)**
+**[进入思想博物馆](https://www.x-lab.info/Tech-Human-Future/)**　·　**[五周年特展《乱弹五年，回到未来》](https://www.x-lab.info/Tech-Human-Future/five.html)**　·　[搜全文与回听](https://www.x-lab.info/Tech-Human-Future/listen.html)
+
+[乱弹星图](https://www.x-lab.info/Tech-Human-Future/stars.html)　·　[乱弹声纹](https://www.x-lab.info/Tech-Human-Future/soundprint.html)　·　[乱弹书房](https://www.x-lab.info/Tech-Human-Future/library.html)　·　[乱弹金句馆](https://www.x-lab.info/Tech-Human-Future/quotes.html)　·　[乱弹人生地图](https://www.x-lab.info/Tech-Human-Future/map.html)　·　[乱弹实验室](https://www.x-lab.info/Tech-Human-Future/lab.html)
 
 [节目主页](https://wav.pub/p/pie)　·　[订阅 RSS](https://proxy.wavpub.com/pie.xml)　·　[听单](#跟着一个问题听)　·　[主题](#按兴趣找节目)　·　[历年节目单](#按年份找节目)
 

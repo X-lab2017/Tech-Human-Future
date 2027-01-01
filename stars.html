@@ -7,13 +7,18 @@
 <meta name="referrer" content="no-referrer">
 <title>乱弹星图 · 后互联网时代的乱弹</title>
 <meta name="description" content="沿着节目里的人、书、技术和问题漫游。看两件事能隔几步相遇，点亮星星，回到那一段原声。">
-<link rel="stylesheet" href="assets/stars.css?v=3">
+<link rel="stylesheet" href="assets/stars.css?v=5">
 <script defer src="assets/catalog.js"></script>
 <script defer src="assets/core.js"></script>
 <script defer src="assets/stars/index.js"></script>
 <script defer src="assets/star-index.js?v=3"></script>
 <script defer src="assets/cosmos.js?v=3"></script>
-<script defer src="assets/stars.js?v=4"></script>
+<script defer src="assets/book-notes.js"></script>
+<script defer src="assets/places.js"></script>
+<script defer src="assets/lines.js"></script>
+<script defer src="assets/exhibits.js"></script>
+<script defer src="assets/museum.js"></script>
+<script defer src="assets/stars.js?v=5"></script>
 </head>
 <body>
 <header>
@@ -30,7 +35,7 @@
     <a class="parent" href="index.html">后互联网时代的乱弹</a>
   </div>
   <button id="finder" aria-label="搜索星图" aria-haspopup="dialog"><i data-i="search"></i><span>搜词条、问题或期号</span><kbd>/</kbd></button>
-  <nav aria-label="星图工具"><button id="help" aria-label="读图指南"><i data-i="help"></i><span>读图指南</span></button><button id="share" aria-label="分享当前星图"><i data-i="share"></i><span>分享</span></button><a href="index.html" aria-label="返回首页"><i data-i="home"></i><span>首页</span></a></nav>
+  <nav aria-label="星图工具"><button id="help" aria-label="读图指南"><i data-i="help"></i><span>读图指南</span></button><button id="share" aria-label="分享当前星图"><i data-i="share"></i><span>分享</span></button><button data-museum aria-label="参观手册"><i data-i="grid"></i><span>参观手册</span></button></nav>
 </header>
 <main>
   <section id="space" aria-label="节目知识星图">
@@ -44,6 +49,7 @@
         <button data-mode="map" aria-pressed="true"><i data-i="map"></i>星图漫游</button>
         <button data-mode="trail"><i data-i="route"></i>跨期追问</button>
         <button data-mode="path"><i data-i="path"></i>星际寻路</button>
+        <button data-mode="tour"><i data-i="spark"></i>馆际导览</button>
       </div>
       <button id="random" title="随机探索" aria-label="随机探索"><i data-i="dice"></i><span>随便逛逛</span></button>
     </div>

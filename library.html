@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>乱弹书房 · 后互联网时代的乱弹</title>
+<meta name="theme-color" content="#182e27">
+<meta name="description" content="从《后互联网时代的乱弹》里抽一本书，回听一本书如何引出另一本，收藏自己的阅读线索。">
+<link rel="stylesheet" href="assets/library.css">
+<script defer src="assets/catalog.js"></script>
+<script defer src="assets/core.js"></script>
+<script defer src="assets/stars/index.js"></script>
+<script defer src="assets/star-index.js"></script>
+<script defer src="assets/book-notes.js"></script>
+<script defer src="assets/library.js"></script>
+<script defer src="assets/museum.js"></script>
+</head>
+<body id="top">
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="index.html" aria-label="回到思想博物馆首页">
+      <svg width="35" height="35" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+        <circle cx="20" cy="20" r="19"/><path d="M8 13v13q6-1 12 3 6-4 12-3V13M20 29V15q-4-4-9-4v12q4 0 9 4 5-4 9-4V11q-5 0-9 4"/>
+      </svg>
+      后互联网时代的乱弹
+    </a>
+    <nav><button data-museum>参观手册</button><a href="#routes">阅读路线</a><a href="#catalog">全馆检索</a><a href="#saved" class="bookmark"><span aria-hidden="true">❧</span> 我的书架 <b id="savedCount">0</b></a></nav>
+  </div>
+</header>
+<main>
+  <section class="room">
+    <div class="wrap desk">
+      <div class="intro">
+        <div class="folio">03　/　THE READING ROOM</div>
+        <h1>乱弹书房<span class="seal">藏<br>书</span></h1>
+        <p>抽一本书，听听当初为什么翻开它。</p>
+      </div>
+      <div class="bench">
+        <div id="spines" role="group" aria-label="从节目里抽一本书"><p role="status">正在整理书架…</p></div>
+        <div class="lantern" aria-hidden="true">
+          <svg viewBox="0 0 300 490" width="300" height="490" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="brass"><stop stop-color="#352619"/><stop offset=".22" stop-color="#93703c"/><stop offset=".38" stop-color="#f9d995"/><stop offset=".49" stop-color="#b38441"/><stop offset=".83" stop-color="#472f17"/><stop offset="1" stop-color="#a78048"/></linearGradient>
+              <linearGradient id="glaze" x2="0" y2="1"><stop stop-color="#194337"/><stop offset=".21" stop-color="#568760"/><stop offset=".34" stop-color="#33593a"/><stop offset=".76" stop-color="#13352c"/><stop offset="1" stop-color="#304832"/></linearGradient>
+              <linearGradient id="rim" x2="0" y2="1"><stop stop-color="#846537"/><stop offset=".26" stop-color="#f5cd86"/><stop offset=".4" stop-color="#a57330"/><stop offset=".92" stop-color="#493118"/><stop offset="1" stop-color="#251b0f"/></linearGradient>
+              <radialGradient id="light"><stop stop-color="#fffade"/><stop offset=".64" stop-color="#fff6b5"/><stop offset="1" stop-color="#dca657"/></radialGradient>
+              <radialGradient id="shine"><stop stop-color="#fff4bd" stop-opacity=".32"/><stop offset="1" stop-color="#ffee9c" stop-opacity="0"/></radialGradient>
+            </defs>
+            <ellipse cx="150" cy="486" rx="117" ry="6" fill="#130d05" opacity=".75"/>
+            <g fill="url(#brass)">
+              <path d="M142 221h16v179h-16zM136 203h28v22h-28z"/>
+              <path d="M135 380h30q-4 52 34 66h-98q38-14 34-66"/>
+              <path d="M92 444h116q5 16 30 22v9H62v-9q25-6 30-22"/>
+              <circle cx="150" cy="380" r="19"/><circle cx="150" cy="220" r="16"/>
+            </g>
+            <g fill="url(#rim)"><rect x="49" y="467" width="202" height="19" rx="8"/><rect x="82" y="444" width="136" height="8" rx="4"/><rect x="134" y="360" width="32" height="6" rx="3"/></g>
+            <path d="M17 95Q-1 222 150 216Q301 222 283 95" fill="none" stroke="#4e3720" stroke-width="10"/>
+            <path d="M17 95Q-1 222 150 216Q301 222 283 95" fill="none" stroke="#d9b26c" stroke-width="4"/>
+            <path d="M240 136v134" stroke="#f4d17f" stroke-width="2.5" stroke-dasharray="2 2"/><path d="M240 263q-13 23 0 25q13-2 0-25" fill="url(#brass)"/>
+            <path d="M25 143Q10 54 62 40Q150 27 238 40Q290 54 275 143Z" fill="url(#glaze)" stroke="#446047" stroke-width="2"/>
+            <path d="M49 68Q63 42 211 48" stroke="#fdffd1" stroke-width="4" fill="none" opacity=".3" stroke-linecap="round"/>
+            <path d="M17 139Q150 122 283 139L286 154Q150 177 14 154Z" fill="url(#rim)"/>
+            <ellipse cx="150" cy="150" rx="133" ry="13" fill="url(#light)"/>
+            <ellipse cx="150" cy="156" rx="198" ry="72" fill="url(#shine)"/>
+            <g fill="url(#brass)"><rect x="8" y="85" width="18" height="17" rx="4"/><rect x="274" y="85" width="18" height="17" rx="4"/></g>
+          </svg>
+        </div>
+      </div>
+    </div>
+    <div class="wood"></div>
+    <div class="rail wrap">
+      <div class="shelftag"><b id="shelfLabel">案头书架</b><span id="shelfCount"></span></div>
+      <button id="other" type="button">换一排 <span>↻</span></button><button id="lucky" type="button">偶遇一本书 <span>↗</span></button>
+    </div>
+  </section>
+
+  <div class="wrap" id="status" role="status">正在读入节目索引…</div>
+  <noscript>开启 JavaScript 后可以浏览书架。也可以直接<a href="listen.html?ep=20&amp;t=5726">回听第 20 期谈柏林</a>。</noscript>
+  <section class="wrap section" id="routes" hidden>
+    <div class="small">01　/　阅读路线</div>
+    <h2>从一本书，到另一本书</h2>
+    <div class="tabs" id="routeTabs" aria-label="选择阅读路线"></div>
+    <div id="routeBody"></div>
+  </section>
+
+  <section class="wrap section" id="catalog" hidden>
+    <div class="small">02　/　馆藏索引</div>
+    <h2 id="listHeading">翻查书目与线索</h2>
+    <p id="census"></p>
+    <div class="tools">
+      <label class="find"><svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="1.7" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><input id="q" type="search" placeholder="搜书名、导读或期号" aria-label="搜书名、导读或期号"></label>
+      <select id="year" aria-label="节目年份"></select>
+      <select id="order" aria-label="排序方式"><option value="desk">选书在前</option><option value="new">最近提及</option><option value="old">最早提及</option><option value="count">匹配期数</option></select>
+    </div>
+    <div id="filters" class="tabs" aria-label="选择书目范围"></div>
+    <div class="result"><p id="count" aria-live="polite"></p><button id="reset" type="button">清空筛选</button></div>
+    <div id="items"></div>
+    <button id="more" type="button" hidden>继续翻阅</button>
+    <details id="archive"><summary>2022 年的九份荐书单篇</summary><p>从早期的字幕目录另存的九篇文稿。各篇从头计时，未另计节目期数。书名按当时的目录记录。</p><div id="early"></div></details>
+    <details>
+      <summary>这些书从哪里来？</summary>
+      <p>「节目荐读」收录在所附片段、其上下文或下方早期荐书目录中有明确推荐的书。「文稿提及」经整理确认在谈话中指向书籍，包括系列作品和按口播记录的简称。每条编辑导读对应一个具体片段。书脊、封面由本站独立设计，未复刻出版物。</p>
+      <p>「待辨线索」来自乱弹星图的书籍线索词表，可能命中同名概念、角色、改编作品或转写错误。即使书名已核对，其他匹配段落也需逐段辨认。各词条单独计数，不合并别名或同一作品的不同线索，检索结果不能当作实际读过的书目数量。</p>
+      <p>年份按节目发布日期统计。编辑摘记与节目文字稿分别标注，字幕含机器转写，引用前请核对原音。「我的书架」只保存在这台设备的当前浏览器中。</p>
+    </details>
+  </section>
+</main>
+<footer><div class="wrap">
+  <h3>继续逛逛思想博物馆</h3>
+  <div class="next"><a href="index.html">博物馆首页</a><a href="five.html">五周年特展</a><a href="map.html">乱弹人生地图</a><a href="quotes.html">乱弹金句馆</a><a href="lab.html">乱弹实验室</a><a href="stars.html">乱弹星图</a><a href="soundprint.html">乱弹声纹</a><a href="#top">回到书房 ↑</a></div>
+</div></footer>
+<dialog id="reader" aria-labelledby="detailName">
+  <div class="dialogBar"><span>THF　/　乱弹书房</span><button id="close" type="button" aria-label="合上这本书">×</button></div>
+  <article id="detail"></article>
+  <div id="copyBox" hidden><label>复制书签链接<input readonly id="address"></label></div>
+  <div role="status" id="notice" hidden></div>
+</dialog>
+</body>
+</html>

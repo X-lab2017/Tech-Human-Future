@@ -12,7 +12,10 @@ const pick=(a,avoid)=>{const b=a.filter(v=>v!==avoid);return b.length?b[Math.flo
 const query=new URLSearchParams(location.search);
 const sound=(s,t=0)=>'listen.html?ep='+encodeURIComponent(s.e.n)+'&t='+t;
 const play=(s,t=0,msg='读稿回听')=>'<a class="play" href="'+esc(sound(s,t))+'">▷　'+msg+'　'+clock(t)+'</a>';
-const atlas=w=>'<a class="inlineLink" href="stars.html#term='+encodeURIComponent(w.name)+'">在星图中看「'+esc(w.label)+'」↗</a>';
+const atlas=w=>'<a class="inlineLink" href="lab.html#04&amp;word='+encodeURIComponent(w.name)+'">按季度看趋势 ↗</a>'+
+  (w.group===11?'<a class="inlineLink" href="map.html?place='+encodeURIComponent(w.label)+'">去人生地图 ↗</a>':'')+
+  (w.group===9||w.name==='柏林'?'<a class="inlineLink" href="library.html#book='+encodeURIComponent(w.name)+'">去书房 ↗</a>':'')+
+  '<a class="inlineLink" href="stars.html#term='+encodeURIComponent(w.name)+'">在星图中看「'+esc(w.label)+'」↗</a>';
 const text=(x,y,val,size=13,fill=gray,anchor='middle')=>'<text x="'+x+'" y="'+y+'" fill="'+fill+'" font-size="'+size+'" text-anchor="'+anchor+'">'+esc(val)+'</text>';
 const line=(x,y,u,v,stroke,width=1)=>'<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" stroke="'+stroke+'" stroke-width="'+width+'"/>';
 const circle=(x,y,r,fill)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'"/>';
@@ -460,6 +463,7 @@ function souvenir(){
     },'image/png');
     else show(cvs.toDataURL('image/png'));
     $('ticketPlay').href=$('ticketLink').href=sound(s,s.t||0);
+    $('ticketSky').href='stars.html#ep='+encodeURIComponent(s.e.n);
     $('ticketPlay').textContent='读稿回听　↗';
   }
   options.onchange=()=>update(P.byEp.get(options.value));

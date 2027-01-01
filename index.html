@@ -3,40 +3,70 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<title>后互联网时代的乱弹 · 听众知识库</title>
-<meta name="description" content="自由轻松聊科技、人与未来。按问题串听历年节目，读文字稿，搜一句话，回到原音。">
-<link rel="stylesheet" href="assets/home.css?v=print1">
-<script src="assets/catalog.js" defer></script><script src="assets/core.js" defer></script><script src="assets/home.js?v=print1" defer></script>
+<title>后互联网时代的乱弹 · 一座持续生长的思想博物馆</title>
+<meta name="description" content="六个常设展馆与五周年特展。从一本书、一句话、一座城市出发，回到《后互联网时代的乱弹》的每一期谈话。">
+<link rel="stylesheet" href="assets/home.css?v=m1">
+<script src="assets/catalog.js" defer></script><script src="assets/core.js" defer></script><script src="assets/home.js?v=m1" defer></script>
 <script src="assets/cosmos.js" defer></script>
+<link rel="preload" href="assets/museum.webp" as="image">
+<script defer src="assets/museum.js"></script>
 </head>
 <body>
 <header><nav class="bound">
 <a class="logo" href="index.html"><i class="sound" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></i> 后互联网时代的乱弹</a>
-<div class="links"><a href="#guides">主题听单</a><a class="skyLink" href="stars.html">乱弹星图</a><a href="soundprint.html" class="soundLink">乱弹声纹</a><a href="#archive">历年节目</a><a href="https://wav.pub/p/pie" target="_blank" rel="noopener">订阅节目</a></div>
+<div class="links"><a href="#halls">常设展馆</a><a href="five.html">五周年特展</a><a href="#guides">主题听单</a><a href="#archive">历年节目</a><button data-museum>参观手册 <span>↗</span></button></div>
 </nav></header>
 <main>
- <section class="lead bound">
-  <div class="start">
-   <div class="caption">TECH · HUMAN · FUTURE <span>听众知识库</span></div>
-   <h1>自由轻松聊科技、<br>人与未来<span>。</span></h1>
-   <p id="range"></p>
+ <section class="atrium bound">
+   <div class="welcome">
+   <div class="folio"><i></i> TECH · HUMAN · FUTURE <em>EST. 2022</em></div>
+   <h1>一座持续生长的<br>思想博物馆<span>。</span></h1>
+   <p>这里收藏着我们对这个世界的好奇。<br>从第一场谈话开始，每周添一些新的收藏。</p>
+   <div class="enter"><a href="#halls">随处走走　↓</a><a href="five.html">五周年特展　↗</a></div>
+   </div>
+   <figure class="diorama">
+    <img src="assets/museum.webp" alt="一座想象中的博物馆，藏着天文台、唱片、书架和地球仪" width="1672" height="941" fetchpriority="high">
+    <a style="--x:56%;--y:19%" href="stars.html" aria-label="进入乱弹星图"><b>01</b><small>乱弹星图</small></a>
+    <a style="--x:78%;--y:46%" href="soundprint.html" aria-label="进入乱弹声纹"><b>02</b><small>乱弹声纹</small></a>
+    <a style="--x:19%;--y:57%" href="library.html" aria-label="进入乱弹书房"><b>03</b><small>乱弹书房</small></a>
+    <a style="--x:43%;--y:55%" href="quotes.html" aria-label="进入乱弹金句馆"><b>04</b><small>乱弹金句馆</small></a>
+    <a style="--x:75%;--y:70%" href="map.html" aria-label="进入乱弹人生地图"><b>05</b><small>乱弹人生地图</small></a>
+    <a style="--x:25%;--y:30%" href="lab.html" aria-label="进入乱弹实验室"><b>06</b><small>乱弹实验室</small></a>
+    <figcaption>点选建筑上的馆号入馆</figcaption>
+   </figure>
+ </section>
+ <section class="finder bound" aria-label="听众知识库">
+   <div><h2>搜一搜，听一听</h2><p id="range"></p></div>
    <form id="lookup" role="search"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 6 6"/></svg><input name="q" id="query" aria-label="搜索所有文字稿" placeholder="输入一句话、一个名字或期号" type="search" required><button>搜全文</button></form>
    <div class="try">试试 <button>开源</button><button>程序员</button><button>高考</button><button>DeepSeek</button></div>
+
+ </section>
+ <section class="bound rooms" id="halls">
+  <div class="section-title"><h2>常设展馆</h2><span id="passport">六条路径，通往同一场谈话</span></div>
+  <div class="gateways">
+   <a class="starGate" href="stars.html">
+    <canvas id="starCover" aria-hidden="true"></canvas>
+    <div><small>01　/　ATLAS</small><h2>乱弹星图</h2><p>两个念头，相隔几步？</p></div><span>探索星图　↗</span>
+   </a>
+   <a class="starGate printGate" href="soundprint.html">
+    <svg id="printCover" viewBox="0 0 260 260" aria-hidden="true"></svg>
+    <div><small>02　/　SOUNDPRINT</small><h2>乱弹声纹</h2><p>把每一期刻进同一张唱片。</p></div><span>翻开图册　↗</span>
+   </a>
+   <a class="starGate wood" href="library.html"><div class="spines" aria-hidden="true"><i>怎样解题</i><i>柏林</i><i>合作的进化</i><i>大教堂与集市</i></div><div><small>03　/　LIBRARY</small><h2>乱弹书房</h2><p>一本书，带来下一本书。</p></div><span>逛逛书架　↗</span></a>
+   <a class="starGate type" href="quotes.html"><i aria-hidden="true">“</i><div><small>04　/　WORDS</small><h2>乱弹金句馆</h2><p>听一句话怎样从闲谈里冒出来。</p></div><span>摘一张卡　↗</span></a>
+   <a class="starGate land" href="map.html"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="93"/><ellipse cx="100" cy="100" rx="41" ry="93"/><ellipse cx="100" cy="100" rx="77" ry="93"/><path d="M7 100H193 M100 7V193 M16 61Q100 84 184 61 M16 139Q100 116 184 139 M43 27Q100 45 157 27 M43 173Q100 155 157 173"/><path stroke-dasharray="4 3" stroke-width="2" stroke="#b54824" d="M14 122Q83 -18 160 100T14 122"/><circle fill="#b54824" cx="160" cy="100" r="5"/></svg><div><small>05　/　JOURNEY</small><h2>乱弹人生地图</h2><p>在远方，遇见旧日的故事。</p></div><span>转动地球　↗</span></a>
+   <a class="starGate lab" href="lab.html"><svg id="labline" viewBox="0 0 230 230" aria-hidden="true"></svg><div><small>06　/　LAB</small><h2>乱弹实验室</h2><p>谈话里的知识是怎样生长的？</p></div><span>做一次实验　↗</span></a>
   </div>
+ </section>
+ <section class="bound now">
+  <a class="feature" href="five.html">
+   <small>五周年特展　 /　 2022 — 2027</small>
+   <h2>乱弹五年，回到未来</h2>
+   <p>让过去的我们，采访今天的我们。</p>
+   <strong>听五个问题，留下你的回答　↗</strong>
+  </a>
   <article id="latest"></article>
  </section>
- <div class="bound gateways">
-  <a class="starGate" href="stars.html">
-    <canvas id="starCover" aria-hidden="true"></canvas>
-    <div><h2>乱弹星图</h2><p>沿着一个词，听见另一场讨论。</p></div>
-    <span>探索星图 <svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span>
-  </a>
-  <a class="starGate printGate" href="soundprint.html">
-    <svg id="printCover" viewBox="0 0 260 260" aria-hidden="true"></svg>
-    <div><h2>乱弹声纹</h2><p>拨动唱片，看见节目里的数据。</p></div>
-    <span>翻开图册 <svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span>
-  </a>
- </div>
  <section class="bound guides" id="guides"><div class="section-title"><h2>跟着一个问题听</h2><span>跨期听单</span></div><div id="routes"></div></section>
  <section class="bound archive" id="archive"><div class="section-title"><h2>历年节目</h2><select id="year" aria-label="年份"><option value="">全部年份</option></select></div>
   <div id="filters" role="group" aria-label="选择主题"></div>
@@ -46,7 +76,7 @@
 </main>
 <footer><div class="bound">
  <b>后互联网时代的乱弹</b><p>听单与话题是整理者的导读。文字含机器转写，引用前请核对原音。</p>
- <div><a href="https://proxy.wavpub.com/pie.xml">RSS</a><a href="https://github.com/X-lab2017/Tech-Human-Future">GitHub</a><a href="https://github.com/X-lab2017/Tech-Human-Future/tree/main/books">早期荐书</a><a href="https://github.com/X-lab2017/Tech-Human-Future/issues/new?template=correction.md">字幕纠错</a></div>
+ <div><a href="https://wav.pub/p/pie">订阅节目</a><a href="https://proxy.wavpub.com/pie.xml">RSS</a><a href="https://github.com/X-lab2017/Tech-Human-Future">GitHub</a><a href="https://github.com/X-lab2017/Tech-Human-Future/tree/main/books">早期荐书</a><a href="https://github.com/X-lab2017/Tech-Human-Future/issues/new?template=correction.md">字幕纠错</a></div>
 </div></footer>
 <dialog id="playlist" aria-labelledby="which"><div class="modal"><button class="close" aria-label="关闭听单">×</button><div id="inside"></div></div></dialog>
 <noscript>请启用 JavaScript，或在 <a href="https://github.com/X-lab2017/Tech-Human-Future">GitHub 节目单</a>直接读文字稿。</noscript>

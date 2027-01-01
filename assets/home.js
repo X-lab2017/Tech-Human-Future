@@ -65,3 +65,4 @@ if($('printCover')){
    return '<path transform="rotate('+(i*360/D.length)+' 130 130)" d="M130 78V'+(78-67*e.d/max)+'" style="stroke:'+c+';stroke-width:1.2"/>';
  }).join('')+'<circle cx="130" cy="130" r="48" style="fill:#143637;stroke:none"/><circle cx="130" cy="130" r="31" style="stroke:#5e8a79;stroke-width:1"/><circle cx="130" cy="130" r="7" style="fill:#ed653e;stroke:none"/>';
 }
+$('labline').innerHTML=Array.from({length:26},(_,i)=>'<ellipse cx="115" cy="115" rx="106" ry="43" transform="rotate('+(i*7)+' 115 115)"/>').join('');

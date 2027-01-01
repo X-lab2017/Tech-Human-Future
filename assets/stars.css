@@ -298,3 +298,21 @@ dialog::backdrop {background:#020917ad;backdrop-filter:blur(8px)}
   #space[data-mode="wide"] .star {padding:2px 3px;font-size:11.5px;transform:translate(-50%,8px);max-width:26vw;white-space:normal}
   #space[data-mode="wide"] .star.long {font-size:10.5px}
 }
+/* A year compares distinct episodes. Museum shortcuts use the selected term or episode. */
+.annual{display:flex;gap:5px;margin:16px 0 8px}
+.annual button{flex:1;display:flex;flex-direction:column;justify-content:end;align-items:center;font:11px var(--mono);color:var(--sub);gap:4px;padding:3px 0}
+.annual button i{display:block;width:90%;max-width:54px;border-radius:3px 3px 0 0;background:linear-gradient(#6fc2bc,#34646e)}
+.annual button b{font:500 11px sans-serif}
+.annual button[aria-pressed=true],.annual button:hover{color:var(--gold)}
+.annual button[aria-pressed=true] i,.annual button:hover i{background:var(--gold)}
+.gates{display:flex;gap:7px;flex-wrap:wrap;margin:13px 0 4px}
+.gates :is(a,button){display:inline-flex;align-items:center;gap:4px;color:#b6e5e3;font-size:12.5px;line-height:1.5;padding:6px 9px;border-radius:7px;border:1px solid #7acec533;background:#69e0c808;overflow-wrap:anywhere}
+.gates [data-tour],#modes [data-mode=tour]:not([aria-pressed=true]){color:var(--gold)}
+.gates svg{width:13px;height:13px}
+.gates :is(a,button):hover{color:#fff;border-color:var(--aqua)}
+.gate{display:flex;align-items:center;justify-content:space-between;gap:4px;line-height:1.55;margin-top:15px;padding:10px 12px;background:var(--gold);border-radius:7px;color:#27180d;font-weight:600;font-size:14px}
+.gate:hover{color:#392111;background:#ffe2a5}
+@media(max-width:1290px){#modes button{padding-inline:10px;gap:5px}}
+@media(min-width:841px) and (max-width:1130px),(max-width:710px){#modes svg{display:none}}
+@media(min-width:841px) and (max-width:960px){nav{gap:13px}nav span{display:none}}
+@media(max-width:620px){#modes button{padding-inline:2px}.gates{margin-top:9px}.annual{margin-top:10px}}

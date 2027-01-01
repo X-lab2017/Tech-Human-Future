@@ -112,6 +112,68 @@
     toggle.onclick=()=>{expanded=!expanded;fill();};
     fill();
   }
+  // Editorial routes are drawn separately. They never modify the co-occurrence graph.
+  const exhibits=PIE.exhibits;
+  let tour;
+  function hallLinks(){
+    const ep=focus.e?.n,term=focus.name,tag=focus.label,key=encodeURIComponent(term),links=[];
+    const push=(url,label)=>links.push('<a href="'+escape(url)+'">'+escape(label)+icon('up')+'</a>');
+    let bars='';
+    if(!ep){
+      const rows=from?focus.edges.get(from).rows:focus.hits;
+      const values=sky.years.map(y=>new Set(rows.filter(h=>h.year===y).map(h=>h.e)).size);
+      const max=Math.max(...values,1);
+      bars='<div class="annual" aria-label="按年筛选">'+sky.years.map((y,i)=>
+        '<button data-year="'+(focusYear===y?'':y)+'" aria-pressed="'+(focusYear===y)+'" '+(!values[i]?'disabled':'')+
+        ' title="'+y+' 年'+(from?'同段':'')+'提及 '+values[i]+' 期"><b>'+values[i]+' 期</b><i style="height:'+(values[i]?Math.round(4+18*values[i]/max):2)+'px"></i>'+y+'</button>').join('')+'</div>';
+    }
+    const works=PIE.reading.notes.find(([name,n])=>ep?String(n)===ep:name===tag);
+    const place=ep&&PIE.journey.stories.find(([,n])=>n===ep);
+    const quote=PIE.lines.find(q=>ep?q[1]===ep:q[6]===term);
+    if(works||(!ep&&focus.group===9))push('library.html#book='+encodeURIComponent(works?.[0]||term),'书房 · '+(ep?works[0]:'翻开这本书'));
+    if(place){
+      const sec=place[2].split(':').reduce((s,v)=>60*s+(+v),0);
+      push('map.html?'+query({place:place[0],ep,t:sec}),'地图 · '+place[0]);
+    }else if(!ep&&focus.group===11)push('map.html?place='+encodeURIComponent(tag),'地图 · 听这座城');
+    if(quote)push('quotes.html#'+quote[0],'金句馆 · '+PIE.label(PIE.byId.get(quote[1])));
+    if(ep){
+      push('soundprint.html?ep='+ep+'#ticket','声纹 · 取票根');
+      push('lab.html#05&ep='+ep,'实验室 · 本期新词');
+    }else{
+      push('soundprint.html?'+(from?query({a:term,b:from.name})+'#pairs':'word='+key+'#titles'),from?'声纹 · 两词相遇':'声纹 · 标题之外');
+      push('lab.html#04&word='+key,'实验室 · 按季追踪');
+    }
+    const route=exhibits.find(r=>ep?r.stops.some(([n])=>n===ep):r.tag===term||(term==='开源'&&r.id==='network'));
+    if(route){
+      const at=ep?route.stops.findIndex(([n])=>n===ep)+1:1;
+      links.push('<button data-tour="'+route.id+'" data-stop="'+at+'">'+icon('spark')+'五周年 · '+escape(route.name)+'</button>');
+    }
+    return bars+'<div class="gates">'+links.join('')+'</div>';
+  }
+  function listTours(){
+    openDialog('馆际导览','<p class="about">五周年特展 · 从一段话出发，穿行于六馆。每条线都是编辑选出的回听顺序。</p><div class="allTrails">'+
+      exhibits.map((r,i)=>'<button data-tour="'+r.id+'"><small>'+pad(i+1)+'　'+escape(r.name)+'　·　'+r.stops.length+' 站</small><strong>'+escape(r.title)+'</strong></button>').join('')+'</div>');
+  }
+  function showTour(){
+    const r=tour,[id,t,label,note,dest,txt]=r.stops[step],ep=PIE.byId.get(id);
+    const rooms={'library':'书房','map':'人生地图','lab':'实验室','quotes':'金句馆','soundprint':'声纹','stars':'星图'};
+    const room=url=>rooms[url.split('.')[0]];
+    const items=r.stops.map(([n,s,caption,,url],i)=>({
+      label:caption,sub:room(url)+' · '+PIE.label(PIE.byId.get(n)),hint:PIE.byId.get(n).title+' · '+clock(s),
+      color:i===step?Cosmos.warm:Cosmos.aqua,click:()=>go({tour:r.id,step:i+1})}));
+    Cosmos.set({kind:'trail',items,current:step});
+    html('subbar','<button data-tours>'+icon('grid')+'五条路线</button><button data-tours class="track">'+escape(r.name)+icon('right')+'</button>');
+    html('context','<span class="lineKey gold"></span>编辑选编的参观顺序');
+    progression(items.length,step,'展品');
+    html('detail','<div class="headbox"><div class="eyebrow">'+icon('spark')+'五周年特展　/　馆际导览</div><h2 class="question">'+escape(r.title)+'</h2><p class="desc">'+escape(r.lead)+'</p></div>'+
+      '<div class="activeStory"><div class="eyebrow">'+pad(step+1)+'　'+escape(label)+'<span>'+ep.date+'</span></div>'+
+      '<h3>'+PIE.label(ep)+' · '+escape(ep.title)+'</h3><p>'+escape(note)+'</p>'+
+      '<a class="gate" href="'+escape(dest)+'">'+escape(room(dest))+'　/　'+escape(txt)+icon('up')+'</a>'+listen(id,t)+'</div>'+
+      '<div class="subsection"><h3>沿途展品</h3>'+r.stops.map(([n,s,caption,,url],i)=>
+        '<button class="trackItem" data-step="'+i+'" aria-pressed="'+(i===step)+'">'+pad(i+1)+'<b>'+escape(caption)+'</b><span>'+room(url)+'</span>'+icon('right')+'</button>').join('')+'</div>'+
+      '<div class="fruit"><div class="eyebrow">留给你的一问</div><h3>'+escape(r.prompt)+'</h3><a class="gate" href="five.html#'+r.id+'&amp;step='+(step+1)+'">回到特展，写给未来'+icon('up')+'</a></div>'+
+      '<div class="subsection"><h3>继续探索</h3><div class="gates"><button data-episode="'+id+'">本期星图</button><button data-tours>切换路线</button></div></div>'+disclaimer());
+  }
   function showMap(){
     const ep=focus.kind==='episode';
     const hits=focus.hits.filter(h=>!focusYear||h.year===focusYear);
@@ -146,7 +208,7 @@
     const pair=from?'<div class="pairNote">'+title(from)+' '+icon('path')+' '+title(focus)+'<small>'+shared.count+' 期同段提及</small></div>':'';
     const clear=from||focusYear?'<button data-clear>查看全部</button>':'';
     const tags=ep?chips(neighbors.slice(0,7).map(s=>s.w)):'';
-    html('detail','<div class="headbox">'+episodeTop+stat+tags+promo+pair+'</div>'+
+    html('detail','<div class="headbox">'+episodeTop+stat+tags+promo+pair+hallLinks()+'</div>'+
       '<div class="listTitle"><h3>'+(ep?'本期相关线索':from?'共同出现的段落':'回到节目')+'</h3>'+clear+
       '<button id="sort" data-sort>最新在前 '+icon('switch')+'</button></div>'+
       '<div id="results"></div><button id="more" data-more>展开更多段落</button>'+disclaimer());
@@ -287,12 +349,13 @@
     from=lookup(state.from);
     focusYear=focus.kind==='term' && sky.years.includes(state.year)?state.year:'';
     trail=clampStep(state.trail,book.length)+1;
-    step=clampStep(state.step,book[trail-1].stops.length);
-    mode=state.trail?'trail':a?.hits.length && b?.hits.length && a!==b?'path':state.view==='all'?'wide':'map';
+    tour=exhibits.find(r=>r.id===state.tour);
+    step=clampStep(state.step,(tour||book[trail-1]).stops.length);
+    mode=tour?'tour':state.trail?'trail':a?.hits.length && b?.hits.length && a!==b?'path':state.view==='all'?'wide':'map';
     const space=$('space');space.dataset.mode=mode;
     document.querySelectorAll('#modes button').forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.mode===(mode==='wide'?'map':mode))));
-    if(mode==='map')showMap();else if(mode==='wide')showWide();else if(mode==='trail')showTrail();else showPath(a,b);
-    const name=mode==='wide'?(sky.groups.find((_,i)=>String(i)===state.group)||'星图全景'):mode==='map'?focus.label:mode==='trail'?book[trail-1].title:a.label+' → '+b.label;
+    if(mode==='map')showMap();else if(mode==='wide')showWide();else if(mode==='trail')showTrail();else if(tour)showTour();else showPath(a,b);
+    const name=tour?tour.title:mode==='wide'?(sky.groups.find((_,i)=>String(i)===state.group)||'星图全景'):mode==='map'?focus.label:mode==='trail'?book[trail-1].title:a.label+' → '+b.label;
     document.title=name+' · 乱弹星图 · 后互联网时代的乱弹';
     $('announce').textContent=name+'。'+(mode==='map'||mode==='wide'?'已切换星图。':'第 '+(step+1)+' 步。');
     $('detail').scrollTop=0;
@@ -379,10 +442,12 @@
       '<p>拖动平移，滚轮或双指缩放，准星按钮复位。用 Tab 选择星点，方向键移动，按 / 搜索。点击中央星点可转到详情。</p><h3>'+icon('spark')+'星图全景</h3><p>每片星群是一类词条，提及期数越多，星点越亮。星群间的连线来自跨类词对的同段共现。星点的位置、星云和底色仅用于排布和装饰。</p>'+
       '<h3>'+icon('route')+'跨期追问</h3><p>编辑导读按时间串起多期节目，有明确回顾，也有整理者提出的联系。选择片段即可跳回当时的文稿和原音。</p>'+
       '<h3>'+icon('path')+'星际寻路</h3><p>点起点和终点，沿节目里同段提过的词找一条最短路径。步数相同时优先选较具体、共同提到的期数较多的连接。部分泛词不作中转。词语相遇并不说明两者存在因果关系。</p>'+
+      '<h3>'+icon('spark')+'馆际导览</h3><p>五条特展路线按编辑选出的顺序连接展品。点击展品，可在对应展馆继续。参观手册能带你回到刚才的星图。词条下的柱子按年统计提及期数，选中一对词时只统计同段提及。</p>'+
       '<h3>资料与校订</h3><p>涵盖 '+sky.shows.length+' 期节目。词条由词表匹配，可能有同名、漏识和转写误差。书籍可能涉及改编作品，计数按文字稿段落去重。请在引用前核对原音。</p>'+
       '<a href="'+PIE.repo+'/issues/new?template=correction.md" target="_blank" rel="noopener">向节目组反馈字幕问题 '+icon('up')+'</a></div>');
   }
   function surprise(){
+    if(tour){go({tour:pick(exhibits.filter(v=>v!==tour)).id});return;}
     if(mode==='trail'){openTrail(pick(book.map((r,i)=>i+1).filter(i=>i!==trail)));return;}
     if(mode==='path'){openPath(...pick(puzzles.filter(([s,t])=>s!==state.a||t!==state.b)));return;}
     const options=sky.active.filter(w=>w!==focus && w.edges.size>=4 && w.eps.size>=2 && !sky.excluded.has(w.name)
@@ -398,6 +463,7 @@
     }
   }
   function chooseStep(i){
+    if(tour){go({tour:tour.id,step:i+1});return;}
     if(mode==='trail')openTrail(trail,clampStep(i+1,book[trail-1].stops.length));
     else openPath(state.a,state.b,clampStep(i+1,chain.length-1));
   }
@@ -405,7 +471,8 @@
     const b=e.target.closest('button');if(!b||!ready)return;
     const d=b.dataset;
     if('mode'in d){
-      if(d.mode==='trail')listTrails();
+      if(d.mode==='tour')listTours();
+      else if(d.mode==='trail')listTrails();
       else if(d.mode==='path')openPath(...puzzles[0]);
       else walk(data.get(defaultTerm));
     }else if('view'in d)Cosmos.view(d.view);
@@ -434,6 +501,8 @@
     else if('sort'in d)resetResults(d.ascending!=='true');
     else if('random'in d||b.id==='random')surprise();
     else if('help'in d||b.id==='help')help();
+    else if('tours'in d)listTours();
+    else if('tour'in d)go({tour:d.tour,step:d.stop||1});
     else if('trails'in d)listTrails();
     else if('near'in d)showList('near');
     else if('find'in d||b.id==='finder')showList(d.find);
