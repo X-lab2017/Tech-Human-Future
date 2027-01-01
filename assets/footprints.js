@@ -4,7 +4,7 @@
 const day=86400000,iso=ms=>new Date(ms).toISOString().slice(0,10);
 const weekday=date=>(new Date(date+'T00:00:00Z').getUTCDay()+6)%7;
 const provinces=Object.fromEntries('11北京 12天津 13河北 14山西 15内蒙古 21辽宁 22吉林 23黑龙江 31上海 32江苏 33浙江 34安徽 35福建 36江西 37山东 41河南 42湖北 43湖南 44广东 45广西 46海南 50重庆 51四川 52贵州 53云南 54西藏 61陕西 62甘肃 63青海 64宁夏 65新疆'.split(' ').map(v=>['CN-'+v.slice(0,2),v.slice(2)]));
-const halls={home:'节目首页',listen:'读稿与回听',stars:'乱弹星图',soundprint:'乱弹声纹',quotes:'乱弹金句馆',map:'乱弹人生地图',lab:'乱弹实验室',library:'乱弹书房',community:'听友共建',five:'五周年特展',stats:'来访足迹'};
+const halls={home:'节目首页',listen:'收听节目',stars:'乱弹星图',soundprint:'乱弹声纹',quotes:'乱弹金句馆',map:'乱弹人生地图',lab:'乱弹实验室',library:'乱弹书房',community:'听友共建',five:'五周年特展',stats:'来访足迹'};
 const sources={direct:'直接或未知',internal:'站内链接',other:'其他网站',wechat:'微信',xiaoyuzhou:'小宇宙',bilibili:'哔哩哔哩',github:'GitHub',search:'搜索引擎',podcast:'其他播客平台',social:'其他社交平台'};
 const labels={countries:'国家和地区',halls:'页面',sources:'来源',provinces:'大陆省级分布'};
 const names={CN:'中国大陆',HK:'中国香港',MO:'中国澳门',TW:'中国台湾'};

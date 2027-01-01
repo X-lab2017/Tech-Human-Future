@@ -77,6 +77,8 @@ async function run(){
   }
   assert.equal(ui.more.hidden,true);
   assert.deepEqual(cards(),all);
+  assert.deepEqual(Array.from(ui.cards.innerHTML.matchAll(/href="(listen\.html[^"]+)"/g),m=>m[1]),
+    sorted.map(([,n,t])=>'listen.html?ep='+n+'&t='+t));
   assert.deepEqual(Array.from(ui.cards.innerHTML.matchAll(/data-quote="(\d+)"/g),m=>rows[+m[1]][0]),all);
   year('2026');filter('教育');search('  兴趣 ');
   assert.deepEqual(cards(),sorted.filter(q=>date(q).startsWith('2026')&&q[3]==='教育'&&

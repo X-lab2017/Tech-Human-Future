@@ -19,10 +19,7 @@ global.window=global;
 global.location={hash:'#letter'};
 global.addEventListener=(k,v)=>events[k]=v;
 global.Option=class{constructor(text,value){this.text=text;this.value=value}};
-global.document={getElementById:el,createElement:()=>({}),head:{appendChild(s){
- assert.match(s.src,/^assets\/text\/\d{4}-\d{2}\.js$/);
- require(path.join(root,s.src));s.onload();
-}}};
+global.document={getElementById:el};
 global.Date=class extends Date{constructor(...args){super(...(args.length?args:['2026-12-31T17:20:00Z']))}};
 global.THFPost={literal:text=>'    '+text.replaceAll('\n','\n    '),preview:data=>previews.push(data)};
 for(const file of ['catalog','core','exhibits','five'])require(path.join(root,'assets',file+'.js'));
@@ -45,6 +42,10 @@ assert.equal(previews.length,0);
 for(const [i,tour] of PIE.exhibits.entries()){
  for(const [j,[n,t]] of tour.stops.entries()){
   route(tour,j);
+  const card=el('fragment').innerHTML;
+  assert.doesNotMatch(card,/blockquote|文字稿|读稿|字幕/);
+  const start=card.indexOf('href="listen.html?ep='+n+'&t=0"');
+  assert.ok(start>=0 && card.indexOf('href="listen.html?ep='+n+'&t='+t+'"')>start);
   assert.equal(field.value,answer(i));
   assert.equal(el('letterClip').href,'listen.html?ep='+n+'&t='+t);
   preview();

@@ -7,6 +7,8 @@ global.window=global;
 global.document={createElement:()=>({}),head:{append:script,appendChild:script}};
 for(const name of ['catalog','core','stars/index','star-index','places','coasts','sound-art'])load('assets/'+name+'.js');
 
+require('./archive.js');
+
 // Decode the same hundredth-degree deltas as the globe and catch incomplete rings.
 function checkCoasts(){
   assert.ok(PIE.land.length>0);

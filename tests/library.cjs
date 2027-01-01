@@ -1,4 +1,4 @@
-/* Run with node tests/library.cjs. Read the same local data as the book cards. */
+/* Run with node tests/library.cjs. Source checks run only here, never in the reading room. */
 'use strict';
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -14,16 +14,22 @@ const aliases = new Map([
   ['技术大全','技术大权'],['造局者','造举者'],['大棋局','大旗局'],['岩田先生','盐田先生']
 ]);
 const normalize = v=>v.normalize('NFKC').toLowerCase().replace(/[\p{P}\s]/gu,'');
+for (const file of ['library.html','assets/library.js','assets/book-notes.js']){
+  assert.doesNotMatch(fs.readFileSync(path.join(root,file),'utf8'),/PIE\.load\(|assets\/text\/|books\/|文字稿|读稿/);
+}
+const sourceRows = {};
+PIE.register = data => Object.assign(sourceRows,data);
 const byEp = new Map();
 function passage(n,t){
   const ep = PIE.byId.get(String(n));
   assert.ok(ep && Number.isInteger(t) && t>=0 && t<ep.d, n+' @ '+t+' 超出节目时长');
   if(!byEp.has(ep)){
-    if(!ep.v)require('../assets/text/'+ep.date.slice(0,7)+'.js');
+    if(!sourceRows[ep.n])require('../assets/text/'+ep.date.slice(0,7)+'.js');
+    const [v,par]=sourceRows[ep.n];
     const paragraphs = new Map();
-    ep.par.forEach((i,j)=>{
-      const second = Math.floor(ep.v[i][0]/1000);
-      const value = ep.v.slice(i,ep.par[j+1]).map(row=>row[2]).join('');
+    par.forEach((i,j)=>{
+      const second = Math.floor(v[i][0]/1000);
+      const value = v.slice(i,par[j+1]).map(row=>row[2]).join('');
       if(!paragraphs.has(second))paragraphs.set(second, value);
     });
     byEp.set(ep,paragraphs);

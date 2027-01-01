@@ -4,21 +4,22 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <title>后互联网时代的乱弹 · 一座持续生长的思想博物馆</title>
-<meta name="description" content="收听最新节目，按目录分段回听，查看节目资料、听友回声和文字稿，再走进六个常设展馆与五周年特展。从一本书、一句话、一座城市出发，回到《后互联网时代的乱弹》的每一期谈话。">
-<link rel="stylesheet" href="assets/guide.css?v=release1">
-<link rel="stylesheet" href="assets/home.css?v=release1">
-<script src="assets/catalog.js" defer></script><script src="assets/core.js" defer></script><script src="assets/lines.js?v=3" defer></script>
-<script src="assets/progress.js?v=r1" defer></script><script src="assets/book-notes.js" defer></script>
-<script src="assets/programmes.js?v=2" defer></script>
-<script src="assets/shownotes.js?v=1" defer></script>
-<script src="assets/platforms.js?v=1" defer></script>
-<script src="assets/conversations.js?v=1" defer></script>
-<script src="assets/guide.js?v=release1" defer></script>
-<script src="assets/home.js?v=release1" defer></script><script src="assets/latest-wave.js" defer></script>
-<script src="assets/onair.js?v=release1" defer></script>
+<meta name="description" content="听我们仨聊科技、人与未来。从最新一期听起，也可以带着一个问题，走进这座持续生长的思想博物馆。">
+<link rel="stylesheet" href="assets/guide.css?v=sound1">
+<link rel="stylesheet" href="assets/home.css?v=sound1">
+<script src="assets/catalog.js?v=sound1" defer></script><script src="assets/core.js?v=sound1" defer></script><script src="assets/lines.js?v=sound1" defer></script>
+<script src="assets/progress.js?v=sound1" defer></script><script src="assets/book-notes.js?v=sound1" defer></script>
+<script src="assets/programmes.js?v=sound1" defer></script>
+<script src="assets/shownotes.js?v=sound1" defer></script>
+<script src="assets/platforms.js?v=sound1" defer></script>
+<script src="assets/conversations.js?v=sound1" defer></script>
+<script src="assets/guide.js?v=sound1" defer></script>
+<script src="assets/stars/index.js?v=sound1" defer></script>
+<script src="assets/home.js?v=sound1" defer></script><script src="assets/latest-wave.js?v=sound1" defer></script>
+<script src="assets/onair.js?v=sound1" defer></script>
 <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
-<script defer src="assets/museum.js?v=release1"></script>
-<script defer src="assets/visits.js"></script></head>
+<script defer src="assets/museum.js?v=sound1"></script>
+<script defer src="assets/visits.js?v=sound1"></script></head>
 
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -66,18 +67,17 @@
    <h1 id="epTitle">后互联网时代的乱弹</h1>
    <p id="epIntro" hidden></p>
    <div class="player">
-    <button id="start" type="button"><span aria-hidden="true">▶</span> <b>播放本期</b></button>
-    <a id="readNow">读文字稿</a>
+    <button id="start" type="button"><span aria-hidden="true">▶</span> <b>从头听</b></button>
+    <button id="restart" type="button" hidden>从头听</button>
     <details id="subscribe" class="popup"><summary>收听平台 <svg aria-hidden="true"><use href="#downIcon"/></svg></summary>
      <div class="fly"><div id="platforms"></div><a id="original" target="_blank" rel="noopener">声湃原节目</a></div>
     </details>
    </div>
     <div class="timeline">
-      <div class="rail"><div id="ticks" title="每条代表一分钟，高度按这一分钟的字幕条数绘制" aria-hidden="true"></div><div id="needle"></div><input type="range" aria-label="本期播放进度" id="seek" min="0" max="1" step="1" value="0"></div>
+      <div class="rail"><div id="ticks" aria-hidden="true"></div><div id="needle"></div><input type="range" aria-label="本期播放进度" id="seek" min="0" max="1" step="1" value="0"></div>
       <div class="transport">
         <span class="digits"><b id="elapsed">00:00:00</b> / <span id="length"></span></span>
-        <div><button id="back15" aria-label="后退 15 秒">−15</button><button id="skip15" aria-label="前进 15 秒">+15</button>
-         <select id="speed" aria-label="播放速度"><option value=".75">0.75×</option><option value="1" selected>1.0×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2.0×</option></select>
+        <div><button id="back15" aria-label="后退 15 秒">−15</button>
         </div>
       </div>
     </div>
@@ -86,14 +86,20 @@
   </div>
  </section>
  <div class="bound" id="resume" hidden></div>
- <section class="bound episode-guide" id="edition" aria-label="最新一期节目手册">
+ <div class="bound aftercare">
+  <details id="notes">
+   <summary>节目手册 <svg aria-hidden="true"><use href="#downIcon"/></svg></summary>
+   <section class="episode-guide" id="edition" aria-label="节目手册">
   <div id="quick"><div id="cuts"></div><button id="allChapters" aria-expanded="false" aria-controls="cuts">话题索引</button></div>
   <div id="accessories">
    <div id="echo"></div>
    <div class="extras"><a id="episodeSky">本期星图</a><a id="episodeTicket">声纹票根</a><a id="episodeQuote">提名金句</a></div>
   </div>
   <span id="selectorName" hidden>本期三问</span>
- </section>
+   </section>
+  </details>
+  <div class="moment"><button type="button" id="share">分享本期</button><a id="talk" target="_blank" rel="noopener">聊本期</a></div>
+ </div>
  <section class="bound atrium" id="halls" aria-labelledby="museumTitle">
   <div class="welcome">
    <div class="folio"><i></i> TECH · HUMAN · FUTURE</div>
@@ -121,7 +127,7 @@
  <section id="archive" class="bound archive" aria-labelledby="past">
   <div class="archiveHead">
    <h2 id="past">往期节目</h2>
-   <form id="lookup" role="search"><svg aria-hidden="true"><use href="#searchIcon"/></svg><input name="q" id="query" aria-label="搜节目、字幕或期号" placeholder="搜节目、字幕或期号" type="search" required><button>搜索</button></form>
+   <form id="lookup" role="search"><svg aria-hidden="true"><use href="#searchIcon"/></svg><input name="q" id="query" aria-label="输入问题、话题或期号" placeholder="输入问题、话题或期号" type="search" required><button>搜索</button></form>
   </div>
   <div class="browse">
    <div role="group" aria-label="浏览方式">
@@ -142,16 +148,16 @@
   <button id="more" type="button">浏览全部节目 ↓</button>
  </section>
  <section class="bound community">
-  <div><h2>这一回，听你说。</h2><p>推荐一句话，纠正一处字幕，或给下一期出个题。</p></div>
+  <div><h2>这一回，听你说。</h2><p>标记难忘的一刻，聊聊你的故事，或给下一期出个题。</p></div>
   <a href="community.html">参与共建 <svg aria-hidden="true"><use href="#forwardIcon"/></svg></a>
  </section>
 </main>
 <footer class="bound">
- <div><b>后互联网时代的乱弹</b><p>文字稿含机器转写，引用请核对原音。</p></div>
+ <div><b>后互联网时代的乱弹</b><p>三个老朋友，聊聊科技、人与未来。</p></div>
  <div class="footLinks">
-  <a href="https://proxy.wavpub.com/pie.xml">RSS</a><a href="https://github.com/X-lab2017/Tech-Human-Future">GitHub</a><a href="stats.html">来访与隐私</a>
+  <a href="https://proxy.wavpub.com/pie.xml">RSS</a><a href="stats.html">来访与隐私</a>
   <details class="popup"><summary>更多 <svg aria-hidden="true"><use href="#downIcon"/></svg></summary>
-   <div class="fly"><a href="community.html#board">来信与回音</a><a href="quotes.html#wall">摘句墙</a><a href="https://github.com/X-lab2017/Tech-Human-Future/tree/main/books">早期荐书</a><a href="https://wav.pub/p/pie">订阅节目</a></div>
+   <div class="fly"><a href="community.html#board">来信与回音</a><a href="quotes.html#wall">摘句墙</a><a href="library.html">乱弹书房</a><a href="https://wav.pub/p/pie">订阅节目</a></div>
   </details>
  </div>
 </footer>
@@ -161,6 +167,6 @@
   <button id="dismiss" type="button" aria-label="暂停并关闭迷你播放器">×</button>
 </div>
 <dialog id="playlist" aria-labelledby="which"><div class="modal"><button class="close" aria-label="关闭听单">×</button><div id="inside"></div></div></dialog>
-<noscript>请启用 JavaScript，或在 <a href="https://github.com/X-lab2017/Tech-Human-Future">GitHub 节目单</a>直接读文字稿。</noscript>
+<noscript>请启用 JavaScript，或到 <a href="https://wav.pub/p/pie">声湃收听节目</a>。</noscript>
 </body>
 </html>

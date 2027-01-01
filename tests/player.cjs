@@ -41,14 +41,15 @@ function audio(){
     finish(){this.ended=true;this.pause();this.fire('ended')}
   });
 }
-async function open({store=new Map(),next}={}){
+async function open({store=new Map(),next,permalink}={}){
   const ui=Object.fromEntries(Array.from(html.matchAll(/\bid="([^"]+)"/g),m=>[m[1],element()]));
   const A=ui.air=audio(),win=element();
-  ui.speed.value='1';
-  const document={getElementById:id=>ui[id],createElement:element,head:{
+  assert(!ui.speed&&!ui.skip15&&!ui.readNow);
+  if(permalink)ui.single=element();
+  const document={querySelector:()=>element(),getElementById:id=>ui[id],createElement:element,head:{
     appendChild(s){assert.match(s.src,/^assets\/text\/\d{4}-\d{2}\.js$/);run(s.src);s.onload()}
   }};
-  const ctx=vm.createContext(Object.assign(win,{window:win,document,
+  const ctx=vm.createContext(Object.assign(win,{window:win,document,URLSearchParams,location:{search:permalink},
     localStorage:{getItem:k=>store.get(k)??null,setItem:(k,v)=>store.set(k,v)}}));
   const run=file=>vm.runInContext(read(file),ctx,{filename:file});
   run('assets/catalog.js');
@@ -65,6 +66,8 @@ async function open({store=new Map(),next}={}){
     assert.equal(pie.episodes.at(-1).v,next?.v,'打开首页无需下载整月字幕');
   }
   if(!next){
+    assert.equal(pie.load,undefined);
+    run('tests/archive.js');
     await pie.load([pie.episodes.at(-1)]);
     if(pie.wave.n!=='245'){
       // When the real home page has moved on, derive the historical fixture from the archived cues.
@@ -74,7 +77,7 @@ async function open({store=new Map(),next}={}){
     }
   }
   await new Promise(resolve=>setImmediate(resolve));
-  const e=pie.episodes.at(-1);
+  const e=permalink?pie.byId.get(new URLSearchParams(permalink).get('ep')):pie.episodes.at(-1);
   const seconds=()=>Array.from(ui.cuts.innerHTML.matchAll(/data-second="(\d+)"/g),m=>+m[1]);
   const seek=t=>{ui.seek.value=String(t);ui.seek.fire('input')};
   const saved=()=>Array.from(pie.progress.read(),x=>[x.n,x.t]);
@@ -82,7 +85,7 @@ async function open({store=new Map(),next}={}){
     const at=Math.min(t,e.d-1),ep='?ep='+e.n;
     assert.equal(+ui.seek.value,t);
     assert.equal(ui.seek.getAttribute('aria-valuetext'),ui.elapsed.textContent);
-    assert.equal(ui.readNow.href,'listen.html'+ep+'&t='+at);
+    assert.equal(ui.restart.hidden,t===0||t>=e.d);
     assert.equal(ui.episodeTicket.href,'soundprint.html'+ep+'&at='+at+'#ticket');
     assert.equal(ui.episodeQuote.href,'community.html'+ep+'&t='+at);
   }
@@ -97,6 +100,20 @@ async function open({store=new Map(),next}={}){
 
 async function test(){
   {
+    const store=new Map([[key,JSON.stringify([{n:'244',t:320}])]]);
+    const page=await open({store,permalink:'?ep=244&t=98'});
+    page.position(98);assert.match(page.ui.start.innerHTML,/从这里听/);
+    assert.deepEqual(page.saved(),[['244',320]]);
+    const resume=await open({store,permalink:'?ep=244'});
+    resume.position(320);assert.match(resume.ui.start.innerHTML,/继续收听/);
+    const fromStart=await open({store,permalink:'?ep=244&t=0'});
+    fromStart.position(0);assert.match(fromStart.ui.start.innerHTML,/从头听/);
+    page.ui.start.click();page.A.metadata();page.A.fire('playing');
+    assert.equal(page.A.currentTime,98);
+    page.A.tick(322);assert(!page.A.paused);
+    page.ui.restart.click();page.position(0);
+  }
+  {
     const {A,ui,e,seconds,seek,position,saved}=await open();
     position(0);
     assert.equal(ui.length.textContent,'01:40:40');
@@ -110,16 +127,15 @@ async function test(){
     assert.equal(ui.ticks.innerHTML.match(/<i /g).length,Math.ceil(e.d/60));
     assert.match(ui.ticks.innerHTML,/height:100%/);
     ui.back15.click();position(0);
-    ui.skip15.click();position(15);
-    seek(e.d-1);ui.skip15.click();position(e.d);
+    seek(30);ui.back15.click();position(15);
+    seek(e.d+10);position(e.d);
     assert.equal(A.plays,0);assert.equal(A.getAttribute('src'),null);
     assert.deepEqual(saved(),[]);
     ui.start.click();A.metadata();A.fire('playing');
     assert.equal(A.src,e.audio);assert.equal(A.currentTime,0);
     A.tick(11.8);position(11);
     assert.deepEqual(saved(),[['245',11]]);
-    ui.speed.value='1.5';ui.speed.fire('change');
-    assert.equal(A.playbackRate,1.5);
+    assert.equal(A.playbackRate,undefined);
     ui.allChapters.click();
     assert.equal(ui.allChapters.getAttribute('aria-expanded'),'true');
     assert.deepEqual(seconds(),Array.from(e.ch,r=>r[0]));
@@ -136,7 +152,7 @@ async function test(){
     const store=new Map(),{ui,A,position,saved,win}=await open({store});
     ui.cuts.click({second:'3005'});
     assert.equal(A.plays,1);position(3005);
-    ui.skip15.click();A.tick(0);position(3020);
+    ui.seek.value=3020;ui.seek.fire('input');A.tick(0);position(3020);
     A.metadata();assert.equal(A.currentTime,3020);
     A.tick(3020);assert.deepEqual(saved(),[],'发起播放不等于已播放');
     A.fire('playing');A.tick(3021.7);A.tick(3023);
@@ -212,6 +228,12 @@ async function test(){
     ui.start.click();A.metadata();A.fire('playing');A.tick(99);A.pause();
     position(99);assert.deepEqual(saved(),[]);
   }
-  console.log('Verified home player, bookmarks, transcript links and new-episode fallback.');
+  {
+    const {ui,A,position}=await open();
+    ui.cuts.click({second:'3511'});A.metadata();A.fire('playing');A.tick(3720);
+    assert(!A.paused,'no clip-end pause');position(3720);
+    ui.restart.click();position(0);assert.equal(A.currentTime,0);
+  }
+  console.log('Verified home player, bookmarks, sound links and new-episode fallback.');
 }
 test().catch(err=>{console.error(err);process.exitCode=1});

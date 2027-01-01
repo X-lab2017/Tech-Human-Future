@@ -68,8 +68,8 @@ summary svg{width:15px;height:15px}
 #start:hover{background:#ffebce}
 #start span{font:16px/1 sans-serif}
 #start b{font-weight:650}
-#readNow,.player summary{padding:10px 0}
-#readNow:hover,.player summary:hover,.transport button:hover{color:#ffd29b}
+#restart,.player summary{padding:10px 0}
+#restart:hover,.player summary:hover,.transport button:hover{color:#ffd29b}
 .player summary{color:#c8e0d7}
 #latest :focus-visible{outline-color:#ffdaa7}
 #latest .fly a:focus-visible{outline-color:#a24224}
@@ -83,22 +83,17 @@ summary svg{width:15px;height:15px}
 .rail:focus-within{outline:2px solid #ffdfaf;outline-offset:4px;border-radius:3px}
 .transport{justify-content:space-between;gap:12px;font:13px var(--mono);color:#bfd6cf;margin-top:4px}
 .digits b{color:#fff9ed;font-weight:500}.transport>div{gap:7px}
-.transport button,.transport select{min-width:42px;min-height:36px;font-size:14px}
+.transport button{min-width:42px;min-height:36px;font-size:14px}
 .transport button:after{content:"s";font-size:.85em}
-.transport select{border:none;cursor:pointer;padding:0 2px;background:none;color:#f3efe5}
-.transport option{background:#123734}
 #hint{font-size:13px;color:#ffd39f;line-height:1.6}
 #resume{justify-content:space-between;color:var(--teal);font-size:13px;padding-top:10px;gap:12px}
 #resume button{font-size:20px;flex:none;width:35px}
-/* 随节目展开的听读区 */
+/* 按需展开的节目手册 */
 #edition{margin-top:22px}
 #edition .g-top{gap:0 14px}
 #edition .g-top>[role=group]{gap:34px}
 #edition .g-top [data-view]{font-weight:500;min-height:51px;font-size:16px;border-bottom-width:2px}
 #edition .g-top [data-view][aria-pressed=true]{font-weight:700}
-#edition .g-player{display:flex;align-items:center;gap:24px;font-size:14px}
-#edition .g-player button,#edition .g-player a{color:var(--quiet);padding:5px 0}
-#edition .g-player button:hover,#edition .g-player a:hover{color:var(--rust)}
 #cuts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:24px 0 28px}
 #cuts button{text-align:left;padding:1px clamp(14px,2.3vw,32px);display:flex;align-items:flex-start;flex-direction:column;gap:6px;border-right:1px solid var(--line);border-radius:0;color:var(--ink)}
 #cuts:not(.expanded) button:first-child{padding-left:0}
@@ -219,7 +214,6 @@ dialog::backdrop{background:#0b2525aa;backdrop-filter:blur(4px)}
  #start{padding:0 16px;min-width:115px;font-size:15px}
  #latest #epTitle{font-size:43px}.transport{font-size:12px}.timeline{margin-top:16px}
  #latest #epIntro{font-size:14px}.record:before{background:linear-gradient(90deg,#103e3c 45%,#103c3be6 58%,transparent 80%)}
- #edition .g-player{gap:13px;font-size:13px;width:auto;margin:0;padding:0;border:none}
  #edition .g-top>[role=group]{gap:17px;width:auto}
  #edition .g-top [data-view]{font-size:15px}
  #cuts{margin:19px 0 24px}#cuts button{padding:0 14px}
@@ -249,17 +243,14 @@ dialog::backdrop{background:#0b2525aa;backdrop-filter:blur(4px)}
  #latest #epTitle{max-width:75%;font-size:41px;line-height:1.28;margin:15px 0 12px}
  #latest #epTitle.long{font-size:28px}
  #latest #epIntro{max-width:85%;line-height:1.75;margin-bottom:18px;color:#f0f3e8}
- .player{gap:21px}.player summary,#readNow{padding:10px 0}
+ .player{gap:21px}.player summary,#restart{padding:10px 0}
  #start{height:44px}
  .timeline{margin-top:15px}.rail{height:36px}#ticks{gap:1.2px}.transport{gap:4px}
- .transport>div{gap:3px}.transport button{min-width:38px;font-size:13px}.transport select{font-size:13px}
+ .transport>div{gap:3px}.transport button{min-width:38px;font-size:13px}
  #hint{font-size:12px;margin-bottom:4px}
  #edition{margin-top:12px}
  #edition .g-top>[role=group]{width:100%;gap:8px}
  #edition .g-top [data-view]{font-size:15px;min-height:48px}
- #edition:not(.has-moment) .g-player{display:none}
- #edition .g-player{width:100%;justify-content:flex-end;gap:24px;padding:5px 0 9px;border-top:1px solid var(--line)}
- #edition .g-player a,#edition .g-player button{padding:8px 0 2px}
  #cuts{display:block;margin:0}
  #cuts button,#cuts.expanded button{flex-direction:row;align-items:baseline;width:100%;gap:12px;padding:15px 0;border:0;border-bottom:1px solid var(--line)}
  #cuts button:last-child{border:0}
@@ -296,7 +287,7 @@ dialog::backdrop{background:#0b2525aa;backdrop-filter:blur(4px)}
  #latest #epIntro{max-width:93%;font-size:14px}
  .player{gap:15px;font-size:13px}#start{min-width:108px;padding-inline:15px}
  .visit{font-size:13px}
- #rooms{column-gap:17px}.transport{font-size:11px}.transport button,.transport select{font-size:12px}
+ #rooms{column-gap:17px}.transport{font-size:11px}.transport button{font-size:12px}
  .transport>div{gap:0}
  #cuts button{gap:9px}#cuts strong{font-size:14px}
  .g-origin .indices{gap:9px}
@@ -306,7 +297,7 @@ dialog::backdrop{background:#0b2525aa;backdrop-filter:blur(4px)}
  nav{height:60px;gap:1px}.logo{font-size:16px;gap:6px}.logo img{width:27px;height:27px}
  .menu,.searchLink{width:34px}.deck{padding-top:21px}
  .player{gap:11px}#start{min-width:96px;font-size:14px;gap:6px;padding-inline:10px}#start span{font-size:13px}
- #latest #epIntro{font-size:13px}.transport{font-size:10px}.transport button{min-width:32px}
+ #latest #epIntro{font-size:13px}.transport{font-size:11px}.transport button{min-width:32px}
  #edition .g-top [data-view]{font-size:14px}
  #museumTitle{font-size:21px}#rooms a{font-size:14px;gap:7px}
  .visit,#passport{font-size:12px}
@@ -316,3 +307,44 @@ dialog::backdrop{background:#0b2525aa;backdrop-filter:blur(4px)}
 @media(prefers-reduced-motion:reduce){
  .disc{animation:none}.lever,.diorama b{transition:none}
 }
+/* One quiet row beneath the record. The programme stays closed until requested. */
+.aftercare{position:relative;margin-top:9px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+#notes summary,.moment{min-height:48px;display:flex;align-items:center;gap:8px;font-size:15px;color:var(--teal)}
+#notes summary{width:max-content;font-weight:600}
+#notes[open] summary svg{transform:rotate(180deg)}
+.moment{position:absolute;top:0;right:0;gap:26px}
+.moment>*{padding:9px 0}
+#notes summary:hover,.moment>*:hover{color:var(--red)}
+#notes #edition{margin:4px 0 20px}
+.player{flex-wrap:wrap;row-gap:3px}
+#restart{color:#ffe0b6}
+.neighbours{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--teal);gap:10px}
+#finder{min-height:55vh;max-width:830px;padding:6vh 0}
+#finder h1{font-size:clamp(28px,4vw,44px);margin-bottom:20px}
+#ask{display:flex;border:1px solid #92aba0;border-radius:30px;padding:5px 5px 5px 22px;gap:14px;background:#fffdf6}
+#ask:focus-within{outline:2px solid var(--teal)}
+#ask input{flex:1;min-width:0;background:transparent;border:none;outline:none}
+#ask button,.paths a:first-child{border-radius:25px;background:var(--teal);color:white;padding:10px 22px;white-space:nowrap}
+#ask button:hover,.paths a:first-child:hover{background:var(--red)}
+#prompts{display:grid;gap:12px;margin:24px 0;color:var(--teal)}
+#prompts a{width:fit-content}
+#prompts a:before{content:"↗";color:var(--red);margin-right:.6em}
+#found{color:var(--sub);font-size:14px;margin:26px 0 9px}
+#answers article{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line);gap:14px 24px;padding:22px 0}
+#answers small{color:var(--red)}
+#answers h2{font-size:21px;line-height:1.5;margin:5px 0}
+#answers p{color:var(--sub);font-size:15px}
+.paths{display:flex;align-items:center;gap:20px;white-space:nowrap;font-size:14px;color:var(--teal)}
+.paths a:first-child{padding:9px 18px}
+#further{color:var(--red);padding:12px 0}
+@media(max-width:690px){
+ #answers article{display:block}
+ .paths{margin-top:12px}
+ #answers h2{font-size:19px}
+ #notes summary,.moment{font-size:14px}
+ .moment{gap:18px}
+ .neighbours{gap:6px;font-size:13px}
+ #ask{padding-left:12px;gap:5px}
+ #ask button{padding-inline:14px}
+}
+@media(max-width:370px){.neighbours{font-size:12px}.player{column-gap:10px}.moment{gap:13px}}

@@ -5,14 +5,22 @@ const load=p=>require(path.join(__dirname,'..',p));
 const nodes=new Map(),events={};
 function el(id){
   if(nodes.has(id))return nodes.get(id);
-  const box={dataset:{},append(){},close(){},showModal(){},querySelector:()=>el('p')};
+  const box={dataset:{},append(card){
+    if(id==='results'){
+      assert.match(card.innerHTML,/class="hitlink" href="listen\.html\?ep=[^"]+&amp;t=\d+"/);
+      assert.doesNotMatch(card.innerHTML,/undefined|NaN|正在读取|文字稿/);
+    }
+  },close(){},showModal(){},querySelector:()=>el('p')};
   if(id)nodes.set(id,box);
   return box;
 }
 global.window=global;
 global.location={hash:''};
 global.addEventListener=(k,v)=>events[k]=v;
-global.document={getElementById:el,createElement:()=>el(),head:{append:el=>{load(el.src);el.onload();}},
+global.document={getElementById:el,createElement:()=>el(),head:{append:el=>{
+    assert.match(el.src,/^assets\/stars\/\d{4}\.js$/);
+    load(el.src);el.onload();
+  }},
   addEventListener,querySelectorAll:()=>[]};
 let view;
 global.Cosmos={set(v){view=v},palette:[],warm:'orange',aqua:'aqua'};
@@ -37,6 +45,7 @@ setImmediate(()=>{
   for(const e of PIE.episodes){
     const html=go('ep='+e.n);
     assert.ok(html.includes('soundprint.html?ep='+e.n+'#ticket'));
+    assert.ok(html.includes('listen.html?ep='+encodeURIComponent(e.n)+'&amp;t=0"'));
     assert.ok(html.includes('lab.html#05&amp;ep='+e.n));
   }
   const berlin=go('term=柏林');

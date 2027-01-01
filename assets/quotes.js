@@ -49,7 +49,7 @@ function paint(q,ep,link){
  box(100,1031,1000,2,ink);
  txt(PIE.label(ep)+'　/　'+ep.date+'　/　'+clock(t),100,1122,32,accent,'monospace');
  txt(ep.title,100,1217,47,ink,serif,700,690);
- txt('字幕摘句  ·  未经听校  ·  扫码核对原音',100,1305,28,ink);
+ txt('节目摘句  ·  未经听校  ·  扫码听原音',100,1305,28,ink);
  const qr=PIE.art.qr(site+link);box(845,1084,246,246,'#fff');
  qr.forEach((row,j)=>row.forEach((v,i)=>{if(v)box(869+i*6,1108+j*6,6,6,'#111')}));
  if(last)URL.revokeObjectURL(last);
@@ -60,7 +60,7 @@ function paint(q,ep,link){
    last=URL.createObjectURL(b);$('print').src=$('download').href=last;
    $('download').download='乱弹金句馆-'+n+'-'+clock(t).replaceAll(':','')+'.png';
  },'image/png');
- $('print').alt=words+'　'+ep.full+'　'+clock(t)+'，字幕摘句，未经听校';
+ $('print').alt=words+'　'+ep.full+'　'+clock(t)+'，节目摘句，未经听校';
 }
 function display(){
  const [id,n,t,,words,context,term,target,name]=rows[idx],e=PIE.byId.get(n);
@@ -69,7 +69,7 @@ function display(){
  $('fix').href=$('recommend').href+'&mode=fix';
  $('contextTitle').textContent=PIE.label(e)+'　/　'+e.title;
  $('context').textContent=context;
- $('near').innerHTML='<a href="'+link+'">▷ 读稿回听 '+clock(t)+'</a><a href="stars.html#term='+encodeURIComponent(term)+'">星图 · '+term+' ↗</a>'+(target?'<a href="'+target+'">'+name+' ↗</a>':'');
+ $('near').innerHTML='<a href="'+link+'">▶ 听这段 '+clock(t)+'</a><a href="stars.html#term='+encodeURIComponent(term)+'">星图 · '+term+' ↗</a>'+(target?'<a href="'+target+'">'+name+' ↗</a>':'');
  $('num').textContent=no(idx)+' / '+rows.length;
  $('pin').textContent=keep.has(id)?'已收藏 ✓':'收藏 ＋';$('pin').setAttribute('aria-pressed',keep.has(id));
  $('formats').innerHTML=tone.map(([label],i)=>'<button data-style="'+i+'" aria-pressed="'+(i===style)+'">'+label+'</button>').join('');
@@ -117,7 +117,7 @@ function wall(reset=false){
  });
  $('cards').innerHTML=list.slice(0,limit).map(i=>{
    const [id,n,t,g,words]=rows[i],e=PIE.byId.get(n),on=picked.includes(id);
-   return '<article><button data-quote="'+i+'"><small>'+no(i)+'　/　'+g+(keep.has(id)?'　★':'')+'</small><strong>'+words+'</strong><span>'+PIE.label(e)+'　·　'+clock(t)+'　↗</span></button><button class="pick" data-id="'+id+'" aria-pressed="'+on+'">'+(on?'已选 ✓':'＋ 选这句')+'</button></article>';
+   return '<article><button data-quote="'+i+'"><small>'+no(i)+'　/　'+g+(keep.has(id)?'　★':'')+'</small><strong>'+words+'</strong></button><div class="cardActions"><a href="listen.html?ep='+n+'&t='+t+'">▶ '+PIE.label(e)+' · '+clock(t)+'</a><button class="pick" data-id="'+id+'" aria-pressed="'+on+'">'+(on?'已选 ✓':'＋ 选这句')+'</button></div></article>';
  }).join('')||'<p>没有找到摘句。可以换个词，或看看全部。</p>';
  $('resultCount').textContent='共 '+list.length+' 条　·　显示 '+Math.min(limit,list.length)+' 条';
  $('more').hidden=list.length<=limit;

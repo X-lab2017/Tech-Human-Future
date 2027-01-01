@@ -7,15 +7,15 @@
 <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
 <meta name="theme-color" content="#182e27">
 <meta name="description" content="从《后互联网时代的乱弹》里抽一本书，回听一本书如何引出另一本，收藏自己的阅读线索。">
-<link rel="stylesheet" href="assets/library.css">
-<script defer src="assets/catalog.js"></script>
-<script defer src="assets/core.js"></script>
-<script defer src="assets/stars/index.js"></script>
-<script defer src="assets/star-index.js"></script>
-<script defer src="assets/book-notes.js"></script>
-<script defer src="assets/library.js"></script>
-<script defer src="assets/museum.js?v=release1"></script>
-<script defer src="assets/visits.js"></script></head>
+<link rel="stylesheet" href="assets/library.css?v=sound1">
+<script defer src="assets/catalog.js?v=sound1"></script>
+<script defer src="assets/core.js?v=sound1"></script>
+<script defer src="assets/stars/index.js?v=sound1"></script>
+<script defer src="assets/star-index.js?v=sound1"></script>
+<script defer src="assets/book-notes.js?v=sound1"></script>
+<script defer src="assets/library.js?v=sound1"></script>
+<script defer src="assets/museum.js?v=sound1"></script>
+<script defer src="assets/visits.js?v=sound1"></script></head>
 <body id="top">
 <header>
   <div class="wrap bar">
@@ -25,7 +25,7 @@
       </svg>
       后互联网时代的乱弹
     </a>
-    <nav><button data-museum>参观手册</button><a href="#routes">阅读路线</a><a href="#catalog">全馆检索</a><a href="#saved" class="bookmark"><span aria-hidden="true">❧</span> 我的书架 <b id="savedCount">0</b></a></nav>
+    <nav><button data-museum>参观手册</button><a href="#routes">书房听单</a><a href="#catalog">查找书目</a><a href="#saved" class="bookmark"><span aria-hidden="true">❧</span> 我的书架 <b id="savedCount">0</b></a></nav>
   </div>
 </header>
 <main>
@@ -78,9 +78,9 @@
   <div class="wrap" id="status" role="status">正在读入节目索引…</div>
   <noscript>开启 JavaScript 后可以浏览书架。也可以直接<a href="listen.html?ep=20&amp;t=5726">回听第 20 期谈柏林</a>。</noscript>
   <section class="wrap section" id="routes" hidden>
-    <div class="small">01　/　阅读路线</div>
+    <div class="small">01　/　书房听单</div>
     <h2>从一本书，到另一本书</h2>
-    <div class="tabs" id="routeTabs" aria-label="选择阅读路线"></div>
+    <div class="tabs" id="routeTabs" aria-label="选择书房听单"></div>
     <div id="routeBody"></div>
   </section>
 
@@ -89,7 +89,7 @@
     <h2 id="listHeading">翻查书目与线索</h2>
     <p id="census"></p>
     <div class="tools">
-      <label class="find"><svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="1.7" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><input id="q" type="search" placeholder="搜书名、导读或期号" aria-label="搜书名、导读或期号"></label>
+      <label class="find"><svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="1.7" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg><input id="q" type="search" placeholder="搜书名、话题或期号" aria-label="搜书名、话题或期号"></label>
       <select id="year" aria-label="节目年份"></select>
       <select id="order" aria-label="排序方式"><option value="desk">选书在前</option><option value="new">最近提及</option><option value="old">最早提及</option><option value="count">匹配期数</option></select>
     </div>
@@ -97,12 +97,12 @@
     <div class="result"><p id="count" aria-live="polite"></p><button id="reset" type="button">清空筛选</button></div>
     <div id="items"></div>
     <button id="more" type="button" hidden>继续翻阅</button>
-    <details id="archive"><summary>2022 年的九份荐书单篇</summary><p>从早期的字幕目录另存的九篇文稿。各篇从头计时，未另计节目期数。书名按当时的目录记录。</p><div id="early"></div></details>
+    <details id="archive"><summary>回听 2022 年推荐的九本书</summary><div id="early"></div></details>
     <details>
       <summary>这些书从哪里来？</summary>
-      <p>「节目荐读」收录在所附片段、其上下文或下方早期荐书目录中有明确推荐的书。「文稿提及」经整理确认在谈话中指向书籍，包括系列作品和按口播记录的简称。每条编辑导读对应一个具体片段。书脊、封面由本站独立设计，未复刻出版物。</p>
-      <p>「待辨线索」来自乱弹星图的书籍线索词表，可能命中同名概念、角色、改编作品或转写错误。即使书名已核对，其他匹配段落也需逐段辨认。各词条单独计数，不合并别名或同一作品的不同线索，检索结果不能当作实际读过的书目数量。</p>
-      <p>年份按节目发布日期统计。编辑摘记与节目文字稿分别标注，字幕含机器转写，引用前请核对原音。「我的书架」只保存在这台设备的当前浏览器中。</p>
+      <p>「节目荐读」是主播明确推荐的书。「节目提及」包括谈话中提到的书、系列作品和口播简称。书脊、封面由本站独立设计。</p>
+      <p>「待辨线索」来自乱弹星图，可能是同名用语、改编作品或转写误差。听一听，看看当时说的是哪一本。</p>
+      <p>年份按节目发布日期统计。「我的书架」只保存在这台设备的当前浏览器中。</p>
     </details>
   </section>
 </main>

@@ -1,4 +1,4 @@
-"""PIE transcript portal. Python 3.10+, standard library only."""
+"""PIE episode archive and listening portal. Python 3.10+, standard library only."""
 from __future__ import annotations
 
 import argparse
@@ -11,7 +11,7 @@ import re
 import sys
 import unicodedata
 from pathlib import Path
-from urllib.parse import urlsplit
+from urllib.parse import quote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 REPO = "https://github.com/X-lab2017/Tech-Human-Future"
@@ -255,45 +255,55 @@ def read_guides(eps,root=ROOT):
     return items
 
 
+def readme(indexes,eps,guides):
+    """The repository landing page leads to audio, independently of the source archive."""
+    first,lead=eps[0],eps[-1]
+    rows=[f"# {SHOW}","",
+          "听我们仨聊科技、人与未来。找个舒服的时间，慢慢听。","",
+          f"**[去官网听节目]({SITE})**　·　[往期节目]({SITE}index.html#archive)　·　[订阅 RSS]({indexes[-1]['rss']})","",
+          f"## 最新一期　{md(name(lead))}","",
+          f"{lead['date']}　·　{clock(lead['duration'])}　·　**[从头听本期]({listen(lead)})**","",
+          f"从 {first['date']} 到今天，已经聊了 {len(eps)} 期。想听听一开始在聊什么？[回到第一期]({listen(first)})。","",
+          "## 按兴趣找节目",""]
+    if guides:
+        rows+=["带着一个问题来，选一期从头听，也可以从标出的时间接着听。",""]
+        for g in guides:
+            title=g["title"]
+            rows.append(f"- [{md(title)}]({SITE}listen.html?q={quote(title,safe='')})")
+        rows.append("")
+    rows+=[f"[换个问题找节目]({SITE}listen.html)　·　[浏览主题听单]({SITE}index.html#guides)","",
+           "## 一座持续生长的思想博物馆","",
+           f"[五周年特展 · 乱弹五年，回到未来]({SITE}five.html)　·　[写给十周年的自己]({SITE}five.html#letter)","",
+           "　·　".join(f"[乱弹{title}]({SITE}{page}.html)" for page,title in (
+               ("stars","星图"),("soundprint","声纹"),("library","书房"),("quotes","金句馆"),("map","人生地图"),("lab","实验室"))),"",
+           f"听到一句想留住的话，可以在收听页点「分享此刻」，也欢迎到[听友共建]({SITE}community.html)提名金句、提出勘误或给我们写信。来信和回复都公开，请勿填写私人信息。","",
+           "## 资料与维护","",
+           "官网以收听为主，用问题和时间戳把大家带回节目。原始字幕、整理版和分段文稿仍在本仓库的 `main` 分支公开保存，供校审与生成索引使用。机器转写可能有误，引用前请回听原音。","",
+           "[每周更新与发布](CONTRIBUTING.md)　·　[来源与归档说明](catalog/README.md)　·　[校审记录](review/README.md)　·　[统计接入说明](analytics/README.md)",""]
+    return "\n".join(rows)
+
+
 def markdown(indexes,eps,guides,root=ROOT):
     groups=indexes[-1]["groups"]
     by_id={e["id"]:e for e in eps}
     par={e["id"]:paragraphs(e,root) for e in eps}
     def link(e,t=0,prefix="../"):
         return f"{prefix}{paths(e)[2]}#L{line_at(par[e['id']],t)}"
-    files={}
+    files={"README.md":readme(indexes,eps,guides)}
     for c in indexes:
         files[f"transcripts/{c['year']}/README.md"]=year_page(c)
-    feed=indexes[-1]["rss"]
-    lead=eps[-1]
-    y=lead['date'][:4]
-    main=[f"# {SHOW}","","一座持续生长的思想博物馆。自由轻松聊科技、人与未来。","",
-          f"**[收听最新一期]({SITE})**　·　[思想博物馆]({SITE}index.html#halls)　·　**[五周年特展《乱弹五年，回到未来》]({SITE}five.html)**　·　[搜全文与回听]({SITE}listen.html)","",
-          f"[听友共建]({SITE}community.html)　·　[写给十周年的自己]({SITE}five.html#letter)　·　[来信与回音]({SITE}community.html#board)　·　[来访足迹]({SITE}stats.html)　·　[统计接入说明](analytics/README.md)","",
-          "　·　".join(f"[乱弹{title}]({SITE}{page}.html)" for page,title in (
-              ("stars","星图"),("soundprint","声纹"),("library","书房"),("quotes","金句馆"),("map","人生地图"),("lab","实验室"))),"",f"[节目主页](https://wav.pub/p/pie)　·　[订阅 RSS]({feed})　·　[听单](#跟着一个问题听)　·　[主题](#按兴趣找节目)　·　[历年节目单](#按年份找节目)","",
-          f"## 最新一期　{md(name(lead))}","",f"{lead['date']}　·　{clock(lead['duration'])}　·　[边听边读]({listen(lead)})　·　[打开节目页]({lead['homepage']})　·　[读文字稿]({paths(lead)[2]})　·　[查看字幕]({paths(lead)[1]})",""]
-    if len(lead["chapters"])>1:
-        main+=["　/　".join(f"[{md(t['label'])}]({link(lead,t['start'],'')})" for t in lead["chapters"]),""]
-
-    main+=["首次来听，可以从[第一期](transcripts/2022/1.txt)开始。想离线阅读，可[下载完整资料包]("+REPO+"/archive/refs/heads/main.zip)，解压后双击根目录的 **index.html**。文字和检索可离线使用，回听原音需要联网。","","## 跟着一个问题听","","每份听单选几个相隔数月或数年的片段。点文稿看上下文，点时间回到原音。","","听单 | 从哪里听起","---|---"]
     for g in guides:
         p="guides/"+g["slug"]+".md"
-        main.append(f"[{md(g['title'])}]({p}) | {md(g['section'])} · {len(g['items'])} 段")
         lines=[f"# {g['title']}","","[回首页](../README.md)　·　"+g["section"],"",g["desc"],""]
         for k,t,s in g["items"]:
             e=by_id[k]
             lines += [f"### {name(e)}","",s,"",f"{e['date']}　·　[读这段文字]({link(e,t)})　·　[回听 {clock(t)}]({listen(e,t)})　·　[节目页]({e['homepage']})",""]
         lines+=["导读由整理者撰写。点时间可对照文字回听。引用前请核对原音。"]
         files[p]="\n".join(lines)+"\n"
-    main+=["","## 按兴趣找节目","","主题 | 涉及期数 | 例如","---|---:|---"]
     for group,label in groups.items():
         hits=[(e,t) for e in eps for t in e['chapters'] if t['group']==group]
         if not hits:continue
-        count=len({e["id"] for e,t in hits})
         p="topics/"+group+".md"
-        eg="、".join(md(hits[j][1]["label"]) for j in dict.fromkeys([0,len(hits)//2,len(hits)-1]))
-        main.append(f"[{label}]({p}) | {count} | {eg}")
         page=[f"# {label}","","[回到首页](../README.md)　·　[全部分类](../README.md#按兴趣找节目)","",
               "点题目读原文，点右栏可对照文稿回听。“整期”按该期主标题归类，话题起点为整理值。",""]
         for y in sorted({e['date'][:4] for e,t in hits},reverse=True):
@@ -307,21 +317,6 @@ def markdown(indexes,eps,guides,root=ROOT):
                 page.append(f"{e['date'][5:]} | {e['id']} | [{md(t['label'])}]({target}) | [{spot}]({media})")
             page.append("")
         files[p]="\n".join(page)
-    main+=["","## 按年份找节目","",
-           f"从 {eps[0]['date']} 到 {eps[-1]['date']}，共 **{len(eps)} 期**，其中正片 {sum(e['id'].isdigit() for e in eps)} 期、番外 {sum(e['id'].startswith('X') for e in eps)} 期、周年特别篇 {sum(e['id'].startswith('SP') for e in eps)} 期。另收录 [9 篇早期荐书](books/README.md)。","",
-           "年份 | 正片 | 其他节目 | 共计","---|---|---|---:"]
-    for c in indexes[::-1]:
-        y,rows=c["year"],c["episodes"]
-        num=[int(e["id"]) for e in rows if e["id"].isdigit()]
-        extras=[name(e) for e in rows if not e["id"].isdigit() and e["id"].startswith('SP')]
-        x=sum(e['id'].startswith('X') for e in rows)
-        if x: extras.insert(0,f"番外 {x} 期")
-        names="、".join(extras) or "—"
-        regular=f"第 {min(num)} 至 {max(num)} 期" if len(num)>1 else f"第 {num[0]} 期" if num else "—"
-        main.append(f"[{y}](transcripts/{y}/README.md) | {regular} | {names} | {len(rows)}")
-    main+=["","## 和我们一起校对","","文字里有机器转写的痕迹，尤其是专名、数字和几个人接话的地方。引用前请听原音。发现错误时，欢迎[告诉我们]("+REPO+"/issues/new?template=correction.md)，写下期号、时间和听到的说法。","",
-           "[来源与归档说明](catalog/README.md)　·　[校审记录](review/README.md)　·　[每周更新](CONTRIBUTING.md)","", "Tech-Human-Future　·　Tech, Human, Future",""]
-    files["README.md"]="\n".join(main)
     return files
 
 
@@ -354,10 +349,8 @@ def web_files(indexes,eps,guides,root=ROOT):
         require(i==len(v),"段落尾部缺失 "+n)
         months[e['date'][:7]][n]=[v,offsets]
         meta.append(dict(n=n,date=e['date'],title=e['title'],full=e['label'],d=e['duration'],
-                         homepage=e['homepage'],audio=e['audio'],github=e.get('source_url') or "",
-                         note=e.get("source_note") or ("GitHub 字幕整理" if e['source_url'] else "节目原音补转"),
+                         homepage=e['homepage'],audio=e['audio'],
                          ch=[[t['start'],t['label'],t['group']] for t in e['chapters']],
-                         file=re.sub(r'[^a-zA-Z0-9\u3400-\u9fff._-]+','_',e['date']+'_'+e['label']),
                          lines=[row[1] for row in pars]))
     reg=dict(episodes=meta,guides=guides,groups=indexes[-1]["groups"],rss=indexes[-1]["rss"],
              total=sum(e['cues'] for e in eps),repo=REPO,site=SITE)

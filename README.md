@@ -1,65 +1,38 @@
 # 后互联网时代的乱弹
 
-一座持续生长的思想博物馆。自由轻松聊科技、人与未来。
+听我们仨聊科技、人与未来。找个舒服的时间，慢慢听。
 
-**[收听最新一期](https://www.x-lab.info/Tech-Human-Future/)**　·　[思想博物馆](https://www.x-lab.info/Tech-Human-Future/index.html#halls)　·　**[五周年特展《乱弹五年，回到未来》](https://www.x-lab.info/Tech-Human-Future/five.html)**　·　[搜全文与回听](https://www.x-lab.info/Tech-Human-Future/listen.html)
-
-[听友共建](https://www.x-lab.info/Tech-Human-Future/community.html)　·　[写给十周年的自己](https://www.x-lab.info/Tech-Human-Future/five.html#letter)　·　[来信与回音](https://www.x-lab.info/Tech-Human-Future/community.html#board)　·　[来访足迹](https://www.x-lab.info/Tech-Human-Future/stats.html)　·　[统计接入说明](analytics/README.md)
-
-[乱弹星图](https://www.x-lab.info/Tech-Human-Future/stars.html)　·　[乱弹声纹](https://www.x-lab.info/Tech-Human-Future/soundprint.html)　·　[乱弹书房](https://www.x-lab.info/Tech-Human-Future/library.html)　·　[乱弹金句馆](https://www.x-lab.info/Tech-Human-Future/quotes.html)　·　[乱弹人生地图](https://www.x-lab.info/Tech-Human-Future/map.html)　·　[乱弹实验室](https://www.x-lab.info/Tech-Human-Future/lab.html)
-
-[节目主页](https://wav.pub/p/pie)　·　[订阅 RSS](https://proxy.wavpub.com/pie.xml)　·　[听单](#跟着一个问题听)　·　[主题](#按兴趣找节目)　·　[历年节目单](#按年份找节目)
+**[去官网听节目](https://www.x-lab.info/Tech-Human-Future/)**　·　[往期节目](https://www.x-lab.info/Tech-Human-Future/index.html#archive)　·　[订阅 RSS](https://proxy.wavpub.com/pie.xml)
 
 ## 最新一期　第245期 人类公敌
 
-2026-12-26　·　01:40:40　·　[边听边读](https://www.x-lab.info/Tech-Human-Future/listen.html?ep=245&t=0)　·　[打开节目页](https://wav.pub/e/WPTK_xgr5peE7EavUArUw)　·　[读文字稿](transcripts/2026/245.txt)　·　[查看字幕](subtitles/2026/245.srt)
+2026-12-26　·　01:40:40　·　**[从头听本期](https://www.x-lab.info/Tech-Human-Future/listen.html?ep=245&t=0)**
 
-[芯片出口法案](transcripts/2026/245.txt#L23)　/　[国家认同](transcripts/2026/245.txt#L77)　/　[长臂管辖](transcripts/2026/245.txt#L107)　/　[政策回应](transcripts/2026/245.txt#L145)　/　[编程语言与测试](transcripts/2026/245.txt#L171)　/　[验证和类型系统](transcripts/2026/245.txt#L223)　/　[Anthropic 争议](transcripts/2026/245.txt#L267)　/　[开源定义与使用限制](transcripts/2026/245.txt#L287)　/　[许可兼容与诉讼](transcripts/2026/245.txt#L329)　/　[网络流行语](transcripts/2026/245.txt#L371)　/　[手机换代的比喻](transcripts/2026/245.txt#L409)　/　[AI 使用与判断力](transcripts/2026/245.txt#L431)
-
-首次来听，可以从[第一期](transcripts/2022/1.txt)开始。想离线阅读，可[下载完整资料包](https://github.com/X-lab2017/Tech-Human-Future/archive/refs/heads/main.zip)，解压后双击根目录的 **index.html**。文字和检索可离线使用，回听原音需要联网。
-
-## 跟着一个问题听
-
-每份听单选几个相隔数月或数年的片段。点文稿看上下文，点时间回到原音。
-
-听单 | 从哪里听起
----|---
-[程序会自己写了，程序员还要学什么？](guides/coding.md) | 从第一期开始 · 5 段
-[AI 写完作业，学生学到了什么？](guides/learning.md) | 课堂内外 · 5 段
-[公开了代码，谁愿意接着做？](guides/commons.md) | 开发者社区 · 5 段
-[一条新闻，如何变成我们的判断？](guides/news.md) | 信息与判断 · 5 段
-[一张榜单，能替我们决定什么？](guides/ranking.md) | 评价与选择 · 4 段
-[从纸书到银幕，故事怎样换一种讲法？](guides/stories.md) | 周末听点别的 · 4 段
+从 2022-02-28 到今天，已经聊了 259 期。想听听一开始在聊什么？[回到第一期](https://www.x-lab.info/Tech-Human-Future/listen.html?ep=1&t=0)。
 
 ## 按兴趣找节目
 
-主题 | 涉及期数 | 例如
----|---:|---
-[人工智能与算力](topics/ai.md) | 60 | 仿生人会梦见电子羊吗、V4 试用、AI 使用与判断力
-[软件工程与开源](topics/software.md) | 61 | 健康码崩了背后 & 考研上岸了吗、洁净室开发、许可兼容与诉讼
-[教育与科研](topics/education.md) | 58 | 新鲜出炉的图灵奖得主、校园沟通、数学与工程
-[企业与产业](topics/business.md) | 50 | 如何在互联网大厂往上爬、技能包的生意、黄仁勋与英伟达
-[科学与工程](topics/engineering.md) | 33 | 用技术的浪漫迎接混沌的未来、发动机话题、珠海航展
-[网络与社会](topics/society.md) | 68 | 元宇宙、低质网络内容、网络流行语
-[国际关系与公共政策](topics/world.md) | 62 | 俄乌冲突、冬奥会和编程机器人、停火磋商、政策回应
-[文化与生活](topics/culture.md) | 53 | 游戏漫谈 – 从老头环说开去、世界杯预测、手机换代的比喻
+带着一个问题来，选一期从头听，也可以从标出的时间接着听。
 
-## 按年份找节目
+- [程序会自己写了，程序员还要学什么？](https://www.x-lab.info/Tech-Human-Future/listen.html?q=%E7%A8%8B%E5%BA%8F%E4%BC%9A%E8%87%AA%E5%B7%B1%E5%86%99%E4%BA%86%EF%BC%8C%E7%A8%8B%E5%BA%8F%E5%91%98%E8%BF%98%E8%A6%81%E5%AD%A6%E4%BB%80%E4%B9%88%EF%BC%9F)
+- [AI 写完作业，学生学到了什么？](https://www.x-lab.info/Tech-Human-Future/listen.html?q=AI%20%E5%86%99%E5%AE%8C%E4%BD%9C%E4%B8%9A%EF%BC%8C%E5%AD%A6%E7%94%9F%E5%AD%A6%E5%88%B0%E4%BA%86%E4%BB%80%E4%B9%88%EF%BC%9F)
+- [公开了代码，谁愿意接着做？](https://www.x-lab.info/Tech-Human-Future/listen.html?q=%E5%85%AC%E5%BC%80%E4%BA%86%E4%BB%A3%E7%A0%81%EF%BC%8C%E8%B0%81%E6%84%BF%E6%84%8F%E6%8E%A5%E7%9D%80%E5%81%9A%EF%BC%9F)
+- [一条新闻，如何变成我们的判断？](https://www.x-lab.info/Tech-Human-Future/listen.html?q=%E4%B8%80%E6%9D%A1%E6%96%B0%E9%97%BB%EF%BC%8C%E5%A6%82%E4%BD%95%E5%8F%98%E6%88%90%E6%88%91%E4%BB%AC%E7%9A%84%E5%88%A4%E6%96%AD%EF%BC%9F)
+- [一张榜单，能替我们决定什么？](https://www.x-lab.info/Tech-Human-Future/listen.html?q=%E4%B8%80%E5%BC%A0%E6%A6%9C%E5%8D%95%EF%BC%8C%E8%83%BD%E6%9B%BF%E6%88%91%E4%BB%AC%E5%86%B3%E5%AE%9A%E4%BB%80%E4%B9%88%EF%BC%9F)
+- [从纸书到银幕，故事怎样换一种讲法？](https://www.x-lab.info/Tech-Human-Future/listen.html?q=%E4%BB%8E%E7%BA%B8%E4%B9%A6%E5%88%B0%E9%93%B6%E5%B9%95%EF%BC%8C%E6%95%85%E4%BA%8B%E6%80%8E%E6%A0%B7%E6%8D%A2%E4%B8%80%E7%A7%8D%E8%AE%B2%E6%B3%95%EF%BC%9F)
 
-从 2022-02-28 到 2026-12-26，共 **259 期**，其中正片 245 期、番外 10 期、周年特别篇 4 期。另收录 [9 篇早期荐书](books/README.md)。
+[换个问题找节目](https://www.x-lab.info/Tech-Human-Future/listen.html)　·　[浏览主题听单](https://www.x-lab.info/Tech-Human-Future/index.html#guides)
 
-年份 | 正片 | 其他节目 | 共计
----|---|---|---:
-[2026](transcripts/2026/README.md) | 第 196 至 245 期 | 四周年特别篇 | 51
-[2025](transcripts/2025/README.md) | 第 146 至 195 期 | 特别篇 周年会③ | 51
-[2024](transcripts/2024/README.md) | 第 96 至 145 期 | 番外 1 期、特别篇 周年会② | 52
-[2023](transcripts/2023/README.md) | 第 45 至 95 期 | 特别篇 · 一周年活动实录 | 52
-[2022](transcripts/2022/README.md) | 第 1 至 44 期 | 番外 9 期 | 53
+## 一座持续生长的思想博物馆
 
-## 和我们一起校对
+[五周年特展 · 乱弹五年，回到未来](https://www.x-lab.info/Tech-Human-Future/five.html)　·　[写给十周年的自己](https://www.x-lab.info/Tech-Human-Future/five.html#letter)
 
-文字里有机器转写的痕迹，尤其是专名、数字和几个人接话的地方。引用前请听原音。发现错误时，欢迎[告诉我们](https://github.com/X-lab2017/Tech-Human-Future/issues/new?template=correction.md)，写下期号、时间和听到的说法。
+[乱弹星图](https://www.x-lab.info/Tech-Human-Future/stars.html)　·　[乱弹声纹](https://www.x-lab.info/Tech-Human-Future/soundprint.html)　·　[乱弹书房](https://www.x-lab.info/Tech-Human-Future/library.html)　·　[乱弹金句馆](https://www.x-lab.info/Tech-Human-Future/quotes.html)　·　[乱弹人生地图](https://www.x-lab.info/Tech-Human-Future/map.html)　·　[乱弹实验室](https://www.x-lab.info/Tech-Human-Future/lab.html)
 
-[来源与归档说明](catalog/README.md)　·　[校审记录](review/README.md)　·　[每周更新](CONTRIBUTING.md)
+听到一句想留住的话，可以在收听页点「分享此刻」，也欢迎到[听友共建](https://www.x-lab.info/Tech-Human-Future/community.html)提名金句、提出勘误或给我们写信。来信和回复都公开，请勿填写私人信息。
 
-Tech-Human-Future　·　Tech, Human, Future
+## 资料与维护
+
+官网以收听为主，用问题和时间戳把大家带回节目。原始字幕、整理版和分段文稿仍在本仓库的 `main` 分支公开保存，供校审与生成索引使用。机器转写可能有误，引用前请回听原音。
+
+[每周更新与发布](CONTRIBUTING.md)　·　[来源与归档说明](catalog/README.md)　·　[校审记录](review/README.md)　·　[统计接入说明](analytics/README.md)
