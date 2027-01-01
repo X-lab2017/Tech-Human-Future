@@ -37,7 +37,7 @@ nav button{min-height:38px;border:1px solid #b9af99;padding:3px 11px;border-radi
 h1,h2{font-family:var(--serif)}
 h1{font-size:clamp(38px,9vw,69px);line-height:1.36;letter-spacing:.05em;margin:6px 0 3px}
 .intro p{font:16px/1.64 var(--serif);color:#584f40}
-.desk{display:grid;gap:30px;margin-bottom:48px;align-items:start}
+.desk{display:grid;gap:30px;margin-bottom:20px;align-items:start}
 .desk>*{min-width:0}
 .heading{padding-bottom:15px}
 h2{font-size:23px;line-height:1.5}
@@ -82,7 +82,7 @@ h2 i{font:italic 24px/1 Georgia,serif;color:var(--rust);letter-spacing:-.03em;ma
 }
 .sheet::before{content:"";position:absolute;inset:0 0 auto;height:6px;background:repeating-linear-gradient(-50deg,#ac4334 0 12px,transparent 12px 21px,#225349 21px 33px,transparent 33px 42px)}
 .sheet .heading{padding-bottom:12px;border-bottom:1px solid var(--rule)}
-#mode{font-size:14px;background:transparent;height:40px;padding:5px}
+#topic{font-size:14px;background:transparent;height:40px;padding:5px}
 .origin{font:14px/1.6 var(--type);color:var(--rust);margin:15px 0 9px}
 #excerpt{
   font:600 19px/32px var(--serif);padding:0 2px;min-height:99px;max-height:350px;
@@ -94,19 +94,7 @@ h2 i{font:italic 24px/1 Georgia,serif;color:var(--rust);letter-spacing:-.03em;ma
 #length{font-family:var(--type);font-weight:400}
 #reason{background:#fcf9f0}
 .check{font-size:14px;color:var(--muted);cursor:pointer;padding:12px 0 17px}
-#heard{margin:0;accent-color:var(--green);width:18px;height:18px}
-#copy,#github{display:block;width:100%;border-radius:5px;min-height:48px;font-weight:600}
-#copy{background:var(--rust);color:#fff8e7}
-#copy:hover{background:#802511}
-details{margin:9px 0 13px;color:var(--green);font-size:14px}
-summary{cursor:pointer;padding-block:3px;width:fit-content}
-#preview{margin-top:7px;background:#fff;color:var(--ink);font-size:15px;overflow-wrap:anywhere}
-.send{font-size:14px}
-.public{border-top:1px dashed #b4a993;margin-top:20px;padding-top:17px}
-#github{border:1px solid var(--green);color:var(--green);font-size:15px}
-#github:hover{color:white;background:var(--green)}
-.public p,.privacy{margin-top:10px}
-.privacy{color:#79412d}
+#heard,#attach{margin:0;accent-color:var(--green);width:18px;height:18px}
 #rules{border-top:1px solid #958872;padding:27px 0 33px;display:grid;gap:21px}
 #rules h2{font-size:25px;margin-top:6px}
 #rules p{font-size:15px;line-height:1.9;margin-top:10px;color:#544e42}
@@ -125,9 +113,35 @@ footer{border-top:1px solid var(--rule);padding-block:23px 38px;color:var(--gree
 @media(min-width:840px){
   nav a{display:block}nav{gap:26px}.intro svg{width:220px;margin-right:5%}.intro p{font-size:21px}
   .desk,#rules{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:5%;margin-bottom:0}
-  .desk{margin-bottom:58px}.sheet{padding:30px clamp(20px,2.4vw,37px)}
+  .desk{margin-bottom:25px}.sheet{padding:30px clamp(20px,2.4vw,37px)}
   #rules{padding-block:35px 45px}#rules h2{font-size:30px}.vote{align-self:center;border-left:1px solid #c5b99e;padding-left:7%}
 }
 @media(min-width:1040px){
   .intro{padding:49px 0 41px}.row{font-size:16px}h2{font-size:28px}#cues{max-height:445px}.sheet{padding-block:36px 29px}
 }
+.paths,.steps{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.paths{gap:4px 7px;justify-content:flex-start;padding-bottom:14px;border-bottom:1px solid var(--rule);font-weight:600}
+.paths a,.paths button{font-size:15px;line-height:1.5;padding:10px 17px;min-height:44px;border-radius:30px;color:var(--green)}
+.paths button[aria-pressed=true]{color:white;background:var(--green)}
+.paths a:hover,.paths button[aria-pressed=false]:hover{background:#eee4d2}
+.paths a:last-child{color:var(--rust);margin-left:auto}
+.steps{margin:14px 0 27px;gap:10px;font-size:14px;color:var(--muted)}
+.steps b,.access a,.correspondence a{font-weight:600;color:var(--rust)}
+.steps a{color:var(--green)}
+.steps a:hover,.access a:hover,.correspondence a:hover{text-decoration:underline}
+.postButton{display:block;width:100%;min-height:49px;color:white;background:var(--rust);border-radius:5px;font-size:16px;font-weight:600}
+.postButton:enabled:hover{color:#fff8e7;background:#7b2210}
+.privacy{margin-top:12px}
+.access{color:var(--muted);font-size:14px;line-height:1.85;margin-bottom:37px}
+.correspondence h2{margin:19px 0 14px;font-size:clamp(26px,3.2vw,37px)}
+.correspondence p{font:18px/1.93 var(--serif);margin-bottom:16px}
+.correspondence a{font-size:15px}
+.message>label:not(.check){display:block;margin:18px 0 7px;font-size:15px;font-weight:600}
+.message .trim{margin:7px 0 17px}
+#subject,#message{width:100%;background:#fffcf5}
+#messageError{font-size:14px;color:var(--rust);margin-bottom:12px}
+#messageError:empty{display:none}
+#attachRow{padding-top:0}
+@media(max-width:720px){.paths a,.paths button{font-size:14px;padding-inline:10px}.paths a:last-child{margin-left:0}.steps{margin-bottom:19px}.steps a{display:none}.correspondence p{font-size:16px}.intro svg{width:108px}.desk{gap:18px}.access{font-size:13px}}
+@media(max-width:540px){.paths{display:grid;grid-template-columns:repeat(6,1fr);gap:2px}.paths>*{grid-column:span 2;text-align:center;white-space:nowrap}.paths a{grid-column:span 3}.paths button{padding-inline:5px}.intro{padding-block:21px}.intro svg{top:9px;width:96px}.intro .kicker{font-size:10px;letter-spacing:0}.intro h1{font-size:35px}.steps{font-size:13px}}
+@media(max-width:355px){.intro svg{width:70px}.intro .kicker{max-width:180px}}

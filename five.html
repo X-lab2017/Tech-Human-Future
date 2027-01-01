@@ -1,9 +1,10 @@
 <!doctype html>
 <html lang="zh-CN">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#102c2b"><title>乱弹五年，回到未来 · 五周年特展</title>
-<link rel="stylesheet" href="assets/five.css">
+<link rel="stylesheet" href="assets/five.css?v=2">
+<link rel="stylesheet" href="assets/post.css?v=1">
 <script defer src="assets/catalog.js"></script><script defer src="assets/core.js"></script>
-<script defer src="assets/exhibits.js?v=2"></script><script defer src="assets/five.js"></script><script defer src="assets/museum.js?v=3"></script>
+<script defer src="assets/exhibits.js?v=2"></script><script defer src="assets/post.js?v=1"></script><script defer src="assets/five.js?v=2"></script><script defer src="assets/museum.js?v=3"></script>
 <script defer src="assets/visits.js"></script></head>
 <body><header class="wrap"><a href="index.html">←　后互联网时代的乱弹</a><nav><a href="stars.html#tour=berlin">星图导览</a><a href="#letter">写给未来</a><button data-museum>参观手册 ↗</button></nav></header>
 <main>
@@ -17,10 +18,24 @@
  <nav id="tours" aria-label="展览路线"></nav>
  <section id="show" aria-live="polite"></section>
  </div></div>
- <section class="wrap letter" id="letter">
-  <div><div class="eyeline">时间胶囊　 /　 2032</div><h2>写给十周年的自己</h2>
-  <p>选一个还想再问的问题。把今天的回答和原节目的链接放进信里，留到 2032 年再读。</p></div>
-  <div><label>我想回答<select id="prompt"></select></label><textarea id="response" rows="5" placeholder="五年后，你还会这样想吗？" aria-label="我的回答" maxlength="7000"></textarea>
-   <button class="go" id="export">下载我的信　↓</button><p id="status" role="status">文字只在当前页填写，不会上传或定时发送。离开前请下载留存。</p></div>
+ <section class="wrap letter" id="letter" aria-labelledby="letterTitle">
+  <div>
+   <div class="eyeline">十年之约　 /　 2032　公开信</div>
+   <h2 id="letterTitle">写给十周年的自己</h2>
+   <p>五个问题，挑一个写下今天的答案。现在就和听友聊聊。到了 2032 年，再回到同一封信下，看看自己的想法变了多少。</p>
+   <p id="letterNotice"><strong>只收公开信，请勿填写个人隐私或联系方式。</strong>在 GitHub 上确认发布后，账号和信件立即公开，任何人都能阅读。本站不会定时寄送。</p>
+   <a class="backToBoard" href="community.html#board">到听友共建看公开来信　↗</a>
+  </div>
+  <div class="stationery">
+   <div class="letterTop"><label for="prompt">我想回答</label><select id="prompt" aria-describedby="letterQuestion"></select></div>
+   <p id="letterQuestion" aria-live="polite"></p>
+   <label for="response">致 2032 年的我</label>
+   <textarea id="response" rows="5" placeholder="写下此刻的想法，留一个问题给未来的自己。" aria-label="公开信正文" aria-describedby="letterNotice status" maxlength="7000" autocomplete="off" required></textarea>
+   <div class="enclosure"><span>随信附上　<a id="letterClip" href="listen.html" target="_blank" rel="noopener noreferrer"></a></span><span id="letterCount">0 / 7000</span></div>
+   <button class="go" id="previewLetter">预览公开信　→</button>
+   <p id="status" role="status"></p>
+   <small>预览在本页生成。发布还需登录 GitHub，确认创建 Issue。离开页面后，未提交的文字可能丢失。</small>
+   <noscript>请启用 JavaScript，或到<a href="https://github.com/X-lab2017/Tech-Human-Future/issues/new?template=letter.md">仓库写公开信 ↗</a>。</noscript>
+  </div>
  </section>
 </main><footer class="wrap"><a href="index.html#halls">逛六馆 ↗</a><a href="listen.html?ep=1">回到第一期 ↗</a><a href="soundprint.html?ep=1#ticket">第一期的票根 ↗</a></footer></body></html>

@@ -10,8 +10,8 @@ const plain=s=>s.replace(/[\p{P}\s]/gu,'');
 const compact=s=>s.replace(/\s+/gu,' ').trim();
 const link=(ep,t)=>'listen.html?ep='+encodeURIComponent(ep.n)+'&t='+t;
 const quotes=PIE.lines||[];
-const issueBase='https://github.com/X-lab2017/Tech-Human-Future/issues/new';
-let ep, first=0, last=0, original=null, generation=0, revision=0;
+let mode='pick',attached=null;
+let ep, first=0, last=0, original=null, generation=0;
 let drafts={pick:'',fix:''};
 
 function parseTime(s){
@@ -33,7 +33,8 @@ function readRoute(){
   if(!byId.has(n))notice='找不到这个期号，已打开最新一期。';
   else if(!ok)notice='链接中的时间超出范围，已回到本期开头。';
   else if(get('quote')&&!entry)notice='摘句与链接不匹配，请核对本期原文。';
-  return {target,t:ok?t:0,entry:ok?entry:null,notice,mode:(query.get('mode')??hash.get('mode'))==='fix'?'fix':'pick'};
+  const kind=query.get('mode')??hash.get('mode');
+  return {target,t:ok?t:0,entry:ok?entry:null,notice,kind:['write','fix'].includes(kind)?kind:'pick',explicit:ok&&!!(get('ep')||entry)};
 }
 // Recordings sometimes have multiple cues in one second. The museum points
 // to the first cue at its integer timestamp, even when the quote starts mid-cue.
@@ -66,14 +67,16 @@ function episodeOptions(y){
   }
 }
 function captions(){
-  const fix=$('mode').value==='fix';
-  $('reason').value=drafts[$('mode').value];
+  const fix=mode==='fix';
+  $('sheetName').textContent=fix?'写下勘误建议':'写下推荐理由';
+  $('github').textContent=fix?'预览字幕勘误 →':'预览金句提名 →';
+  $('clipGuide').textContent=fix?'建议附上公开依据，便于节目组回听核对。':'同一句话已有提名？可以在原帖补充理由，或点一个 👍。';
+  $('reason').value=drafts[mode];
   $('reasonLabel').textContent=fix?'哪里有误？应该怎样改？':'为什么选这句？';
   $('reason').placeholder=fix?'请把原文留在上方，在这里写建议改法和依据。':'它让你想起了什么？';
 }
 async function openEpisode(target,t,entry,notice=''){
   const mine=++generation;
-  revision++;
   if(ep!==target){drafts={pick:'',fix:''};$('reason').value=''}
   ep=target;
   $('year').value=ep.date.slice(0,4);
@@ -86,8 +89,8 @@ async function openEpisode(target,t,entry,notice=''){
   $('editor').disabled=true;
   $('picker').hidden=true;
   $('retry').hidden=true;
-  $('feedback').textContent=$('error').textContent='';
-  $('preview').value=$('excerpt').value=$('where').textContent='';
+  $('error').textContent='';
+  $('excerpt').value=$('where').textContent='';
   $('original').hidden=true;
   $('heard').checked=false;
   try{
@@ -114,7 +117,6 @@ function select(i,j=i,entry=null,notice=''){
   $('load').textContent=notice;
   $('time').value=clock(second(ep.v[first]));
   $('excerpt').value=entry?entry[4]:source();
-  $('manual').open=false;
   $('heard').checked=false;
   $('prev').disabled=first===0;
   $('next').disabled=first===ep.v.length-1;
@@ -151,19 +153,16 @@ function draft(){
   let offset=plain(source()).indexOf(needle),start=first;
   if(offset<0)return {error:'请只删去首尾或调整标点。勘误时，请在下方填写建议，保留上方原文。'};
   while(start<last&&offset>=plain(ep.v[start][2]).length)offset-=plain(ep.v[start++][2]).length;
-  const t=second(ep.v[start]),stamp=clock(t),fix=$('mode').value==='fix';
+  const t=second(ep.v[start]),stamp=clock(t),fix=mode==='fix';
   const entry=original&&plain(original[4])===needle?original:null;
   const kind=fix?'勘误':entry?'听友精选提名':'摘句提名';
   const tag=fix?'建议':'理由';
   const status=$('heard').checked?'我已核对原音':'据字幕，待核音';
   const title=(fix?'[乱弹勘误] ':'[乱弹金句] ')+label(ep)+' · '+stamp+' · '+kind;
   const back=site+link(ep,t);
-  const card=['#乱弹金句 · '+kind,label(ep)+' '+stamp,'「'+raw+'」',tag+'　'+(reason||'（待填写）'),status,'回听 '+back].join('\n');
-  return {raw,reason,t,stamp,entry,title,card,status,back,tag,fix};
+  return {raw,reason,t,stamp,entry,title,status,back,tag,fix};
 }
 function refresh(){
-  revision++;
-  $('feedback').textContent='';
   const data=draft();
   const t=data.t??second(ep.v[first]);
   $('original').hidden=!data.entry;
@@ -172,11 +171,11 @@ function refresh(){
     $('original').target='_blank';
     $('original').rel='noopener noreferrer';
   }
+  $('similar').href='https://github.com/X-lab2017/Tech-Human-Future/issues?'+new URLSearchParams({q:'is:issue in:title "'+label(ep)+'" sort:updated-desc'});
   $('where').textContent=label(ep)+'　/　'+clock(t);
   $('listen').href=link(ep,t);
   $('length').textContent=$('reason').value.length+' / 100';
   $('error').textContent=data.error||'';
-  $('preview').value=data.card||'';
   $('excerpt').setAttribute('aria-invalid',String(!!data.error));
   return data;
 }
@@ -189,35 +188,63 @@ function validate(){
   }
   return data;
 }
-async function copy(){
-  const data=validate();
-  if(!data)return;
-  const mine=revision;
-  try{
-    await navigator.clipboard.writeText(data.card);
-    if(mine===revision)$('feedback').textContent='已复制。去小宇宙或微信粘贴，确认后再发送。';
-  }catch{
-    if(mine!==revision)return;
-    $('manual').open=true;
-    $('preview').focus();
-    $('preview').select();
-    $('feedback').textContent='浏览器未允许复制。请长按下方文字，或按 Ctrl / ⌘ + C 复制。';
-  }
-}
-function github(){
+function previewClip(){
   const d=validate();
   if(!d)return;
+  if(!window.THFPost){$('error').textContent='预览未载入，请刷新后重试。';return}
   const body=[ep.full+'　'+d.stamp,'[读稿回听]('+d.back+')',d.entry?'[原卡]('+site+'quotes.html#'+encodeURIComponent(d.entry[0])+')':'',
-    '\n**字幕摘句**\n\n    '+d.raw,'\n**'+d.tag+'**\n\n    '+d.reason,'\n'+d.status].filter(Boolean).join('\n');
-  const query=new URLSearchParams({template:'quote.md',title:d.title,body});
-  window.open(issueBase+'?'+query,'_blank','noopener,noreferrer');
-  $('feedback').textContent='请在 GitHub 确认后提交。若未打开，可复制卡片。';
+    '**字幕摘句**',THFPost.literal(d.raw),'**'+d.tag+'**',THFPost.literal(d.reason),d.status].filter(Boolean).join('\n\n');
+  THFPost.preview({title:d.title,body,template:d.fix?'correction.md':'quote.md'});
+}
+function previewMessage(){
+  const subject=compact($('subject').value),message=$('message').value.trim();
+  if(!subject||!message){
+    $('messageError').textContent=!subject?'请先写一个标题。':'请写下想讨论的内容。';
+    $(!subject?'subject':'message').focus();return;
+  }
+  if(!window.THFPost){$('messageError').textContent='预览未载入，请刷新后重试。';return}
+  $('messageError').textContent='';
+  const topic=$('topic').value;
+  const clip=attached&&$('attach').checked?'\n\n[回听 '+label(attached.ep)+' '+clock(attached.t)+']('+site+link(attached.ep,attached.t)+')':'';
+  THFPost.preview({title:'[听友来信] '+topic+' · '+subject,body:'**'+topic+'**\n\n'+THFPost.literal(message)+clip,template:'feedback.md'});
+}
+function choose(kind){
+  const write=kind==='write';
+  if(write&&mode!=='write'&&ep&&!$('editor').disabled)attached={ep,t:draft().t??second(ep.v[first])};
+  mode=kind;
+  $('clips').hidden=write;$('letters').hidden=!write;
+  $('rules').hidden=kind!=='pick'&&location.hash!=='#vote';
+  for(const key of ['pick','fix','write'])$(key+'Mode').setAttribute('aria-pressed',String(key===kind));
+  if(write){
+    $('attachRow').hidden=!attached;
+    $('attachment').textContent=attached?'附上 '+label(attached.ep)+' '+clock(attached.t)+' 的回听链接':'';
+    $('attach').checked=false;
+  }else captions();
+}
+function switchKind(kind){
+  if(kind===mode)return;
+  choose(kind);
+  if(kind!=='write'){
+    if(!ep){
+      const r=readRoute();openEpisode(r.target,r.t,r.entry,r.notice);
+    }else if(!$('editor').disabled)refresh();
+  }
+  const query=new URLSearchParams(location.search);
+  if(kind==='pick')query.delete('mode');else query.set('mode',kind);
+  if(ep&&!$('editor').disabled){
+    query.set('ep',ep.n);query.set('t',String(second(ep.v[first])));
+    if(original)query.set('quote',original[0]);else query.delete('quote');
+  }
+  try{history.replaceState(null,'','community.html'+(query.toString()?'?'+query:''))}catch{/* file:// preview */}
 }
 function start(){
-  const {target,t,entry,mode,notice}=readRoute();
-  $('mode').value=mode;
-  captions();
-  return openEpisode(target,t,entry,notice);
+  const r=readRoute();
+  attached=r.explicit?{ep:r.target,t:r.t}:null;
+  choose(r.kind);
+  if(r.kind!=='write')return openEpisode(r.target,r.t,r.entry,r.notice).then(()=>{
+    // Expanded captions can move the requested board or voting section.
+    if(['#board','#vote'].includes(location.hash))$(location.hash.slice(1)).scrollIntoView();
+  });
 }
 $('prev').onclick=()=>select(first-1);
 $('next').onclick=()=>select(first+1);
@@ -238,12 +265,14 @@ $('jump').onsubmit=e=>{
   }
   openEpisode(ep,t);
 };
-$('mode').onchange=()=>{captions();if(!$('editor').disabled)refresh()};
+for(const kind of ['pick','fix','write'])$(kind+'Mode').onclick=()=>switchKind(kind);
+$('subject').oninput=()=>{$('messageError').textContent=''};
+$('message').oninput=()=>{$('messageCount').textContent=$('message').value.length+' / 2000';$('messageError').textContent=''};
+$('writePreview').onclick=previewMessage;
 $('excerpt').oninput=()=>{$('heard').checked=false;refresh()};
-$('reason').oninput=()=>{drafts[$('mode').value]=$('reason').value;refresh()};
+$('reason').oninput=()=>{drafts[mode]=$('reason').value;refresh()};
 $('heard').onchange=refresh;
-$('copy').onclick=copy;
-$('github').onclick=github;
+$('github').onclick=previewClip;
 window.addEventListener('hashchange',()=>{if(/(^#|&)(ep|quote|t|mode)=/.test(location.hash))start()});
 yearOptions();
 start();

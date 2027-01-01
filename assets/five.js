@@ -4,13 +4,14 @@ const $=id=>document.getElementById(id),ex=PIE.exhibits;
 const pad=i=>String(i).padStart(2,'0');
 const time=t=>[Math.floor(t/3600),Math.floor(t/60)%60,t%60].map(pad).join(':');
 const link=(n,t)=>'listen.html?ep='+n+'&t='+t;
-let current=0,chosen=0,token=0;
+let current=0,token=0;
+const steps=ex.map(()=>0);
 const eps=PIE.episodes.filter(e=>e.date<'2027-01-01');
 $('halo').innerHTML=eps.map((e,i)=>'<path transform="rotate('+360*i/eps.length+' 200 200)" stroke="'+['#b96c48','#edb972','#b1cbac','#6da899','#fae5ae'][Number(e.date.slice(0,4))-2022]+'" stroke-width="1.8" d="M200 67V'+(67-59*e.d/9000)+'"/>').join('')+'<circle cx="200" cy="200" r="122" fill="none" stroke="#ffe8b0" stroke-width="1" stroke-dasharray="1 4"/>';
-for(const [i,tour] of ex.entries())$('prompt').add(new Option(tour.prompt,i));
+for(const [i,tour] of ex.entries())$('prompt').add(new Option(pad(i+1)+'　'+tour.name,i));
 async function open(at){
  const mine=++token;
- chosen=at;
+ steps[current]=at;
  const tour=ex[current],[n,t,label,note,dest,txt]=tour.stops[at],ep=PIE.byId.get(n);
  for(const [i,b] of [...$('rail').children].entries())b.setAttribute('aria-pressed',String(i===at));
  selectPrompt(current);
@@ -44,16 +45,45 @@ function read(){
  else if(!$('fragment'))render(0,0);
  if(name==='letter')$('letter').scrollIntoView();
 }
+// Keep each answer in this page only. The public draft is built on preview.
 const drafts=ex.map(()=>''),field=$('response');
-function selectPrompt(i){$('prompt').value=i;field.value=drafts[i]}
-field.oninput=()=>drafts[+$('prompt').value]=field.value;
+function updateLetter(){
+ $('status').textContent='';
+ $('letterCount').textContent=field.value.length+' / '+field.maxLength;
+ field.removeAttribute('aria-invalid');
+}
+function selectPrompt(i){
+ const tour=ex[i],[n,t]=tour.stops[steps[i]];
+ $('prompt').value=i;
+ $('letterQuestion').textContent=tour.prompt;
+ $('letterClip').href=link(n,t);
+ $('letterClip').textContent=PIE.label(PIE.byId.get(n))+'　'+time(t)+' ↗';
+ field.value=drafts[i];
+ updateLetter();
+}
+field.oninput=()=>{drafts[+$('prompt').value]=field.value;updateLetter()};
 $('prompt').onchange=()=>selectPrompt(+$('prompt').value);
-$('export').onclick=()=>{
- const tour=ex[+$('prompt').value],body=field.value.trim();
- if(!body){$('status').textContent='先写下一句想留给自己的话。';field.focus();return}
- const date=new Date().toLocaleDateString('zh-CN');
- const txt=['致 2032 年的我',date,'',tour.prompt,'',body,'','后互联网时代的乱弹　/　乱弹五年，回到未来',PIE.site+'five.html#'+tour.id,'',...tour.stops.map(([n,t,label])=>label+' · '+PIE.byId.get(n).full+' '+time(t)+'\n'+PIE.site+link(n,t))].join('\n');
- const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF'+txt],{type:'text/plain;charset=utf-8'}));a.download='致2032年的我-'+tour.name+'.txt';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000);$('status').textContent='这封信附上了对应的回听链接，请将下载的文件保存在自己手中。';
+$('previewLetter').onclick=()=>{
+ const i=+$('prompt').value,tour=ex[i],at=steps[i],answer=field.value.trim();
+ if(!answer){
+  $('status').textContent='请先写下一段愿意与大家分享的回答。';
+  field.setAttribute('aria-invalid','true');
+  field.focus();
+  return;
+ }
+ if(!window.THFPost){
+  $('status').textContent='预览暂时不可用。请先复制正文留存，再刷新页面重试。';
+  return;
+ }
+ const [n,t]=tour.stops[at];
+ const date=new Date().toLocaleDateString('zh-CN',{timeZone:'Asia/Shanghai',year:'numeric',month:'long',day:'numeric'});
+ const route=PIE.site+'five.html#'+tour.id+'&step='+(at+1);
+ const body=[
+  '**'+date+'（北京时间） · '+tour.name+'**',
+  tour.prompt,'**致 2032 年的我**',window.THFPost.literal(answer),
+  '[重走展览路线]('+route+')　[回听 '+PIE.label(PIE.byId.get(n))+' '+time(t)+']('+PIE.site+link(n,t)+')'
+ ].join('\n\n');
+ window.THFPost.preview({title:'[十年之约] '+tour.name+' · 致 2032 年的自己',body,template:'letter.md'});
 };
 window.addEventListener('hashchange',read);read();
 })();

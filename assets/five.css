@@ -42,10 +42,26 @@ h2{font-size:clamp(29px,2.9vw,38px)}
 .bottom{border-top:1px dashed var(--line);padding-top:16px;color:#175651}
 .routes a:hover,.routes button:hover,.question:hover{color:#82301a;text-decoration:underline}.routes .go:hover{background:#752518;color:white}
 .question{font:600 18px/1.65 var(--serif)}.question small{display:block;font:13px/2.5 system-ui;color:var(--red)}
-.letter{padding:85px 0;margin:0 auto}.letter h2{margin-top:19px}.letter p{color:#c4d3c8}.letter label{font-size:14px;color:var(--sun)}
-textarea,select{display:block;cursor:text;border-radius:6px;border:1px solid #dee3d466;background:#f7fffb08;color:white;padding:12px;width:100%;margin:9px 0 16px;font-size:16px;resize:vertical}
-.letter>div{min-width:0}select{cursor:pointer;text-overflow:ellipsis}option{background:var(--ink)}textarea::placeholder{color:#bfd6ca}
-#status{font-size:13px}footer{border-top:1px solid #d3e4cf38;border-bottom:none;justify-content:flex-start;flex-wrap:wrap}
+.letter{padding:85px 0;margin:0 auto}.letter h2{margin-top:19px}.letter p{color:#d0dfd4}.letter>div{min-width:0}
+#letterNotice{font-size:14px;border-left:2px solid #e18e61;padding-left:15px;margin-block:24px 17px}
+#letterNotice strong{display:block;color:var(--sun);font-weight:600}
+.backToBoard{font-size:15px;color:var(--sun);display:inline-block;padding-block:6px}
+.backToBoard:hover,.stationery a:hover{text-decoration:underline;text-underline-offset:4px}
+.stationery{background:#fffcf3;color:var(--ink);padding:clamp(23px,3vw,36px);border-radius:4px;position:relative}
+.stationery:before{content:"";position:absolute;inset:0 0 auto;height:6px;background:repeating-linear-gradient(-50deg,#ac4334 0 12px,transparent 12px 21px,#225349 21px 33px,transparent 33px 42px)}
+.letterTop,.enclosure{display:flex;gap:6px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.stationery label{font-size:15px;color:var(--red);font-weight:600}
+#prompt{border-radius:5px;border:1px solid #bdb39e;color:var(--ink);background:#f9f4e9;padding:7px;max-width:100%;font-size:16px}
+#letterQuestion{margin:14px 0 16px;padding-bottom:16px;border-bottom:1px solid var(--line);font:600 clamp(18px,1.6vw,21px)/1.65 var(--serif);color:var(--ink)}
+#response{display:block;cursor:text;border:none;border-radius:0;background:repeating-linear-gradient(transparent 0 31px,#d3c9b688 31px 32px);color:var(--ink);padding:0 2px;width:100%;margin:9px 0;font:17px/32px var(--serif);resize:vertical}
+#response::placeholder{color:#716955}
+.enclosure,.stationery small,.stationery noscript{font-size:13px;color:#5f594c}.stationery small,.stationery noscript{display:block;margin-top:11px;line-height:1.65}
+.stationery a,.stationery a:hover{color:var(--red)}
+#letterCount{font-family:ui-monospace,monospace}
+#previewLetter{width:100%;background:var(--red);color:#fff8e7;margin-top:20px}
+#previewLetter:hover{background:#802511}
+#status{font-size:14px;color:var(--red);margin:10px 0 0}#status:empty{display:none}
+footer{border-top:1px solid #d3e4cf38;border-bottom:none;justify-content:flex-start;flex-wrap:wrap}
 @media(max-width:920px){.wrap{width:92%}.banner{padding-inline:0}#show,.letter{column-gap:4%}#tours button{font-size:14px}#fragment{padding:20px}}
 @media(max-width:770px){header nav a{display:none}.wrap{width:89%}.banner{position:relative;padding:42px 0}.seal{position:absolute;right:-3%;width:38%;top:21%}h1{font-size:8.7vw}.eyeline{font-size:12px}#show,.letter{grid-template-columns:100%;margin-top:32px;gap:22px}#fragment{grid-area:auto}.heading{display:block}.heading span{display:block}.heading span:last-child{font-size:12px}#tours button{font-size:13px;line-height:1.5;padding:9px 0}#tours button span{display:block;font:italic 14px/1.7 Georgia,serif}.paper{padding:30px 0}.letter{padding:23px 0 38px}.letter p{margin:12px 0}header,footer{font-size:13px;gap:9px;flex-wrap:wrap}footer{column-gap:20px}}
 @media(max-width:505px){.banner .eyeline{letter-spacing:0;font-size:10px}.seal{top:25%;width:39%}.banner p{font-size:15px;margin-bottom:24px}.banner h1{font-size:10.3vw;line-height:1.35}.seal small{display:none}#tours button{font-size:12px}#rail button{gap:12px;font-size:15px}#fragment h3{font-size:21px}.routes{font-size:13px}.routes .go{padding-inline:11px}header{font-size:12px}[data-museum]{padding:5px 9px}}

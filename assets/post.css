@@ -1,0 +1,26 @@
+#postReview{position:fixed;inset:0;margin:auto;box-sizing:border-box;padding:clamp(18px,3vw,32px);width:min(94%,640px);max-width:none;max-height:92vh;max-height:92dvh;overflow:auto;overscroll-behavior:contain;color:#193933;background:#fffaf0;border:1px solid #cfc4ad;box-shadow:0 18px 65px #061c1b44;border-radius:7px;font:15px/1.65 system-ui,"PingFang SC","Microsoft Yahei",sans-serif}
+#postReview::backdrop{background:#092222ae}
+#postReview [hidden]{display:none!important}
+#postReview button,#postReview a{font:inherit;color:#195349;cursor:pointer;text-decoration:none;background:none;border:0;padding:0}
+#postReview button:disabled{opacity:.45;cursor:default}
+#postReview button:not(:disabled):hover,#postReview a:hover{text-decoration:underline;text-underline-offset:4px}
+#postReview .post-top,#postReview .post-actions,#postReview .post-end{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#postReview .post-top{font-size:13px;color:#953820;border-bottom:1px solid #ccbea4;padding-bottom:7px}
+#postReview #postClose{font-size:28px;line-height:1;min-width:32px;min-height:32px}
+#postReview #postTitle{font:650 clamp(20px,3vw,25px)/1.45 var(--serif);margin:16px 0 6px;overflow-wrap:anywhere}
+#postReview p,#postReview label{font:14px/1.72 system-ui,"PingFang SC","Microsoft Yahei",sans-serif;color:#564f43;display:block;margin:0 0 10px}
+#postReview #postBody{box-sizing:border-box;display:block;width:100%;color:#17342e;background:#fffdf9;text-align:left;resize:vertical;border-radius:4px;padding:12px 14px;border:1px solid #cfc4ad;cursor:text;font:15px/1.6 system-ui,"PingFang SC","Microsoft Yahei",sans-serif;max-height:32vh;overflow-wrap:anywhere}
+#postReview .post-check{display:flex;align-items:flex-start;gap:9px;margin-block:16px 13px;color:#752e1c;cursor:pointer}
+#postOK{width:18px;height:18px;flex:none;margin:3px 0 0;accent-color:#1a5549;cursor:pointer}
+#postReview .post-actions{align-items:stretch;flex-wrap:wrap}
+#postReview .post-actions button{min-height:46px;padding:9px 12px;border:1px solid #24574e;border-radius:5px}
+#postReview #postSend{background:#14493f;color:#fff9ee;flex:1;font-weight:600}
+#postReview #postHint{margin:12px 0 0;color:#904029}
+#postReview #postHint button{display:block;text-decoration:underline;padding:6px 0}
+#postReview .post-end{border-top:1px solid #d7cdb9;padding-top:13px;margin-top:17px;font-size:14px}
+@media(max-width:390px){#postReview .post-actions{display:grid;grid-template-columns:1fr}}
+#postReview[open]{display:block;z-index:9999}
+#postText{padding:12px 16px;max-height:31vh;overflow:auto;background:#fffdf8;border-left:3px solid #af492d;white-space:pre-wrap;overflow-wrap:anywhere;font:16px/1.6 var(--serif)}
+#postSource{margin:8px 0 0;color:#195349;font-size:14px}
+#postSource summary{cursor:pointer}
+#postSource[open] #postBody{margin-top:6px}

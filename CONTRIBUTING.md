@@ -1,10 +1,10 @@
-# 每周更新与听众纠错
+# 每周更新与听友共建
 
-[听众首页](README.md) · [校审记录](review/README.md)
+[听众首页](https://www.x-lab.info/Tech-Human-Future/) · [听友共建](https://www.x-lab.info/Tech-Human-Future/community.html) · [公开讨论](https://github.com/X-lab2017/Tech-Human-Future/issues) · [校审记录](review/README.md)
 
 ## 更新一期
 
-由维护者按周发起。先看[节目订阅源](https://proxy.wavpub.com/pie.xml)、[节目主页](https://wav.pub/p/pie)与仓库最近一期。如果已有节目，先核查是否需要校订。没有新节目就不用提交。特别篇与番外独立编号，不占用正片的下一期。
+由维护者按周发起。先看[节目订阅源](https://proxy.wavpub.com/pie.xml)、[节目主页](https://wav.pub/p/pie)与仓库最近一期。如果已有节目，先核查是否需要校订。没有新节目时可单独处理听友来信和已核实的修订。特别篇与番外独立编号，不占用正片的下一期。
 
 1. 从上游字幕或已获授权的节目原音取得本期 SRT。核对开头、结尾、期号和时长。保留原件，不以节目简介还原发言。
 2. 在本地 `inbox/` 放入单集 SRT 和元数据 JSON。按北京时间填写发布日期，网址使用节目发布方提供的实际链接。按原音核过的分章用相对秒数。没有分章时只填 `group`，暂以整期为入口。
@@ -71,7 +71,7 @@ python3 tools/pie.py check
 3. [乱弹人生地图](https://www.x-lab.info/Tech-Human-Future/map.html)按“城市与区域”分组匹配。新增地点在 `assets/places.js` 补近似坐标。城市被提及不等同于有人去过，标注亲历、阅读或记忆需核对叙述上下文。地图底图来源和说明见 `assets/coasts.js`。
 4. [乱弹金句馆](https://www.x-lab.info/Tech-Human-Future/quotes.html)在 `assets/lines.js` 记录短摘句。核对起始字幕和连续文字，标点可整理，编辑解读另放。正式对外引用前请回听原音。
 5. [乱弹实验室](https://www.x-lab.info/Tech-Human-Future/lab.html)的八个实验在浏览器中重算。新一期可能改变某一历史节点占当前总量的比例。CSV 反映打开时的数据与选项。
-6. [五周年特展](https://www.x-lab.info/Tech-Human-Future/five.html)和星图的馆际导览共用 `assets/exhibits.js`。保持路线标识与旧站序稳定。展品页按时间读取整段字幕，跨期串联、标题和提问属于编辑文字。手册印章和收藏由听众浏览器保存，给未来的信仅在页面暂存，由听众下载保管。
+6. [五周年特展](https://www.x-lab.info/Tech-Human-Future/five.html)和星图的馆际导览共用 `assets/exhibits.js`。保持路线标识与旧站序稳定。展品页按时间读取整段字幕，跨期串联、标题和提问属于编辑文字。手册印章和收藏保存在听众浏览器中。“写给十周年的自己”是公开信，听友在 GitHub 确认提交后即可公开讨论。
 
 改动后在仓库根目录核对内容、链接和路由。配合原有 build、check 步骤运行下列测试。
 
@@ -86,10 +86,29 @@ for test_file in tests/*.cjs; do node "$test_file" || exit 1; done
 
 首页先读最新节目。播放、跳转话题和变速在当前页完成，收听位置在本机最多保留五期。新一期不必等待人工选段即可上线。默认显示前、中、后话题，编辑可在 `assets/onair.js` 的 `themes` 为该期补充精选问题和起点。使用节目自有音频 URL，不把节目文件放进 Git。
 
-- 从读稿页的“提名金句”进入[听友提名](https://www.x-lab.info/Tech-Human-Future/community.html)，选取连续字幕、回听后填写理由。也可在金句馆直接推荐或提出校订。收藏和自选三句为本机操作。转发片单只分享选出的条目，不携带访客身份。
-- 通过小宇宙评论区或听友群看到的推荐，需要人工整理。不会自动读取平台评论或群聊。站外内容先征得对方同意再转述，不摘录听众个人信息。GitHub 公开提名用标题前缀 `[乱弹金句]`，纠错用 `[乱弹勘误]`。支持数用于发现值得回听的候选。
-- 每周更新时，按期号和时间合并重复提名，回到原音检查文字、上下文和是否是转述。保留限定词和玩笑的背景，未核实的不标“已听校”。通过后将摘句追加到 `assets/lines.js`，旧条目不重新编号，记录对应公开提名链接。欢迎补充未获高赞、能带来不同视角的片段。
-- [来访足迹](https://www.x-lab.info/Tech-Human-Future/stats.html)提供独立的本地模拟视图。当前公开版默认关闭采集。自托管、测试和上线检查见 [analytics/README.md](analytics/README.md)。不要向仓库上传访问日志、数据文件或密钥。
+[来访足迹](https://www.x-lab.info/Tech-Human-Future/stats.html)提供独立的本地模拟视图。当前公开版默认关闭采集。自托管、测试和上线检查见 [analytics/README.md](analytics/README.md)。不要向仓库上传访问日志、数据文件或密钥。
+
+### 怎样参与公开讨论
+
+这里只接收公开投稿。请选择一类，先搜一搜有没有相同的问题。已有讨论可以直接在原帖回复。也可以从[仓库模板](https://github.com/X-lab2017/Tech-Human-Future/issues/new/choose)开始，保留标题前缀，便于听友回访。
+
+| 入口 | 标题前缀 | 一封来信写什么 |
+|---|---|---|
+| [提名金句](https://www.x-lab.info/Tech-Human-Future/community.html) | `[乱弹金句]` | 从读稿页或金句馆进入，选一段连续原话，注明期号、时间、回听情况和推荐理由。 |
+| [字幕勘误](https://www.x-lab.info/Tech-Human-Future/community.html?mode=fix) | `[乱弹勘误]` | 保留原句，写出建议改法和线索。不确定时标明需要复听的地方。 |
+| [写给十周年的自己](https://www.x-lab.info/Tech-Human-Future/five.html#letter) | `[十年之约]` | 选一个问题，写下今天的回答。发布当天就能读到，2032 年可回到同一帖续写，没有定时投递。 |
+| [听友来信](https://www.x-lab.info/Tech-Human-Future/community.html?mode=write) | `[听友来信]` | 聊节目、提选题、建展馆。写清一个问题或一项建议，可附相关节目和公开资料。 |
+
+**账号、标题、正文和回复都会公开。** 不提供私信或非公开寄存。请勿填写自己或他人的电话、住址、邮箱等私人信息。不要转贴聊天记录。小宇宙评论、微信群消息、个人收藏和自选片单都不会自动成为仓库投稿。
+
+在官网预览并确认内容适合公开，再前往 GitHub。暂时无法访问 GitHub 时，可以先复制公开稿，稍后自行登录仓库提交。**以 GitHub 创建 Issue 并给出编号为准。** 官网不会代发。请保留编号或帖子链接，到[公开进展](https://www.x-lab.info/Tech-Human-Future/community.html#board)回访。点击加载可查看近期公开讨论的状态，完整记录以原帖为准。
+
+### 节目组每周如何处理
+
+1. **看新帖和新回复。** 更新节目时检查[最近更新的讨论](https://github.com/X-lab2017/Tech-Human-Future/issues?q=is%3Aissue+sort%3Aupdated-desc)，包括已关闭帖中的补充。遇到私人信息，先处理误发，提醒发帖人移除，勿将原文复制进回复、网站或 Git 历史。重复投稿在原帖之间互相给出编号，说明后续集中讨论的位置。
+2. **在原帖说明进展。** 需要复听或缺少资料，写明还要核实什么。提名按期号、时间回听，核对上下文、转述、限定词和玩笑背景。👍 供选编参考，未核实的内容不标“已听校”。勘误按下节处理。选题和展馆建议说明可行的下一步或暂缓原因。公开信保留供后续对读，无须当作待修复的问题。
+3. **落实后给出可查的结果。** 金句入选时更新 `assets/lines.js`，保留旧编号。修订或新增内容通过检查并上线后，在原帖回复改了什么，附可打开的节目时间、展品链接或提交记录。暂不采纳也说清理由。处理完成或重复的帖子可在说明去向后关闭。关闭本身不代表采纳。
+4. **让官网也能看到进展。** 选取已落实的结果，在 `assets/board.js` 的 `replies` 数组中填入真实 Issue 编号 `number`、编辑自写的一句说明 `text` 和本站相对链接 `href`。只写结果和出处，不搬运账号、头像或来信全文。发布前检查编号能回到原帖、链接能到达对应修改，发布后再从官网复核。
 
 ## 收到纠错
 

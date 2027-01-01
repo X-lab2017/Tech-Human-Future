@@ -4,7 +4,7 @@
 
 **[收听最新一期](https://www.x-lab.info/Tech-Human-Future/)**　·　[思想博物馆](https://www.x-lab.info/Tech-Human-Future/index.html#halls)　·　**[五周年特展《乱弹五年，回到未来》](https://www.x-lab.info/Tech-Human-Future/five.html)**　·　[搜全文与回听](https://www.x-lab.info/Tech-Human-Future/listen.html)
 
-[听友提名与校订](https://www.x-lab.info/Tech-Human-Future/community.html)　·　[来访足迹](https://www.x-lab.info/Tech-Human-Future/stats.html)　·　[统计接入说明](analytics/README.md)
+[听友共建](https://www.x-lab.info/Tech-Human-Future/community.html)　·　[写给十周年的自己](https://www.x-lab.info/Tech-Human-Future/five.html#letter)　·　[来信与回音](https://www.x-lab.info/Tech-Human-Future/community.html#board)　·　[来访足迹](https://www.x-lab.info/Tech-Human-Future/stats.html)　·　[统计接入说明](analytics/README.md)
 
 [乱弹星图](https://www.x-lab.info/Tech-Human-Future/stars.html)　·　[乱弹声纹](https://www.x-lab.info/Tech-Human-Future/soundprint.html)　·　[乱弹书房](https://www.x-lab.info/Tech-Human-Future/library.html)　·　[乱弹金句馆](https://www.x-lab.info/Tech-Human-Future/quotes.html)　·　[乱弹人生地图](https://www.x-lab.info/Tech-Human-Future/map.html)　·　[乱弹实验室](https://www.x-lab.info/Tech-Human-Future/lab.html)
 
