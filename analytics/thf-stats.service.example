@@ -1,0 +1,33 @@
+# Copy outside the web root to /etc/systemd/system/thf-stats.service.
+# Adjust the group to the account used by the Nginx workers.
+[Unit]
+Description=THF aggregated visit counts
+After=local-fs.target
+
+[Service]
+Type=simple
+User=thf-stats
+Group=www-data
+WorkingDirectory=/opt/thf-stats
+StateDirectory=thf-stats
+StateDirectoryMode=0700
+RuntimeDirectory=thf-stats
+RuntimeDirectoryMode=0750
+UMask=0077
+Environment=ENABLED=false
+Environment=THF_GEO=off
+EnvironmentFile=-/etc/thf-stats.env
+ExecStart=/usr/bin/node /opt/thf-stats/local.mjs
+Restart=on-failure
+RestartSec=10
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_UNIX
+
+[Install]
+WantedBy=multi-user.target

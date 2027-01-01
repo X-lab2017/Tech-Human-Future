@@ -6,14 +6,6 @@ const D=PIE.episodes;
 const link=(e,t=0)=>'listen.html?ep='+encodeURIComponent(e.n)+'&amp;t='+t;
 const last=D.at(-1);
 $('range').textContent=D[0].date+' 至 '+last.date+'　·　共 '+D.length+' 期';
-const wave=Array.from({length:85},(_,j)=>{
- const i=j/84, a=.30+.40*Math.sin(5*Math.PI*i)**2+.27*Math.sin(13*i)**2;
- const h=Math.round(9+82*a*(.21+.79*Math.cos(j*7.8+j*j*.37)**2));
- return '<i class="'+(j<23?'hot':'')+'" style="height:'+h+'%"></i>'
-}).join('');
-$('latest').innerHTML='<div class="stamp"><b>最新一期　'+PIE.label(last)+'</b><span>'+last.date+'</span></div>'+
- '<h2><a href="'+link(last)+'">'+esc(last.title)+'</a></h2><p>'+last.ch.slice(0,4).map(c=>'<a href="'+link(last,c[0])+'">'+esc(c[1])+'</a>').join('　/　')+'</p>'+
- '<div class="wave" aria-hidden="true">'+wave+'</div><div class="tools"><a class="primary" href="'+link(last)+'">读稿与回听 <span>'+time(last.d)+'</span></a><a href="'+esc(last.homepage)+'" target="_blank" rel="noopener">原节目页</a></div>';
 function search(q) {
  const t=q.trim();
  if(!t) return;

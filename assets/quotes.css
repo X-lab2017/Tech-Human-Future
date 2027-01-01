@@ -28,3 +28,22 @@ footer{padding:31px 0;border-top:1px solid var(--rule)}#msg{position:fixed;botto
 @media(max-width:900px){#cards{grid-template-columns:repeat(2,1fr)}.gallery{gap:4%}.actions,.pager,#formats{gap:7px;font-size:13px}.panel{margin:20px 0}}
 @media(max-width:720px){.gallery{display:flex;flex-direction:column;align-items:stretch;padding-top:28px;gap:23px}.copy{display:contents}.tag,h1,.copy>p:first-of-type{order:-1}.copy>p:first-of-type{font-size:15px;margin-top:-20px}h1{font-size:39px;margin:-16px 0 0}.display{order:-1}#print{width:min(89vw,52vh)}.panel,#formats,.note{margin:0}.panel p{font-size:15px}.formats small{display:block;margin-bottom:8px}.gallery{padding-bottom:38px}header .bound{min-height:58px}header .bound>a{font-size:15px}nav a:nth-child(2){display:none}nav,footer{gap:14px;font-size:13px}#cards{grid-template-columns:1fr}.actions a,.actions button,#filters button{padding:7px 11px}#filters{font-size:13px}}
 @media(max-width:400px){nav a:first-child{display:none}}
+#propose{display:flex;gap:18px;flex-wrap:wrap;margin-top:19px;font-size:14px;color:var(--red)}
+#near{gap:9px 18px}#near,.options,#filters,.actions{flex-wrap:wrap}
+#when{font:14px system-ui;border:1px solid var(--rule);padding:6px;color:var(--ink);border-radius:4px;background:#fffaf2;margin-left:auto}
+.ballot{background:#143f38;color:var(--bg);padding:23px 28px;border-radius:8px;display:flex;justify-content:space-between;align-items:center;gap:20px}
+.ballot strong{font:600 21px var(--serif)}.ballot p{color:#d6e3d8;margin-top:7px;font-size:14px}
+.ballotLinks,#picks{display:flex;gap:12px;flex-wrap:wrap}.ballotLinks a{font-size:14px;white-space:nowrap;color:#ffdbaf}
+#resultCount{margin-bottom:15px;color:var(--muted);font-size:13px}
+#selected:not([hidden]),#incoming:not([hidden]){display:flex;gap:11px;align-items:center;flex-wrap:wrap;background:#f1e4ce;padding:13px 18px;margin:12px 0;font-size:14px;border-radius:5px}
+#selected{position:sticky;top:5px;z-index:2;box-shadow:0 5px 15px #35230616}
+#picks{gap:6px}#picks button,#copyPicks,#resetWall{border:1px solid #9b715a;border-radius:24px;padding:5px 11px}#copyPicks{background:var(--red);color:white}#pickedCount{font-size:13px}
+#cards article{display:flex;flex-direction:column;align-items:stretch;background:#fffbf5;border:1px solid var(--rule);position:relative}
+#cards button[data-quote]{flex:1;border:0;background:transparent;padding:21px;overflow-wrap:anywhere}
+#cards button.pick{position:absolute;right:14px;bottom:16px;padding:6px 10px;font-size:13px;border-radius:25px;color:var(--red)}
+#cards button.pick[aria-pressed=true]{background:var(--red);color:white}#cards button.pick:hover{transform:none}
+#cards article:hover{border-color:#b8907b}#cards button[data-quote]:hover{transform:none}
+#more{display:block;margin:30px auto;border-radius:32px;border:1px solid;padding:10px 25px}#more[hidden]{display:none}
+@media(max-width:990px){.ballot{display:block}.ballotLinks{margin-top:11px}#when{margin-left:0}}
+@media(max-width:720px){.ballot{padding:16px 19px}.ballot strong{font-size:18px}#selected:not([hidden]){gap:7px;padding:10px;font-size:12px}.options{margin:16px 0}.options input{width:55%}#near a{font-size:13px}#cards article button[data-quote]{padding:18px}#cards button.pick{bottom:13px}}
+@media(max-width:350px){#cards button.pick{font-size:12px;right:6px}#cards span{font-size:11px}}

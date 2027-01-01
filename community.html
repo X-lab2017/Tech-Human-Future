@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="x-dns-prefetch-control" content="off">
+<meta name="theme-color" content="#f6f1e7">
+<title>听友提名 · 乱弹金句馆</title>
+<meta name="description" content="从《后互联网时代的乱弹》里挑一句值得回听的话，提名听友精选，或帮忙纠正一处字幕。">
+<link rel="stylesheet" href="assets/community.css">
+<script defer src="assets/catalog.js"></script>
+<script defer src="assets/core.js"></script>
+<script defer src="assets/lines.js?v=3"></script>
+<script defer src="assets/community.js"></script>
+<script defer src="assets/museum.js?v=3"></script>
+<script defer src="assets/visits.js"></script></head>
+<body>
+<header><div class="wrap bar">
+  <a href="index.html" class="brand">←　后互联网时代的乱弹</a>
+  <nav><a href="quotes.html">乱弹金句馆</a><a href="#rules">如何入选</a><button data-museum>参观手册 ↗</button></nav>
+</div></header>
+<main class="wrap">
+  <section class="intro">
+    <div>
+      <div class="kicker">04　/　乱弹金句馆　·　听友共建</div>
+      <h1>听友提名</h1>
+      <p>哪句话，让你把进度条往回拖了几秒？</p>
+    </div>
+    <svg viewBox="0 0 254 142" width="254" height="142" aria-hidden="true">
+      <g fill="none" stroke="currentColor" stroke-width="1.6">
+        <g id="waves"><path d="M1 60c42-32 73 24 124-7M1 70c42-32 73 24 124-7M1 80c42-32 73 24 124-7M1 90c42-32 73 24 124-7"/></g>
+        <circle cx="180" cy="71" r="66"/><circle cx="180" cy="71" r="60" stroke-dasharray="1.6 3.5"/><circle cx="180" cy="71" r="48"/>
+      </g>
+      <g transform="rotate(-12,180,71)" fill="currentColor" text-anchor="middle">
+        <text x="180" y="59" font-size="12" font-family="monospace">T H F</text>
+        <text x="180" y="88" font-size="23" font-weight="700">听友来信</text>
+      </g>
+    </svg>
+  </section>
+  <noscript>请开启 JavaScript 来挑选字幕，也可以<a href="listen.html">打开历年节目</a>回听。</noscript>
+  <div class="desk">
+    <section class="source" aria-labelledby="sourceTitle">
+      <div class="heading"><h2 id="sourceTitle"><i>01</i> 选一句话</h2><a id="wall" href="quotes.html#wall">从摘句墙挑一句 ↗</a></div>
+      <form id="jump" autocomplete="off">
+        <div class="row">
+          <select id="year" aria-label="节目年份"></select>
+          <select id="episode" aria-label="节目期号和标题"></select>
+        </div>
+        <div class="row">
+          <label for="time">跳到</label>
+          <input id="time" type="text" value="00:00:00" aria-describedby="timeHint" aria-label="节目时间" maxlength="12">
+          <button type="submit">定位</button>
+          <a id="listen" target="_blank" rel="noopener noreferrer" href="listen.html">▷ 读稿回听</a>
+        </div>
+        <p id="timeHint" class="small">可输入时:分:秒、分:秒或总秒数</p>
+      </form>
+      <div id="load" role="status">正在翻开本期文字稿…</div>
+      <button id="retry" hidden>重新载入</button>
+      <div id="picker" hidden>
+        <div class="tools">
+          <button id="prev">← 上一句</button>
+          <span id="count" aria-live="polite"></span>
+          <button id="next">下一句 →</button>
+        </div>
+        <div id="cues" role="group" aria-label="字幕上下文，点一句重新选择起点"></div>
+        <div class="tools">
+          <button id="less">− 收回末句</button>
+          <button id="more">＋ 再选下一句</button>
+        </div>
+        <p class="small">点字幕换起点，可连选 1 到 6 条。字幕含机器转写，引用前请核对原音。</p>
+      </div>
+    </section>
+    <section class="sheet" aria-labelledby="sheetTitle">
+      <div class="heading"><h2 id="sheetTitle"><i>02</i> 写张卡片</h2>
+        <select id="mode" aria-label="卡片用途">
+          <option value="pick">提名听友精选</option><option value="fix">纠正文字</option>
+        </select>
+      </div>
+      <fieldset id="editor" disabled>
+        <div class="origin"><b id="where"></b><a id="original" hidden>查看原卡 ↗</a></div>
+        <label for="excerpt" class="sr">摘句，可从首尾删短，保留连续原文</label>
+        <textarea id="excerpt" rows="3" spellcheck="false" aria-describedby="excerptHint"></textarea>
+        <div class="trim"><span id="excerptHint" class="small">可删去首尾、调整标点，保留连续原文。</span><button id="reset">还原摘句</button></div>
+        <div class="reason"><label for="reason" id="reasonLabel">为什么选这句？</label><span id="length">0 / 100</span></div>
+        <textarea id="reason" maxlength="100" rows="3" placeholder="它让你想起了什么？" required></textarea>
+        <label class="check"><input id="heard" type="checkbox"> 我已回听并核对这段原音</label>
+        <p id="error" role="alert"></p>
+        <button id="copy">复制卡片</button>
+        <p id="feedback" role="status"></p>
+        <details id="manual">
+          <summary>预览全文或手动复制</summary>
+          <textarea readonly id="preview" rows="6" aria-label="完整卡片"></textarea>
+        </details>
+        <p class="send">把卡片粘贴到<a id="xiaoyuzhou" href="https://www.xiaoyuzhoufm.com/podcast/6252b281d32de5100e54352d" target="_blank" rel="noopener noreferrer">小宇宙 ↗</a>的本期评论区，或发到听友微信群。打开节目主页后，按期号找到对应单集。</p>
+        <div class="public">
+          <button id="github">在 GitHub 打开草稿 ↗</button>
+          <p class="small">点开后，卡片内容会传给 GitHub 预填。请登录核对。提交后账号与内容将公开，草稿链接请勿转发。</p>
+        </div>
+      </fieldset>
+      <p class="privacy">请勿填写私人联系方式。本站不会代发，也不会自动收集评论或群消息。离开前请自行复制留存。</p>
+    </section>
+  </div>
+  <section id="rules">
+    <div>
+      <div class="kicker">听友精选　/　入选说明</div>
+      <h2>怎样走进金句馆？</h2>
+      <p>请保留原话、期号和时间，把个人感受写在引文外。筛选时先回听原音、核对上下文，再看摘句能否独立读懂、推荐理由是否具体。相同片段可在已有提名下补充理由。</p>
+    </div>
+    <div class="vote">
+      <a id="vote" href="https://github.com/X-lab2017/Tech-Human-Future/issues?q=is%3Aissue+in%3Atitle+%22%5B%E4%B9%B1%E5%BC%B9%E9%87%91%E5%8F%A5%5D%22+sort%3Areactions-%2B1-desc" target="_blank" rel="noopener noreferrer">看公开提名，投一票 ↗</a>
+      <p>列表只展示 GitHub 上的公开提名。登录后，给提名正文点 👍。列表按 👍 数量排序，作为选编参考。提名或获赞都不保证入选。</p>
+    </div>
+  </section>
+</main>
+<footer class="wrap"><a href="index.html#halls">逛六馆</a><a href="quotes.html">乱弹金句馆</a><a href="five.html">五周年特展</a><a href="listen.html">全文搜索</a></footer>
+</body></html>

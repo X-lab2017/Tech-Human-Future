@@ -82,13 +82,22 @@ for test_file in tests/*.cjs; do node "$test_file" || exit 1; done
 
 上线后从星图进入一处展品，用参观手册返回，检查先前的词条、年份或路线步骤是否恢复。另抽查新一期在读稿、声纹票根和实验室中的定位。每周由节目组发起更新。
 
+## 首页和听友共建
+
+首页先读最新节目。播放、跳转话题和变速在当前页完成，收听位置在本机最多保留五期。新一期不必等待人工选段即可上线。默认显示前、中、后话题，编辑可在 `assets/onair.js` 的 `themes` 为该期补充精选问题和起点。使用节目自有音频 URL，不把节目文件放进 Git。
+
+- 从读稿页的“提名金句”进入[听友提名](https://www.x-lab.info/Tech-Human-Future/community.html)，选取连续字幕、回听后填写理由。也可在金句馆直接推荐或提出校订。收藏和自选三句为本机操作。转发片单只分享选出的条目，不携带访客身份。
+- 通过小宇宙评论区或听友群看到的推荐，需要人工整理。不会自动读取平台评论或群聊。站外内容先征得对方同意再转述，不摘录听众个人信息。GitHub 公开提名用标题前缀 `[乱弹金句]`，纠错用 `[乱弹勘误]`。支持数用于发现值得回听的候选。
+- 每周更新时，按期号和时间合并重复提名，回到原音检查文字、上下文和是否是转述。保留限定词和玩笑的背景，未核实的不标“已听校”。通过后将摘句追加到 `assets/lines.js`，旧条目不重新编号，记录对应公开提名链接。欢迎补充未获高赞、能带来不同视角的片段。
+- [来访足迹](https://www.x-lab.info/Tech-Human-Future/stats.html)提供独立的本地模拟视图。当前公开版默认关闭采集。自托管、测试和上线检查见 [analytics/README.md](analytics/README.md)。不要向仓库上传访问日志、数据文件或密钥。
+
 ## 收到纠错
 
 对照期号、时间和原音确定改动。保留 `originals/`，在 `subtitles/` 与 `transcripts/` 同步修订，更新对应年度目录的摘要与统计，另记修改前后文字、时间和核对依据。再运行 build 和 check，检索修正后的用词。仍有争议的专名先保留原文与时间，不替说话人补全意见。
 
 ## 更新在线门户
 
-门户直接使用根目录的 `index.html`、`listen.html`、`stars.html`、`soundprint.html`、`library.html`、`quotes.html`、`map.html`、`lab.html`、`five.html`、`assets/` 和 `.nojekyll`。只有静态文件，不依赖后端和私钥。[听众知识库](https://www.x-lab.info/Tech-Human-Future/) 由 GitHub Pages 提供。每周更新时先提交到 main，核对提交包含的文件，再将 gh-pages 快进到同一个提交。两个分支有分歧时先核对差异，不强推。
+门户直接使用根目录的 `index.html`、`listen.html`、`stars.html`、`soundprint.html`、`library.html`、`quotes.html`、`map.html`、`lab.html`、`five.html`、`community.html`、`stats.html`、`assets/` 和 `.nojekyll`。只有静态文件，不依赖后端和私钥。[听众知识库](https://www.x-lab.info/Tech-Human-Future/) 由 GitHub Pages 提供。每周更新时先提交到 main，核对提交包含的文件，再将 gh-pages 快进到同一个提交。两个分支有分歧时先核对差异，不强推。
 
 在已经提交并推送到 main 的工作副本中，可以用以下命令同步。命令先检查本地提交确实是主分支最新版本，再检查发布分支能否快进。
 

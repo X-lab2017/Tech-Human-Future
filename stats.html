@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#10353c"><meta name="referrer" content="no-referrer">
+<title>来访足迹 · 后互联网时代的乱弹</title>
+<link rel="stylesheet" href="assets/visitors.css">
+<script defer src="assets/visits.js"></script>
+<script defer src="assets/footprints.js"></script>
+<script defer src="assets/visitors.js"></script>
+<script defer src="assets/museum.js?v=3"></script></head>
+<body>
+<header class="bound"><a href="index.html">←　后互联网时代的乱弹</a><nav><a href="#channel">分享节目</a><a href="#privacy">统计说明</a><button data-museum>参观手册 ↗</button></nav></header>
+<main>
+<section class="banner"><div class="bound">
+<div class="overline">THF　 /　 来访观察　　·　　北京时间 UTC+8</div>
+<h1>来访足迹</h1>
+<p>一段谈话，在哪些地方、什么时间被人打开？</p>
+<div class="tabs"><div><button id="live" aria-pressed="true">官网数据</button><button id="sample" aria-pressed="false">试看看板 · 模拟</button></div><button id="download" hidden>下载汇总 CSV ↓</button></div>
+<div id="flag" role="status">正在检查统计服务…</div>
+<div id="counts"></div>
+</div></section>
+<div class="bound page">
+<section id="blank" hidden><h2>统计服务尚未接入</h2><p>开通后，这里会按天更新官网访问量。现在可以先用模拟数据查看图表和筛选方式。</p><button id="try">查看模拟数据 ↗</button></section>
+<div id="charts" hidden>
+ <div class="floating"><strong id="sourceTag"></strong><span id="dates"></span></div>
+ <section class="sheet">
+   <div class="hd"><h2>每天有多少次来访？</h2><div class="switch"><button data-range="7">7 日</button><button data-range="30" aria-pressed="true">30 日</button></div></div>
+   <p>点选日期查看浏览量。当天尚未结束，缺少统计的日期用斜纹表示。</p>
+   <div id="daily"></div><div class="axis"><span id="first"></span><strong id="dayInfo" role="status"></strong><span id="last"></span></div>
+ </section>
+ <div class="twins">
+  <section class="sheet"><div class="hd"><h2>从哪里来？</h2><span>近 30 日</span></div>
+   <div class="switch"><button id="local" aria-pressed="true">大陆省级分布</button><button id="world">国家和地区</button></div><div id="geo" class="ranks"></div><p id="scope"></p></section>
+  <section class="sheet"><div class="hd"><h2>从哪些入口来？</h2><span>近 30 日</span></div><div id="sources" class="ranks"></div><p>按分享标记或浏览器提供的来源分类。应用内转发可能隐藏来源，直接访问也可能来自听友群。</p></section>
+ </div>
+ <section class="sheet"><div class="hd"><h2>一周里，哪一刻最热闹？</h2><span>近 30 日</span></div>
+  <p>按星期和小时累计浏览量。颜色越深，访问越集中。点选色块查看具体时段。</p>
+  <div class="scroll"><div id="heat"></div></div><div class="axis"><strong id="slotInfo" role="status"></strong><span>少 <i></i> 多</span></div>
+ </section>
+ <section class="sheet"><div class="hd"><h2>大家喜欢逛哪儿？</h2><span>近 30 日</span></div><div id="rooms" class="ranks"></div><p>按打开页面的次数统计。站内切换章节、星点与摘句不会重复计数。</p></section>
+</div>
+<section id="channel" class="sheet"><div class="hd"><h2>从听友群带朋友来</h2></div>
+ <p>为不同渠道生成分享链接。链接只带渠道名，没有个人编号。统计启用后，愿意参与的访客将按所选渠道计入汇总。</p>
+ <div class="share"><label>分享去处<select id="destination"><option value="index">节目首页</option><option value="community">听友共建</option><option value="quotes">金句馆</option><option value="stars">乱弹星图</option><option value="five">五周年特展</option></select></label>
+ <label>发布渠道<select id="via"><option value="wechat">微信</option><option value="xiaoyuzhou">小宇宙</option><option value="bilibili">哔哩哔哩</option><option value="podcast">其他播客平台</option><option value="social">其他社交平台</option><option value="github">GitHub</option></select></label><input id="link" aria-label="带渠道的分享链接" readonly><button id="copy">复制链接</button></div><span id="msg" role="status"></span>
+</section>
+<section id="privacy" class="sheet"><h2>哪些信息会被统计？</h2>
+<p id="state"></p><div id="settings" hidden><button id="deny">不参与或撤回</button><button id="accept">同意参与</button></div>
+<p>只统计在本站同意参与后打开的页面。刷新可能再次计数，同一页面内操作不会新增浏览量。PV 是网页浏览次数，无法据此推算独立听众、播客播放量或收听时长。累计从首个记录日起算。</p>
+<p>统计服务由节目组自托管。启用地区识别后，在服务器本地把网络出口 IP 换算为国家或地区，中国大陆仅细分到省级。运营商、代理和出差会影响判断，地区不代表居住地。近 30 日累计少于 5 次的来源和地区合并显示。</p>
+<p>统计库只保留每日总量和最近 30 日各维度的独立计数，不存原始 IP、定位坐标、完整来源链接、访客编号或逐人轨迹。收听进度、收藏与参观印章只存在浏览器中。撤回会停止后续上报，无法从已汇总的数据中单独找出某一次来访。</p>
+<p><a href="https://github.com/X-lab2017/Tech-Human-Future/tree/main/analytics">查看统计口径与自托管说明 ↗</a>　<a href="community.html">加入听友共建 ↗</a></p>
+</section>
+</div></main>
+<footer class="bound"><a href="index.html">回去听最新一期 ↗</a><a href="index.html#halls">参观思想博物馆 ↗</a></footer>
+</body></html>

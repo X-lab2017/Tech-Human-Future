@@ -268,7 +268,8 @@ def markdown(indexes,eps,guides,root=ROOT):
     lead=eps[-1]
     y=lead['date'][:4]
     main=[f"# {SHOW}","","一座持续生长的思想博物馆。自由轻松聊科技、人与未来。","",
-          f"**[进入思想博物馆]({SITE})**　·　**[五周年特展《乱弹五年，回到未来》]({SITE}five.html)**　·　[搜全文与回听]({SITE}listen.html)","",
+          f"**[收听最新一期]({SITE})**　·　[思想博物馆]({SITE}index.html#halls)　·　**[五周年特展《乱弹五年，回到未来》]({SITE}five.html)**　·　[搜全文与回听]({SITE}listen.html)","",
+          f"[听友提名与校订]({SITE}community.html)　·　[来访足迹]({SITE}stats.html)　·　[统计接入说明](analytics/README.md)","",
           "　·　".join(f"[乱弹{title}]({SITE}{page}.html)" for page,title in (
               ("stars","星图"),("soundprint","声纹"),("library","书房"),("quotes","金句馆"),("map","人生地图"),("lab","实验室"))),"",f"[节目主页](https://wav.pub/p/pie)　·　[订阅 RSS]({feed})　·　[听单](#跟着一个问题听)　·　[主题](#按兴趣找节目)　·　[历年节目单](#按年份找节目)","",
           f"## 最新一期　{md(name(lead))}","",f"{lead['date']}　·　{clock(lead['duration'])}　·　[边听边读]({listen(lead)})　·　[打开节目页]({lead['homepage']})　·　[读文字稿]({paths(lead)[2]})　·　[查看字幕]({paths(lead)[1]})",""]

@@ -30,11 +30,11 @@ section a{display:flex;align-items:center;gap:12px;padding:13px 10px;border:1px 
 section b{display:grid;place-items:center;height:43px;width:43px;border-radius:50%;font:italic 21px Georgia;color:#918978;border:1px dashed;flex:none}
 section .ok b{background:var(--c);color:#fff7d6;transform:rotate(-10deg);border:3px double #fcf7e9}
 section strong{font-size:16px;display:block}.ft{border-top:1px solid #d0c2a6;padding-top:15px;font-size:14px}.ft a:first-child{font-weight:bold;color:#a63521}
-#return{display:block;margin-top:12px;color:#146451}#return:empty{display:none}
+.community{display:flex;gap:14px;justify-content:space-between;flex-wrap:wrap;font-size:14px;padding-top:12px;color:#14534d}#return{display:block;margin-top:12px;color:#146451}#return:empty{display:none}
 .status{margin-top:21px;font-size:12px}.status button{text-decoration:underline}#trophy{font:normal 16px/1.75 serif;border-left:3px solid #b34829;padding-left:12px}
 @media(max-width:515px){section a{display:grid;gap:8px}section strong{font-size:15px}section b{height:35px;width:35px;font-size:17px}}
 </style><dialog aria-labelledby="museumHead"><div class="hd"><a href="index.html">后互联网时代的乱弹　/　总馆</a><button aria-label="合上参观手册">×</button></div>
-<h2 id="museumHead">我的参观手册</h2><small id="count"></small><section></section><div class="ft"><a href="five.html">五周年特展 ↗</a><a href="index.html#archive">历年节目</a><a href="index.html#guides">主题听单</a><a href="listen.html">全文搜索</a></div><a id="return"></a>
+<h2 id="museumHead">我的参观手册</h2><small id="count"></small><section></section><div class="ft"><a href="five.html">五周年特展 ↗</a><a href="index.html#archive">历年节目</a><a href="index.html#guides">主题听单</a><a href="listen.html">全文搜索</a></div><div class="community"><a href="community.html">听友共建 ↗</a><a href="stats.html">来访足迹与统计设置 ↗</a></div><a id="return"></a>
 <div class="status"><small id="privacy"></small><button id="clear">清空印章</button></div><p id="trophy" hidden>六枚印章已集齐。2022 年，节目里有人提过要用开源的方式构造一个知识网络。<a href="listen.html?ep=44&t=2830"><u>听听当时的设想 ↗</u></a></p></dialog>`;
 const $=s=>root.querySelector(s),dlg=$('dialog');
 function stamp(){

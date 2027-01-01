@@ -32,11 +32,11 @@ a.brand,a.ret{color:inherit;text-decoration:none}a.ret{color:#f3f6ec;font-size:1
 .refine #month{width:auto}.refine{gap:5px}.stats{gap:18px}
 @media(max-width:580px){.stats #copy{font-size:13px}.stats a.ret{display:none}.brand svg{width:23px}.stats{gap:10px}.tools{flex-shrink:0}.kicker .source,.sdot{display:none}.brand b{font-size:16px}.mast{padding:0 11px}.stats #help{display:none}}
 @media(max-width:380px){.brand b{font-size:14px}.stats{gap:6px}}
-.stats [data-museum]{font-size:14px}.stats [data-museum] svg{display:none}#skyEp,#atTicket{color:inherit;text-decoration:none}.top{flex-wrap:wrap;row-gap:2px}#atTicket{color:var(--sea)}
+.stats [data-museum]{font-size:14px}.stats [data-museum] svg{display:none}#skyEp,#atTicket,#nominate{color:inherit;text-decoration:none}.top{flex-wrap:wrap;row-gap:2px}#atTicket,#nominate{color:var(--sea)}@media(max-width:530px){.top .tools{gap:10px;flex-wrap:wrap}.top{row-gap:6px}}
 @media(max-width:800px){.stats [data-museum] svg{display:block;width:19px;height:19px}.stats{gap:11px}.stats [data-museum] span{display:none}}
 @media(max-width:580px){.stats{gap:8px}.tools{gap:8px}.mast{gap:5px}}
 @media(max-width:380px){.mast{padding-inline:8px}.stats,.tools{gap:6px}.brand svg{display:none}.brand b{font-size:14px}.stats #openmenu{font-size:13px}}
-</style><script defer src="assets/museum.js"></script></head>
+</style><script defer src="assets/museum.js?v=3"></script><script defer src="assets/visits.js"></script></head>
 <body>
 <svg aria-hidden="true" style="width:0;height:0;position:absolute"><defs>
 <symbol id="ii-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5.2 5.2"/></symbol>
@@ -72,7 +72,7 @@ a.brand,a.ret{color:inherit;text-decoration:none}a.ret{color:#f3f6ec;font-size:1
   <div class="head wide">
    <div class="top">
     <div class="kicker"><span class="episode" id="num"></span><span class="dot"></span><span id="day"></span><span class="dot sdot"></span><span id="src" class="source"></span></div>
-    <div class="tools"><a id="skyEp" class="tool" title="展开这一期的星图">星图</a><a id="atTicket" class="tool" aria-label="生成当前时间的声纹票根" target="_blank" rel="noopener">票根</a><button class="tool" id="srt" title="导出本期 SRT 字幕"><svg class="i"><use href="#ii-down"/></svg>SRT</button><button class="tool" id="txt" title="导出本期 TXT 文稿"><svg class="i"><use href="#ii-down"/></svg>TXT</button><a id="home" class="tool" target="_blank" rel="noopener noreferrer" aria-label="打开节目网页"><span>节目页</span><svg class="i"><use href="#ii-link"/></svg></a></div>
+    <div class="tools"><a id="skyEp" class="tool" title="展开这一期的星图">星图</a><a id="nominate" class="tool" target="_blank" rel="noopener" aria-label="提名当前片段的金句">提名金句</a><a id="atTicket" class="tool" aria-label="生成当前时间的声纹票根" target="_blank" rel="noopener">票根</a><button class="tool" id="srt" title="导出本期 SRT 字幕"><svg class="i"><use href="#ii-down"/></svg>SRT</button><button class="tool" id="txt" title="导出本期 TXT 文稿"><svg class="i"><use href="#ii-down"/></svg>TXT</button><a id="home" class="tool" target="_blank" rel="noopener noreferrer" aria-label="打开节目网页"><span>节目页</span><svg class="i"><use href="#ii-link"/></svg></a></div>
    </div>
    <h1 id="title" class="ttl"></h1>
    <div class="audio">
@@ -106,7 +106,7 @@ a.brand,a.ret{color:inherit;text-decoration:none}a.ret{color:#f3f6ec;font-size:1
  <p>早期字幕来自 <a href="https://github.com/joqk12345/Podcast-Subtitle" target="_blank" rel="noopener noreferrer">Podcast-Subtitle</a>，第 237 至 245 期由原音补转。早期节目时长按末条字幕估算，话题只标整期。话题时间参考<a href="https://wav.pub/p/pie" target="_blank" rel="noopener noreferrer">声湃</a>的自动分章，标签为检索提示。转写与标点可能有误，引用请核对原音。</p>
  <form method="dialog"><button>返回阅读</button></form>
 </dialog>
-<script src="assets/catalog.js"></script><script src="assets/core.js"></script><div id="busy" role="status" hidden></div>
+<script src="assets/catalog.js"></script><script src="assets/core.js"></script><script src="assets/progress.js"></script><div id="busy" role="status" hidden></div>
 <script>
 'use strict';
 const $=id=>document.getElementById(id), D=PIE.episodes, A=$('audio'), Q=$('query'), L=$('toc'), page=$('pages'), sheet=$('sheet');
@@ -249,6 +249,7 @@ function update(t,highlight){
  const key=cur.n+'@'+at;
  if($('atTicket').dataset.key!==key){
   $('atTicket').dataset.key=key;
+  $('nominate').href='community.html?ep='+encodeURIComponent(cur.n)+'&t='+at;
   $('atTicket').title='生成声纹票根　'+time(at);
   $('atTicket').href='soundprint.html?ep='+encodeURIComponent(cur.n)+'&at='+at+'#ticket';
  }
@@ -362,6 +363,7 @@ $('copy').onclick=async()=>{
  const citation=['《后互联网时代的乱弹》'+cur.full+'，'+cur.date+'，'+time(point),replay,uri,cur.homepage].join('\n');
  try{await navigator.clipboard.writeText(citation);message('已复制节目出处和原文链接')}catch{window.prompt('复制节目出处',citation)}
 };
+PIE.progress.watch(A,()=>cur,()=>!localURL);
 Q.value=params.get('q')||'';
 runSearch(false,params.get('ep')||'',Number(params.get('t')||0));
 </script>

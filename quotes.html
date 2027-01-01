@@ -4,21 +4,22 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer"><meta name="theme-color" content="#f6f1e8">
 <title>乱弹金句馆 · 后互联网时代的乱弹</title>
-<link rel="stylesheet" href="assets/quotes.css">
+<link rel="stylesheet" href="assets/quotes.css?v=4">
 <script defer src="assets/catalog.js"></script><script defer src="assets/core.js"></script>
-<script defer src="assets/sound-art.js"></script><script defer src="assets/lines.js?v=2"></script>
-<script defer src="assets/quotes.js"></script><script defer src="assets/museum.js"></script>
-</head>
+<script defer src="assets/sound-art.js"></script><script defer src="assets/lines.js?v=3"></script>
+<script defer src="assets/quotes.js?v=4"></script><script defer src="assets/museum.js?v=3"></script>
+<script defer src="assets/visits.js"></script></head>
 <body>
-<header><div class="bound"><a href="index.html">←　后互联网时代的乱弹</a><nav><a href="#wall">摘句墙</a><a href="five.html">五周年特展</a><button data-museum>参观手册 ↗</button></nav></div></header>
+<header><div class="bound"><a href="index.html">←　后互联网时代的乱弹</a><nav><a href="#wall">摘句墙</a><a href="community.html">听友提名</a><button data-museum>参观手册 ↗</button></nav></div></header>
 <main class="bound">
 <section class="gallery" aria-label="摘句展台">
  <div class="copy">
   <div class="tag">04　 /　 THE QUOTE GALLERY</div><h1>乱弹金句馆</h1>
-  <p>留住一句话，也留住说这句话的那一刻。</p>
+  <p id="size">留住一句话，也留住说这句话的那一刻。</p>
   <div class="panel"><small id="contextTitle">当时聊到</small><p id="context"></p><div id="near"></div></div>
   <div class="formats"><small>选一款版式</small><div id="formats"></div></div>
   <div class="actions"><a id="download" download>保存字卡　↓</a><button id="pin"></button><button id="copy">复制链接</button></div>
+  <div id="propose"><a id="recommend">推荐这句 ↗</a><a id="fix">听校纠错 ↗</a><a href="#wall">选我的三句 ↓</a></div>
   <p class="note">按整理字幕连续摘录，部分补了标点，尚未逐条听校。正式引用前请回听。字卡右下角的二维码直达这段谈话。</p>
  </div>
  <div class="display" id="stage">
@@ -28,8 +29,14 @@
 </section>
 <section id="wall">
  <div class="tag">THE COLLECTION</div><h2>摘句墙</h2>
- <div class="options"><div id="filters"></div><input type="search" id="search" placeholder="搜一句话或期号" aria-label="搜索摘句"></div>
- <div id="cards"></div><p class="note">收藏只保存在本机浏览器。要听完整讨论，点选字卡后选择「读稿回听」。</p>
+ <div class="ballot">
+  <div><strong>如果只能留下三句，你会选哪三句？</strong><p>点卡片下方的「选这句」，把你的片单发给朋友。也可以去提名页推荐新句，给其他听友的提名点赞。</p></div>
+  <div class="ballotLinks"><a href="community.html">听友共建 ↗</a><a href="community.html#vote">看公开提名 ↗</a></div>
+ </div>
+ <div id="selected" hidden><div id="picks"></div><button id="copyPicks">复制片单</button><span id="pickedCount"></span></div>
+ <div id="incoming" hidden><strong>听友分享的片单</strong><button id="resetWall">查看全馆</button></div>
+ <div class="options"><div id="filters"></div><select id="when" aria-label="按年份筛选"><option value="">全部年份</option></select><input type="search" id="search" placeholder="搜一句话或期号" aria-label="搜索摘句"></div>
+ <div id="resultCount" role="status"></div><div id="cards"></div><button id="more">再看一些</button><p class="note">收藏和选句只存在本机。复制的片单仅含你选出的句子与链接，需自行分享，不会自动计入票数。要听完整讨论，点选字卡后选择「读稿回听」。</p>
 </section>
 </main>
 <footer class="bound"><a href="index.html#halls">回到总馆</a><a href="stars.html">乱弹星图</a><a href="library.html">乱弹书房</a><a href="map.html">乱弹人生地图</a><a href="lab.html">乱弹实验室</a><a href="soundprint.html">乱弹声纹</a></footer>

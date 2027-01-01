@@ -6,7 +6,13 @@ const codes=new Map(rows.map((q,i)=>[q[0],i]));
 const clock=t=>[Math.floor(t/3600),Math.floor(t/60)%60,t%60].map(v=>String(v).padStart(2,'0')).join(':');
 const no=i=>String(i+1).padStart(2,'0');
 let idx=0,style=0,filter='全部',timer,keep=new Set(),last;
-const key='thf.cards.v1';
+const key='thf.cards.v1',pickKey='thf.cards.picks';
+let limit=18,picked=[],inbox=[];
+try{const saved=JSON.parse(localStorage.getItem(pickKey));if(Array.isArray(saved))picked=[...new Set(saved)].filter(s=>codes.has(s)).slice(0,3)}catch{}
+const years=[...new Set(rows.map(q=>PIE.byId.get(q[1]).date.slice(0,4)))].sort().reverse();
+for(const y of years)$('when').add(new Option(y+' 年',y));
+$('size').textContent=years.at(-1)+' — '+years[0]+'　/　'+new Set(rows.map(q=>q[1])).size+' 期节目里的 '+rows.length+' 句话';
+const byDate=rows.map((q,i)=>i).sort((a,b)=>PIE.byId.get(rows[b][1]).date.localeCompare(PIE.byId.get(rows[a][1]).date));
 try{keep=new Set(JSON.parse(localStorage.getItem(key))||[])}catch{}
 function msg(s){$('msg').textContent=s;$('msg').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('msg').hidden=true,2500)}
 const canvas=document.createElement('canvas');
@@ -59,6 +65,8 @@ function paint(q,ep,link){
 function display(){
  const [id,n,t,,words,context,term,target,name]=rows[idx],e=PIE.byId.get(n);
  const link='listen.html?ep='+n+'&t='+t;
+ $('recommend').href='community.html?ep='+n+'&t='+t+'&quote='+id;
+ $('fix').href=$('recommend').href+'&mode=fix';
  $('contextTitle').textContent=PIE.label(e)+'　/　'+e.title;
  $('context').textContent=context;
  $('near').innerHTML='<a href="'+link+'">▷ 读稿回听 '+clock(t)+'</a><a href="stars.html#term='+encodeURIComponent(term)+'">星图 · '+term+' ↗</a>'+(target?'<a href="'+target+'">'+name+' ↗</a>':'');
@@ -69,7 +77,12 @@ function display(){
  document.title=words.slice(0,18)+' · 乱弹金句馆';
 }
 function read(){
- if(location.hash==='#wall')return;
+ if(location.hash.startsWith('#pick=')){
+  inbox=[...new Set(location.hash.slice(6).split(','))].filter(id=>codes.has(id)).slice(0,3);
+  if(!inbox.length){wall(true);display();return}
+  if(inbox.length){filter='全部';$('when').value='';$('search').value='';idx=codes.get(inbox[0]);display();wall();$('wall').scrollIntoView();return}
+ }
+ if(location.hash==='#wall'){inbox=[];wall(true);display();$('wall').scrollIntoView();return}
  const [id,v]=location.hash.slice(1).split('&style=');
  idx=codes.get(id)??0;style=tone[+v]?+v:0;display();
 }
@@ -78,22 +91,53 @@ function choose(i,go=false){
  history.replaceState(null,'','#'+rows[idx][0]+'&style='+style);display();
  if(go)window.scrollTo(0,0);
 }
-function wall(){
- const input=$('search').value.trim().toLowerCase();
- $('filters').innerHTML=['全部',...new Set(rows.map(q=>q[3])),'已收藏'].map(s=>'<button aria-pressed="'+(s===filter)+'">'+s+'</button>').join('');
- $('cards').innerHTML=rows.map(([id,n,t,g,words,context],i)=>{
-   const e=PIE.byId.get(n);
-   if((filter!=='全部'&&filter!==g&&!(filter==='已收藏'&&keep.has(id)))||!(words+context+e.full).toLowerCase().includes(input))return '';
-   return '<button data-quote="'+i+'"><small>'+no(i)+'　/　'+g+(keep.has(id)?'　★':'')+'</small><strong>'+words+'</strong><span>'+PIE.label(e)+'　·　'+clock(t)+'　↗</span></button>';
- }).join('')||'<p>没有找到摘句。可以换个词，或看看全部。</p>';
+function ballots(){
+ $('selected').hidden=!picked.length;
+ $('pickedCount').textContent='已选 '+picked.length+' / 3';
+ $('picks').innerHTML=picked.map(id=>'<button data-id="'+id+'" aria-label="移除 '+no(codes.get(id))+'">№ '+no(codes.get(id))+' ×</button>').join('');
 }
+function togglePick(id){
+ if(picked.includes(id))picked=picked.filter(x=>x!==id);
+ else if(picked.length===3){msg('已经选了三句，取消一条就可以换选。');return}
+ else picked.push(id);
+ try{localStorage.setItem(pickKey,JSON.stringify(picked))}catch{msg('选句仅在当前页有效')}
+ wall();
+}
+function wall(reset=false){
+ if(reset)limit=18;
+ ballots();
+ const input=$('search').value.trim().toLowerCase(),year=$('when').value;
+ $('incoming').hidden=!inbox.length;
+ $('filters').innerHTML=['全部',...new Set(rows.map(q=>q[3])),'已收藏'].map(s=>'<button aria-pressed="'+(s===filter)+'">'+s+'</button>').join('');
+ const list=(inbox.length?inbox.map(id=>codes.get(id)):byDate).filter(i=>{
+  const [id,n,t,g,words,context,term]=rows[i],e=PIE.byId.get(n);
+  if(year&&!e.date.startsWith(year))return false;
+  if(filter!=='全部'&&(filter==='已收藏'?!keep.has(id):filter!==g))return false;
+  return /^(?:x|sp)?\d+$/i.test(input)?n.toLowerCase()===input:(words+context+e.full+term).toLowerCase().includes(input);
+ });
+ $('cards').innerHTML=list.slice(0,limit).map(i=>{
+   const [id,n,t,g,words]=rows[i],e=PIE.byId.get(n),on=picked.includes(id);
+   return '<article><button data-quote="'+i+'"><small>'+no(i)+'　/　'+g+(keep.has(id)?'　★':'')+'</small><strong>'+words+'</strong><span>'+PIE.label(e)+'　·　'+clock(t)+'　↗</span></button><button class="pick" data-id="'+id+'" aria-pressed="'+on+'">'+(on?'已选 ✓':'＋ 选这句')+'</button></article>';
+ }).join('')||'<p>没有找到摘句。可以换个词，或看看全部。</p>';
+ $('resultCount').textContent='共 '+list.length+' 条　·　显示 '+Math.min(limit,list.length)+' 条';
+ $('more').hidden=list.length<=limit;
+}
+$('more').onclick=()=>{limit+=18;wall()};
+$('when').onchange=()=>wall(true);
+$('resetWall').onclick=()=>{inbox=[];filter='全部';$('when').value='';$('search').value='';history.replaceState(null,'','#wall');wall(true)};
+$('picks').onclick=e=>{const b=e.target.closest('button');if(b)togglePick(b.dataset.id)};
+$('copyPicks').onclick=async()=>{
+ const url=site+'quotes.html#pick='+picked.join(',');
+ const txt=['#乱弹金句 · 我的片单',...picked.map((id,i)=>{const [,n,t,,words]=rows[codes.get(id)];return (i+1)+'．'+words+' 〔'+PIE.label(PIE.byId.get(n))+' '+clock(t)+'〕'}),url].join('\n');
+ try{await navigator.clipboard.writeText(txt);msg('已复制，可以粘贴给朋友。')}catch{window.prompt('复制片单',txt)}
+};
 $('formats').onclick=e=>{if(e.target.dataset.style!==undefined){style=+e.target.dataset.style;choose(idx)}};
-$('cards').onclick=e=>{const b=e.target.closest('button');if(b)choose(+b.dataset.quote,true)};
-$('filters').onclick=e=>{if(e.target.tagName==='BUTTON'){filter=e.target.textContent;wall()}};
-$('search').oninput=wall;
+$('cards').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.id)togglePick(b.dataset.id);else choose(+b.dataset.quote,true)};
+$('filters').onclick=e=>{if(e.target.tagName==='BUTTON'){filter=e.target.textContent;wall(true)}};
+$('search').oninput=()=>wall(true);
 $('prev').onclick=()=>choose(idx-1);$('next').onclick=()=>choose(idx+1);$('random').onclick=()=>choose(idx+1+Math.floor(Math.random()*(rows.length-1)));
 $('pin').onclick=()=>{const id=rows[idx][0];if(keep.has(id))keep.delete(id);else keep.add(id);try{localStorage.setItem(key,JSON.stringify([...keep]))}catch{msg('仅限本次访问保存')}wall();display()};
 $('copy').onclick=async()=>{const url=site+'quotes.html#'+rows[idx][0]+'&style='+style;try{await navigator.clipboard.writeText(url);msg('已复制这张字卡的链接')}catch{window.prompt('复制字卡链接',url)}};
-if(location.hash==='#wall')display();else read();
+read();
 wall();window.addEventListener('hashchange',read);
 })();
