@@ -108,10 +108,10 @@ class Shownotes(unittest.TestCase):
         with TemporaryDirectory() as tmp, redirect_stdout(StringIO()):
             base = Path(tmp)
             (base/'catalog').mkdir()
-            (base/'assets').mkdir()
+            (base/'site/assets').mkdir(parents=True)
             episodes = [self.catalog['244'], self.row]
             (base/'catalog/2026.json').write_text(json.dumps({'episodes': episodes}), encoding='utf-8')
-            output = base/'assets/shownotes.js'
+            output = base/'site/assets/shownotes.js'
             src = base/'feed.xml'
             src.write_bytes(feed(entry(episodes[0], '旧期'), entry(self.row, '本期\n00:15 章节')))
             sn.main([str(src)], root=base)

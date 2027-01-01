@@ -15,5 +15,5 @@ class LatestWave(unittest.TestCase):
     def test_published_episode(self):
         latest = pie.all_rows(pie.read_index())[-1]
         cues = pie.parse_srt((pie.ROOT / pie.paths(latest)[1]).read_bytes())
-        self.assertEqual((pie.ROOT / "assets/latest-wave.js").read_bytes(),
+        self.assertEqual((pie.ROOT / "site/assets/latest-wave.js").read_bytes(),
                          pie.latest_wave(latest, cues))

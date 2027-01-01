@@ -247,12 +247,12 @@ def main(argv=None, root=ROOT):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('xml', type=Path, nargs='?', help='已保存的官方 RSS 文件，省略则读取官方订阅地址')
     action = parser.add_mutually_exclusive_group()
-    action.add_argument('--write', action='store_true', help='确认后写入 assets/shownotes.js')
+    action.add_argument('--write', action='store_true', help='确认后写入 site/assets/shownotes.js')
     action.add_argument('--dry-run', action='store_true', help='只检查，不写入（默认）')
     args = parser.parse_args(argv)
     records = catalog(root)
     fresh, skipped, empty = collect(fetch(args.xml), records)
-    path = root / 'assets' / 'shownotes.js'
+    path = root / 'site' / 'assets' / 'shownotes.js'
     text, changed = merge(path, fresh, records)
     print(f'有简介或时间轴 {len(fresh)} 期，未能严格匹配 {skipped} 期，内容为空 {empty} 期。')
     print('变更期号', '、'.join(changed) or '无')
@@ -260,7 +260,7 @@ def main(argv=None, root=ROOT):
         tmp = path.with_suffix('.js.tmp')
         tmp.write_text(text, encoding='utf-8')
         tmp.replace(path)
-        print('已增量写入 assets/shownotes.js')
+        print('已增量写入 site/assets/shownotes.js')
     else:
         print('未写入文件。')
 

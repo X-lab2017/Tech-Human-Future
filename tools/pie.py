@@ -3,7 +3,6 @@ from __future__ import annotations
 
 import argparse
 import bisect
-import collections
 import datetime as dt
 import hashlib
 import json
@@ -11,13 +10,12 @@ import re
 import sys
 import unicodedata
 from pathlib import Path
-from urllib.parse import quote, urlsplit
+from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 REPO = "https://github.com/X-lab2017/Tech-Human-Future"
 SITE = "https://www.x-lab.info/Tech-Human-Future/"
 SHOW = "后互联网时代的乱弹"
-CN = dt.timezone(dt.timedelta(hours=8))
 
 
 def require(condition, message):
@@ -40,10 +38,6 @@ def seconds(clock_string):
     return 3600 * hours + 60 * mins + secs
 
 
-def name(e):
-    return "四周年特别篇" if e["id"] == "SP4" else e["label"]
-
-
 def md(value):
     return re.sub(r"([\\\x60|*_\[\]<>])", r"\\\1", str(value))
 
@@ -58,21 +52,6 @@ def listen(e, sec=0):
     return f"{SITE}listen.html?ep={e['id']}&t={int(sec)}"
 
 
-def year_page(c):
-    y, eps = c["year"], c["episodes"]
-    chapters = sum(len(e["chapters"]) for e in eps)
-    total = clock(sum(e["duration"] for e in eps))
-    counts = f"{chapters} 个话题，合计 {total}" if all(e.get("duration_basis")!="srt" for e in eps) else f"时长按末条字幕估算，合计约 {total}"
-    rows = [f"# {y} 年节目单", "",
-            f"[回到首页](../../README.md)　·　[订阅节目](https://wav.pub/p/pie)　·　[文字来源](../../catalog/README.md)", "",
-            f"{len(eps)} 期，{counts}。按北京时间倒序排列。点击标题读文稿，点「边听边读」可以在文字和原音间跳转。", "",
-            "日期 | 文字稿 | 时长 | 回听与字幕", "---|---|---:|---"]
-    for e in reversed(eps):
-        k = e["id"]
-        title = f"SP4 · {name(e)}" if k == "SP4" else name(e)
-        rows.append(f"{e['date'][5:]} | [{md(title)}]({k}.txt) | {clock(e['duration'])} | [边听边读]({listen(e)}) · [节目页]({e['homepage']}) · [SRT](../../subtitles/{y}/{k}.srt)")
-    return "\n".join(rows) + "\n"
-# Reading, validation and ingest use only the standard library.
 def parse_srt(data):
     raw = data.decode("utf-8-sig").replace("\r\n","\n").replace("\r","\n").strip()
     def ms(st):
@@ -197,7 +176,7 @@ def all_rows(indexes):
 
 def paths(e):
     y,k=e["date"][:4],e["id"]
-    return (f"originals/{y}/{k}.srt",f"subtitles/{y}/{k}.srt",f"transcripts/{y}/{k}.txt")
+    return (f"data/originals/{y}/{k}.srt",f"data/subtitles/{y}/{k}.srt",f"data/transcripts/{y}/{k}.txt")
 
 
 def paragraphs(e,root=ROOT):
@@ -232,17 +211,11 @@ def audit(indexes,root=ROOT):
             for p,field in zip(paths(e),["original_sha256","srt_sha256","txt_sha256"]):
                 require(digest((root/p).read_bytes())==e[field],p+" 与登记摘要不符")
             validate_chapters(e,c["groups"])
-            v=parse_srt((root/paths(e)[1]).read_bytes())
+            v, offsets = timed_rows(e, root)
             validate(v,e["duration"],k)
             require(len(v)==e["cues"] and count_han(v)==e["hanzi"],k+" 数量不符")
-            pars=paragraphs(e,root)
-            require(len(pars)==e["paragraphs"] and ''.join(x[2] for x in pars).replace(" ","")==join(v).replace(" ",""),k+" 段落内容不符")
-            require(all(a[0]<=b[0] for a,b in zip(pars,pars[1:])),k+" 段落时间倒序")
+            require(len(offsets) == e["paragraphs"], k+" 段落数不符")
     print("通过校验",len(eps),"期，",sum(x["cues"] for x in eps),"条字幕")
-
-
-def line_at(pars,sec):
-    return pars[max(0,bisect.bisect_right(pars,(sec,float("inf")))-1)][1]
 
 
 def read_guides(eps,root=ROOT):
@@ -255,69 +228,17 @@ def read_guides(eps,root=ROOT):
     return items
 
 
-def readme(indexes,eps,guides):
-    """The repository landing page leads to audio, independently of the source archive."""
-    first,lead=eps[0],eps[-1]
-    rows=[f"# {SHOW}","",
-          "听我们仨聊科技、人与未来。找个舒服的时间，慢慢听。","",
-          f"**[去官网听节目]({SITE})**　·　[往期节目]({SITE}index.html#archive)　·　[订阅 RSS]({indexes[-1]['rss']})","",
-          f"## 最新一期　{md(name(lead))}","",
-          f"{lead['date']}　·　{clock(lead['duration'])}　·　**[从头听本期]({listen(lead)})**","",
-          f"从 {first['date']} 到今天，已经聊了 {len(eps)} 期。想听听一开始在聊什么？[回到第一期]({listen(first)})。","",
-          "## 按兴趣找节目",""]
-    if guides:
-        rows+=["带着一个问题来，选一期从头听，也可以从标出的时间接着听。",""]
-        for g in guides:
-            title=g["title"]
-            rows.append(f"- [{md(title)}]({SITE}listen.html?q={quote(title,safe='')})")
-        rows.append("")
-    rows+=[f"[换个问题找节目]({SITE}listen.html)　·　[浏览主题听单]({SITE}index.html#guides)","",
-           "## 一座持续生长的思想博物馆","",
-           f"[五周年特展 · 乱弹五年，回到未来]({SITE}five.html)　·　[写给十周年的自己]({SITE}five.html#letter)","",
-           "　·　".join(f"[乱弹{title}]({SITE}{page}.html)" for page,title in (
-               ("stars","星图"),("soundprint","声纹"),("library","书房"),("quotes","金句馆"),("map","人生地图"),("lab","实验室"))),"",
-           f"听到一句想留住的话，可以在收听页点「分享此刻」，也欢迎到[听友共建]({SITE}community.html)提名金句、提出勘误或给我们写信。来信和回复都公开，请勿填写私人信息。","",
-           "## 资料与维护","",
-           "官网以收听为主，用问题和时间戳把大家带回节目。原始字幕、整理版和分段文稿仍在本仓库的 `main` 分支公开保存，供校审与生成索引使用。机器转写可能有误，引用前请回听原音。","",
-           "[每周更新与发布](CONTRIBUTING.md)　·　[来源与归档说明](catalog/README.md)　·　[校审记录](review/README.md)　·　[统计接入说明](analytics/README.md)",""]
-    return "\n".join(rows)
-
-
-def markdown(indexes,eps,guides,root=ROOT):
-    groups=indexes[-1]["groups"]
-    by_id={e["id"]:e for e in eps}
-    par={e["id"]:paragraphs(e,root) for e in eps}
-    def link(e,t=0,prefix="../"):
-        return f"{prefix}{paths(e)[2]}#L{line_at(par[e['id']],t)}"
-    files={"README.md":readme(indexes,eps,guides)}
-    for c in indexes:
-        files[f"transcripts/{c['year']}/README.md"]=year_page(c)
-    for g in guides:
-        p="guides/"+g["slug"]+".md"
-        lines=[f"# {g['title']}","","[回首页](../README.md)　·　"+g["section"],"",g["desc"],""]
-        for k,t,s in g["items"]:
-            e=by_id[k]
-            lines += [f"### {name(e)}","",s,"",f"{e['date']}　·　[读这段文字]({link(e,t)})　·　[回听 {clock(t)}]({listen(e,t)})　·　[节目页]({e['homepage']})",""]
-        lines+=["导读由整理者撰写。点时间可对照文字回听。引用前请核对原音。"]
-        files[p]="\n".join(lines)+"\n"
-    for group,label in groups.items():
-        hits=[(e,t) for e in eps for t in e['chapters'] if t['group']==group]
-        if not hits:continue
-        p="topics/"+group+".md"
-        page=[f"# {label}","","[回到首页](../README.md)　·　[全部分类](../README.md#按兴趣找节目)","",
-              "点题目读原文，点右栏可对照文稿回听。“整期”按该期主标题归类，话题起点为整理值。",""]
-        for y in sorted({e['date'][:4] for e,t in hits},reverse=True):
-            page.extend([f"## {y}","","日期 | 期号 | 讨论内容 | 回听","---|---|---|---"])
-            for e,t in sorted(hits,key=lambda a:a[0]["date"],reverse=True):
-                if not e["date"].startswith(y):continue
-                sec=t["start"]
-                target=link(e,sec)
-                spot="整期" if t.get('kind')=="episode" else clock(sec)
-                media=listen(e,sec)
-                page.append(f"{e['date'][5:]} | {e['id']} | [{md(t['label'])}]({target}) | [{spot}]({media})")
-            page.append("")
-        files[p]="\n".join(page)
-    return files
+def readme(eps, root=ROOT):
+    """Update one line. All other contributor-facing copy stays hand-editable."""
+    start, end = "<!-- latest:start -->", "<!-- latest:end -->"
+    path = root / "README.md"
+    text = path.read_text("utf-8") if path.exists() else f"# {SHOW}\n\n{start}\n{end}\n"
+    require(text.count(start) == text.count(end) == 1 and text.index(start) < text.index(end),
+            "README.md 缺少或重复了最新一期标记")
+    latest = eps[-1]
+    line = (f"最新一期　[{md(latest['label'])}]({listen(latest)})　·　{latest['date']}　·　"
+            f"{clock(latest['duration'])}　·　[全部 {len(eps)} 期]({SITE}index.html#archive)")
+    return text.partition(start)[0] + start + "\n" + line + "\n" + end + text.partition(end)[2]
 
 
 def latest_wave(episode, cues):
@@ -329,36 +250,36 @@ def latest_wave(episode, cues):
     return b"window.PIE.wave=" + encode(data).rstrip() + b";\n"
 
 
-def web_files(indexes,eps,guides,root=ROOT):
-    meta=[]
-    months=collections.defaultdict(dict)
+def timed_rows(e, root=ROOT):
+    """Match each paragraph to its first cue without maintaining a second web archive."""
+    cues = parse_srt((root / paths(e)[1]).read_bytes())
+    offsets = []
+    i = 0
+    for sec, _, txt in paragraphs(e, root):
+        offsets.append(i)
+        target = txt.replace(" ", "")
+        got = ""
+        while i < len(cues) and len(got) < len(target):
+            got += cues[i][2].replace(" ", "")
+            i += 1
+        require(got == target and cues[offsets[-1]][0] // 1000 == sec,
+                "段落时间有误 " + e["id"])
+    require(i == len(cues), "段落尾部缺失 " + e["id"])
+    return cues, offsets
+
+
+def web_files(indexes, eps, guides, root=ROOT):
+    meta = []
     for e in eps:
-        n=e['id']
-        v=parse_srt((root/paths(e)[1]).read_bytes())
-        pars=paragraphs(e,root)
-        offsets=[]
-        i=0
-        for sec,_,txt in pars:
-            offsets.append(i)
-            target=txt.replace(" ","")
-            got=""
-            while i<len(v) and len(got)<len(target):
-                got+=v[i][2].replace(" ","")
-                i+=1
-            require(got==target and v[offsets[-1]][0]//1000==sec,"段落时间有误 "+n)
-        require(i==len(v),"段落尾部缺失 "+n)
-        months[e['date'][:7]][n]=[v,offsets]
-        meta.append(dict(n=n,date=e['date'],title=e['title'],full=e['label'],d=e['duration'],
-                         homepage=e['homepage'],audio=e['audio'],
-                         ch=[[t['start'],t['label'],t['group']] for t in e['chapters']],
-                         lines=[row[1] for row in pars]))
-    reg=dict(episodes=meta,guides=guides,groups=indexes[-1]["groups"],rss=indexes[-1]["rss"],
-             total=sum(e['cues'] for e in eps),repo=REPO,site=SITE)
-    yield "assets/catalog.js",b"window.PIE="+encode(reg).rstrip()+b";\n"
+        meta.append(dict(n=e["id"], date=e["date"], title=e["title"], full=e["label"],
+                         d=e["duration"], homepage=e["homepage"], audio=e["audio"],
+                         ch=[[t["start"], t["label"], t["group"]] for t in e["chapters"]],
+                         lines=[row[1] for row in paragraphs(e, root)]))
+    reg = dict(episodes=meta, guides=guides, groups=indexes[-1]["groups"], rss=indexes[-1]["rss"],
+               total=sum(e["cues"] for e in eps), repo=REPO, site=SITE)
+    yield "assets/catalog.js", b"window.PIE=" + encode(reg).rstrip() + b";\n"
     latest = eps[-1]
-    yield "assets/latest-wave.js", latest_wave(latest, months[latest["date"][:7]][latest["id"]][0])
-    for month,data in sorted(months.items()):
-        yield f"assets/text/{month}.js",b"PIE.register("+encode(data).rstrip()+b");\n"
+    yield "assets/latest-wave.js", latest_wave(latest, parse_srt((root / paths(latest)[1]).read_bytes()))
 
 
 def write_once(path,data,check):
@@ -374,31 +295,50 @@ def rebuild(root=ROOT,check=False):
     eps=all_rows(indexes)
     audit(indexes,root)
     guides=read_guides(eps,root)
-    for name,content in markdown(indexes,eps,guides,root).items():
-        write_once(root/name,content,check)
+    write_once(root / "README.md", readme(eps, root), check)
     for name,content in web_files(indexes,eps,guides,root):
-        write_once(root/name,content,check)
+        write_once(root / "site" / name, content, check)
     if (root/"catalog/star-terms.json").exists():
         if __package__:
             from . import stars
         else:
             import stars
         for name, content in stars.generate(root, eps, paragraphs, encode, require):
-            write_once(root/name, content, check)
+            write_once(root / 'site' / name, content, check)
     print("门户和索引已核对")
 
 
-def search(terms,year=None,limit=10,root=ROOT):
-    norm=lambda s:re.sub(r"[\W_]+","",unicodedata.normalize("NFKC",s).casefold())
-    ct=0
-    for e in all_rows(read_index(root))[::-1]:
-        if year and not e["date"].startswith(year):continue
-        for sec,line,txt in paragraphs(e,root):
-            if all(norm(t) in norm(txt) for t in terms):
-                print(f"{e['date']} {e['label']} {clock(sec)}\n{txt}\n{REPO}/blob/main/{paths(e)[2]}#L{line}\n{e['audio']}#t={sec}\n")
-                ct+=1
-                if ct>=limit:return
-    if not ct:print("没有匹配的段落")
+def info(number=None, root=ROOT):
+    """Small JSON entry point for agents. The annual catalog is authoritative."""
+    rows = all_rows(read_index(root))
+    e = rows[-1] if number is None else next((r for r in rows if r["id"] == str(number).upper()), None)
+    require(e is not None, f"找不到期号 {number}")
+    return dict(id=e["id"], title=e["title"], date=e["date"], duration=e["duration"],
+                listen=listen(e), homepage=e["homepage"], catalog=f"catalog/{e['date'][:4]}.json",
+                files=dict(zip(("original", "subtitles", "transcript"), paths(e))),
+                chapters=[dict(start=c["start"], label=c["label"], listen=listen(e, c["start"]))
+                          for c in e["chapters"]])
+
+
+def search(terms, year=None, limit=10, root=ROOT, *, context=False):
+    def norm(value):
+        return re.sub(r"[\W_]+", "", unicodedata.normalize("NFKC", value).casefold())
+    words = [norm(word) for word in terms]
+    require(words and all(words) and limit > 0, "请输入关键词和正数上限")
+    hits = []
+    for e in reversed(all_rows(read_index(root))):
+        if year and not e["date"].startswith(year):
+            continue
+        for sec, _, txt in paragraphs(e, root):
+            text = norm(txt)
+            if all(word in text for word in words):
+                hit = dict(id=e["id"], title=e["title"], date=e["date"], start=sec, listen=listen(e, sec))
+                if context:
+                    hit["context"] = txt
+                hits.append(hit)
+                if len(hits) == limit:
+                    return hits
+    return hits
 
 
 def add(meta,srt,root=ROOT):
@@ -424,25 +364,42 @@ def add(meta,srt,root=ROOT):
     for p,b in zip(paths(e),[Path(srt).read_bytes(),sub,txt]):
         write_once(root/p,b,False)
     write_once(root/f"catalog/{y}.json",encode(year,True),False)
-    if edits:write_once(root/f"review/{y}-{k}.json",encode(edits,True),False)
+    if edits:write_once(root/f"data/review/{y}-{k}.json",encode(edits,True),False)
     rebuild(root)
 
 
 def main():
     p=argparse.ArgumentParser(description="后互联网时代的乱弹 · 字幕与听众门户")
     cmd=p.add_subparsers(dest="command",required=True)
-    cmd.add_parser("build")
-    cmd.add_parser("check")
-    f=cmd.add_parser("search")
+    cmd.add_parser("build", help="更新 README 最新一期与官网数据索引")
+    cmd.add_parser("check", help="核对原件、文稿、时间和索引")
+    i=cmd.add_parser("info", help="以 JSON 查看某期的资料和回听位置，默认最新一期")
+    i.add_argument("id", nargs="?")
+    f=cmd.add_parser("search", help="查找同时提及指定关键词的回听位置")
     f.add_argument("terms",nargs="+")
     f.add_argument("--year")
     f.add_argument("--limit",type=int,default=10)
-    a=cmd.add_parser("add")
+    mode=f.add_mutually_exclusive_group()
+    mode.add_argument("--json",action="store_true",help="只输出 JSON 定位结果")
+    mode.add_argument("--context",action="store_true",help="本地校审时附命中段落")
+    a=cmd.add_parser("add", help="导入一集的 JSON 元数据及 SRT 字幕")
     a.add_argument("meta")
     a.add_argument("srt")
     args=p.parse_args()
     if args.command=="add":add(args.meta,args.srt)
-    elif args.command=="search":search(args.terms,args.year,args.limit)
+    elif args.command=="info":
+        print(json.dumps(info(args.id), ensure_ascii=False, indent=2))
+    elif args.command=="search":
+        hits = search(args.terms, args.year, args.limit, context=args.context)
+        if args.json:
+            print(json.dumps(hits, ensure_ascii=False, indent=2))
+        elif not hits:
+            print("没有匹配的时间点")
+        else:
+            for hit in hits:
+                print(f"{hit['date']}  {hit['id']}  {hit['title']}  {clock(hit['start'])}  {hit['listen']}")
+                if args.context:
+                    print(hit["context"])
     else:rebuild(check=args.command=="check")
 
 

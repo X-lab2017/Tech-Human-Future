@@ -31,24 +31,28 @@ class Update(unittest.TestCase):
 
     def test_new_year_duplicate_and_incremental(self):
         self.add()
-        original=(self.root/"originals/2026/1.srt").read_bytes()
+        original=(self.root/"data/originals/2026/1.srt").read_bytes()
         self.assertEqual(pie.render_srt(self.cues),original)
-        old=(self.root/"assets/text/2026-12.js").read_bytes()
+        old=(self.root/"data/transcripts/2026/1.txt").read_bytes()
         with self.assertRaisesRegex(ValueError,"期号已存在"):self.add()
         self.row.update(id="2",date="2027-01-02",audio="https://example.org/b.mp3",homepage="https://example.org/b")
         with self.assertRaisesRegex(ValueError,"已有节目重复"):self.add()
         self.cues[-1][2]="新年"
         self.add()
-        self.assertEqual(old,(self.root/"assets/text/2026-12.js").read_bytes())
-        self.assertTrue((self.root/"transcripts/2027/2.txt").exists())
+        self.assertEqual(old,(self.root/"data/transcripts/2026/1.txt").read_bytes())
+        self.assertTrue((self.root/"data/transcripts/2027/2.txt").exists())
+        self.assertFalse((self.root/"site/assets/text").exists())
+        self.assertFalse((self.root/"data/transcripts/2027/README.md").exists())
+        self.assertFalse((self.root/"topics").exists())
+        self.assertFalse((self.root/"guides").exists())
         self.assertIn("2027-01-02",(self.root/"README.md").read_text("utf-8"))
-        self.assertIn("后互联网时代的乱弹",(self.root/"subtitles/2026/1.srt").read_text("utf-8"))
+        self.assertIn("后互联网时代的乱弹",(self.root/"data/subtitles/2026/1.srt").read_text("utf-8"))
         with redirect_stdout(io.StringIO()):pie.rebuild(self.root,check=True)
 
     def test_time_overlap(self):
         self.cues[1][0]=500
         with self.assertRaises(ValueError):self.add()
-        self.assertFalse((self.root/"originals").exists())
+        self.assertFalse((self.root/"data/originals").exists())
 
     def test_topic_range(self):
         self.row["chapters"]=[dict(start=7,label="坏时间",group="ai")]
@@ -72,22 +76,59 @@ class Archive(unittest.TestCase):
         full={int(r['id']) for r in eps if r['id'].isdigit()}
         self.assertFalse(set(range(1,max(full)+1))-full)
         self.assertTrue({'SP1','SP2','SP3','SP4'}|{f'X{i:02d}' for i in range(1,11)} <= {r['id'] for r in eps})
-        self.assertEqual(9,len(list((pie.ROOT/"originals/books").glob("*.srt"))))
+        self.assertEqual(9,len(list((pie.ROOT/"data/originals/books").glob("*.srt"))))
         self.assertTrue(pie.read_guides(eps))
 
     def test_listening_links(self):
         import re
         eps = {e["id"]: e for e in pie.all_rows(pie.read_index())}
-        files = [pie.ROOT/"README.md", *(pie.ROOT/"guides").glob("*.md"),
-                 *(pie.ROOT/"topics").glob("*.md"), *(pie.ROOT/"transcripts").glob("*/README.md")]
         links = re.compile(re.escape(pie.SITE) + r"listen\.html\?ep=(\w+)&t=(\d+)")
-        reached = set()
-        for page in files:
+        for page in pie.ROOT.rglob("*.md"):
             for key, sec in links.findall(page.read_text("utf-8")):
                 self.assertIn(key, eps)
                 self.assertLess(int(sec), eps[key]["duration"])
-                reached.add(key)
-        self.assertEqual(reached, set(eps))
+        for key, e in eps.items():
+            self.assertEqual(pie.listen(e), f"{pie.SITE}listen.html?ep={key}&t=0")
+            for chapter in e['chapters']:
+                hit = links.fullmatch(pie.listen(e, chapter['start']))
+                self.assertEqual(hit.groups(), (key, str(chapter['start'])))
+                self.assertLess(chapter['start'], e['duration'])
+
+    def test_info_and_search(self):
+        newest = pie.all_rows(pie.read_index())[-1]
+        self.assertEqual(pie.info()["id"], newest['id'])
+        self.assertEqual(pie.info("sp4")["id"], "SP4")
+        self.assertEqual(pie.info("X01")["id"], "X01")
+        self.assertEqual(pie.info(244)['listen'], pie.SITE+"listen.html?ep=244&t=0")
+        for path in pie.info(244)["files"].values():
+            self.assertTrue((pie.ROOT/path).is_file())
+        with self.assertRaisesRegex(ValueError, "找不到期号"):
+            pie.info("missing")
+        hits = pie.search(["开源", "许可"], "2026", 2)
+        self.assertEqual(len(hits), 2)
+        for hit in hits:
+            self.assertEqual(set(hit), {"date","id","title","start","listen"})
+            self.assertTrue(hit["listen"].endswith(f"?ep={hit['id']}&t={hit['start']}"))
+        detailed = pie.search(["开源", "许可"], "2026", 2, context=True)
+        self.assertIn("开源", detailed[0]["context"])
+        self.assertEqual(pie.search(["开源"], "1999"), [])
+        with self.assertRaises(ValueError):
+            pie.search([" "])
+
+    def test_readme_preserves_contributor_edits(self):
+        eps = pie.all_rows(pie.read_index())
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            page = root/"README.md"
+            page.write_text("导言\n<!-- latest:start -->旧版<!-- latest:end -->\n说明\n")
+            result = pie.readme(eps, root)
+            self.assertTrue(result.startswith("导言\n"))
+            self.assertTrue(result.endswith("说明\n"))
+            self.assertNotIn("旧版", result)
+            self.assertIn(pie.listen(eps[-1]), result)
+            page.write_text("标记意外被删除")
+            with self.assertRaisesRegex(ValueError, "标记"):
+                pie.readme(eps, root)
 
     def test_local_links(self):
         import re

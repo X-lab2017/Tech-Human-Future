@@ -2,7 +2,7 @@
 'use strict';
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const root=path.join(__dirname,'..');
-const html=fs.readFileSync(path.join(root,'community.html'),'utf8');
+const html=fs.readFileSync(path.join(root,'site','community.html'),'utf8');
 const issue=fs.readFileSync(path.join(root,'.github/ISSUE_TEMPLATE/quote.md'),'utf8');
 const url=id=>new URL(html.match(new RegExp('id="'+id+'"[^>]* href="([^"]+)"'))[1]);
 assert.match(issue,/title: "\[乱弹金句\] "/);
@@ -27,7 +27,7 @@ for(const [,id] of html.matchAll(/\bid="([^"]+)"/g)){
 }
 const $=id=>{assert.ok(nodes.has(id),'Missing #'+id);return nodes.get(id)};
 const events={},sent=[],opened=[];
-const load=name=>require(path.join(root,name));
+const load=name=>require(path.join(root,'site',name));
 global.window=global;
 global.document={getElementById:$,head:{appendChild(){assert.fail('No text bundles should load')}}};
 const audio=Object.assign($('audio'),{
@@ -43,7 +43,7 @@ global.Option=class{constructor(text,value){this.text=text;this.value=value}};
 global.open=(...args)=>opened.push(args);
 global.addEventListener=(name,fn)=>events[name]=fn;
 Object.defineProperty(global,'navigator',{configurable:true,value:{clipboard:{writeText:async s=>sent.push(s)}}});
-require('../assets/post.js');
+require('../site/assets/post.js');
 const previews=[];
 global.THFPost={...THFPost,preview:p=>previews.push(THFPost.compose(p))};
 for(const file of ['catalog','core','lines','community'])load('assets/'+file+'.js');

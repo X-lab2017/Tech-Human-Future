@@ -1,7 +1,7 @@
 // No live API calls, posts or example listener information on the site.
 'use strict';
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
-const read=p=>fs.readFileSync(path.resolve(__dirname,'..',p),'utf8');
+const read=p=>fs.readFileSync(path.resolve(__dirname,'..','site',p),'utf8');
 const code=read('assets/board.js');
 const board=read(process.argv[2]||'community.html').match(/<section id="board"[\s\S]*?<\/section>/)[0];
 const base='https://github.com/X-lab2017/Tech-Human-Future/issues';

@@ -46,7 +46,7 @@ class StarMap(unittest.TestCase):
                 build()
 
     def test_portrait_metadata(self):
-        facts = payload(pie.ROOT/"assets/sound-facts.js")
+        facts = payload(pie.ROOT/"site/assets/sound-facts.js")
         episodes = pie.all_rows(pie.read_index())
         self.assertEqual(set(facts), {e["id"] for e in episodes})
         for ep in episodes:
@@ -56,7 +56,7 @@ class StarMap(unittest.TestCase):
             self.assertEqual(titles, sorted(set(titles)))
 
     def test_links_to_the_actual_portal(self):
-        root = pie.ROOT/"assets"
+        root = pie.ROOT/"site/assets"
         sky = payload(root/"stars/index.js")
         calendar = {e["n"]: e for e in payload(root/"catalog.js")["episodes"]}
         indexed = set()
@@ -70,12 +70,9 @@ class StarMap(unittest.TestCase):
                 self.assertEqual(stamps, sorted(set(stamps)))
                 self.assertTrue(all(0 <= t < calendar[n]["d"] for t in stamps))
         self.assertEqual(indexed, set(calendar))
-        # Retrieve each jump position from the same month files used by the reader.
-        for month in sorted({e["date"][:7] for e in calendar.values()}):
-            source = (root/f"text/{month}.js").read_text(encoding="utf-8")
-            chunks = json.loads(source.strip().removeprefix("PIE.register(").removesuffix(");"))
-            for n, (lines, offsets) in chunks.items():
-                calendar[n]["times"] = {lines[i][0]//1000 for i in offsets}
+        # Verify the public index directly against the archived paragraph times.
+        for e in pie.all_rows(pie.read_index()):
+            calendar[e["id"]]["times"] = {t for t, _, _ in pie.paragraphs(e)}
         for year in sky["years"]:
             for n, rows in payload(root/f"stars/{year}.js").items():
                 self.assertFalse({r[0] for r in rows} - calendar[n]["times"], n)

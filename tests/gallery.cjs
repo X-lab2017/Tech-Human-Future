@@ -1,7 +1,7 @@
 /* Exercise the real sky graph, URL routing and detail panels without a browser. */
 'use strict';
 const assert=require('node:assert/strict'),path=require('node:path');
-const load=p=>require(path.join(__dirname,'..',p));
+const load=p=>require(path.join(__dirname,'..','site',p));
 const nodes=new Map(),events={};
 function el(id){
   if(nodes.has(id))return nodes.get(id);

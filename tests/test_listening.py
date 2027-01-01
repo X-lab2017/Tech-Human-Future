@@ -1,18 +1,17 @@
 """Browser entry points stay separate from the editorial archive."""
 from pathlib import Path
-import re
 import unittest
 
 from tools.build_listener import render
-from tools.publish_site import public, PAGES
+from tools.publish_site import manifest, PAGES
 
-ROOT = Path(__file__).resolve().parents[1]
+SITE = Path(__file__).resolve().parents[1] / 'site'
 
 
 class Listening(unittest.TestCase):
     def test_build(self):
-        home = (ROOT / 'index.html').read_text()
-        listen = (ROOT / 'listen.html').read_text()
+        home = (SITE / 'index.html').read_text(encoding='utf-8')
+        listen = (SITE / 'listen.html').read_text(encoding='utf-8')
         self.assertEqual(render(home), listen)
         for html in (home, listen):
             self.assertEqual(html.count('<audio '), 1)
@@ -23,15 +22,12 @@ class Listening(unittest.TestCase):
 
     def test_website(self):
         for name in PAGES:
-            html = (ROOT / name).read_text()
+            html = (SITE / name).read_text(encoding='utf-8')
             self.assertNotRegex(html, r'读文字稿|全文搜索|逐句|复制段落|文字稿下载|/transcripts/|/subtitles/')
-            for asset in re.findall(r'(?:src|href)="(assets/[^"?]+)', html):
-                self.assertTrue(public(asset), asset)
-                self.assertTrue((ROOT / asset).is_file(), asset)
-        for file in (ROOT / 'assets').glob('*.js'):
-            self.assertNotRegex(file.read_text(), r'PIE\.(?:load|register)\b|assets/text/|/transcripts/|/subtitles/|\.srt\b', file.name)
-        for path in ('assets/text/2026-12.js','tests/archive.js','README.md','assets/notes.srt',
-                     'subtitles/a.srt','transcripts/a.md','books/a.md','catalog/episodes.json','draft.html'):
-            self.assertFalse(public(path), path)
-        for path in ('assets/stars/2027.js', 'assets/stars/index.js', '.nojekyll', 'listen.html'):
-            self.assertTrue(public(path), path)
+        for file in (SITE / 'assets').glob('*.js'):
+            self.assertNotRegex(file.read_text(encoding='utf-8'), r'PIE\.(?:load|register)\b|assets/text/|/transcripts/|/subtitles/|\.srt\b', file.name)
+        expected = manifest(lambda name: (SITE / name).read_text(encoding='utf-8'))
+        actual = {p.relative_to(SITE).as_posix() for p in SITE.rglob('*') if p.is_file()}
+        self.assertEqual(expected, actual)
+        for name in expected:
+            self.assertFalse((SITE / name).is_symlink(), name)

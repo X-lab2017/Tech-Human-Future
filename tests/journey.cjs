@@ -1,13 +1,13 @@
 /* Run node tests/journey.cjs from a checkout. No dependencies or network. */
 'use strict';
 const assert=require('node:assert/strict');
-const load=file=>require('../'+file);
+const load=file=>require('../site/'+file);
 const script=el=>{load(el.src);el.onload();};
 global.window=global;
-global.document={createElement:()=>({}),head:{append:script,appendChild:script}};
+global.document={createElement:()=>({}),head:{append:script}};
 for(const name of ['catalog','core','stars/index','star-index','places','coasts','sound-art'])load('assets/'+name+'.js');
 
-require('./archive.js');
+const archive=require('./archive.js');
 
 // Decode the same hundredth-degree deltas as the globe and catch incomplete rings.
 function checkCoasts(){
@@ -31,7 +31,7 @@ async function check(){
   await PIE.sky.initialize();
   const cities=PIE.sky.active.filter(w=>PIE.sky.groups[w.group]==='城市与区域');
   const episodes=new Set(cities.flatMap(w=>w.hits.map(h=>h.e)));
-  await PIE.load([...episodes]);
+  const data=new Map([...episodes].map(e=>[e,archive(e)]));
   const {anchors,stories}=PIE.journey;
   const matches=new Set(),places=new Set(),names=new Set();
   for(const [name,[roman,lat,lon]] of Object.entries(anchors)){
@@ -48,9 +48,10 @@ async function check(){
       assert.ok(!matches.has(key),'地名段落重复 '+key);
       matches.add(key);
       assert.ok(Number.isInteger(t) && t>=0 && t<e.d,'时间越界 '+key);
-      const pos=e.par.findIndex(i=>Math.floor(e.v[i][0]/1000)===t);
+      const {cues,offsets}=data.get(e);
+      const pos=offsets.findIndex(i=>Math.floor(cues[i][0]/1000)===t);
       assert.ok(pos>=0,'未找到字幕段首 '+key);
-      const body=e.v.slice(e.par[pos],e.par[pos+1]).map(v=>v[2]).join('').normalize('NFKC').toLowerCase();
+      const body=cues.slice(offsets[pos],offsets[pos+1]).map(v=>v[2]).join('').normalize('NFKC').toLowerCase();
       assert.ok(w.forms.some(form=>body.includes(form)),'段落中没有对应地名 '+key);
       const qr=PIE.art.qr(PIE.site+'listen.html?ep='+encodeURIComponent(e.n)+'&t='+t);
       assert.ok(qr.length===33 && qr.every(row=>row.length===33 && row.every(b=>typeof b==='boolean')),key);

@@ -2,7 +2,7 @@
 'use strict';
 const assert=require('node:assert/strict');
 const path=require('node:path');
-const load=src=>require(path.join(__dirname,'..',src));
+const load=src=>require(path.join(__dirname,'..','site',src));
 global.window=global;
 global.document={createElement:()=>({}),head:{append(el){load(el.src);el.onload();}}};
 for(const file of ['catalog','core','stars/index','star-index','sound-facts','sound-stats'])load('assets/'+file+'.js');

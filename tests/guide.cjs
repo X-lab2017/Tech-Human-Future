@@ -2,13 +2,14 @@
 'use strict';
 const assert=require('node:assert/strict');
 const fs=require('node:fs'),vm=require('node:vm');
+const read=file=>fs.readFileSync(require('node:path').join(__dirname,'..','site',file),'utf8');
 const globals={};globals.window=globals;vm.createContext(globals);
 for(const src of ['catalog','core','lines','book-notes','programmes','shownotes','platforms','conversations','guide']){
- vm.runInContext(fs.readFileSync('assets/'+src+'.js','utf8'),globals);
+ vm.runInContext(read('assets/'+src+'.js'),globals);
 }
 const {PIE}=globals,{episodes,guide,byId}=PIE;
 for(const page of ['index.html','listen.html']){
- const html=fs.readFileSync(page,'utf8');
+ const html=read(page);
  for(const m of html.matchAll(/<script>([\s\S]+?)<\/script>/g))new vm.Script(m[1]);
  for(const path of ['shownotes.js','programmes.js','platforms.js','guide.js','guide.css','conversations.js'])assert.ok(html.includes('assets/'+path));
 }

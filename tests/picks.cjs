@@ -2,7 +2,7 @@
  * Each visitor gets a fresh JS realm so shared lists cannot read local picks. */
 'use strict';
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
-const read=p=>fs.readFileSync(path.resolve(__dirname,'..',p),'utf8');
+const read=p=>fs.readFileSync(path.resolve(__dirname,'..','site',p),'utf8');
 const html=read('quotes.html'),community=read('community.html');
 assert.match(read('index.html'),/href="quotes\.html#wall"/);
 assert.match(html,/href="community\.html#vote"/);

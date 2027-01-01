@@ -8,7 +8,7 @@ import sys
 from urllib.request import Request, urlopen
 
 API = 'https://api.github.com/repos/X-lab2017/Tech-Human-Future/issues?state=all&sort=updated&direction=desc&per_page=30'
-OUT = Path(__file__).resolve().parents[1] / 'assets' / 'discussions.js'
+OUT = Path(__file__).resolve().parents[1] / 'site' / 'assets' / 'discussions.js'
 CATEGORIES = re.compile(r'^\[(乱弹金句|乱弹勘误|字幕纠错|听友来信|十年之约)\]')
 BEIJING = timezone(timedelta(hours=8))
 

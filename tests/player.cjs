@@ -1,10 +1,11 @@
 /* Offline. From the repository root run node tests/player.cjs.
- * Use the real index, catalog, monthly subtitles, player and bookmark code.
+ * Use the real index, catalog, archived subtitles, player and bookmark code.
  * The audio double separates play(), metadata and actual playback on purpose. */
 'use strict';
 const assert=require('node:assert/strict');
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
-const read=file=>fs.readFileSync(path.resolve(__dirname,'..',file),'utf8');
+const read=file=>fs.readFileSync(path.resolve(__dirname,'..','site',file),'utf8');
+const archive=require('./archive.js');
 const html=read('index.html'),key='thf.listening.v1';
 const tag=html.match(/<audio\b[^>]+\bid="air"[^>]*>/)[0];
 assert.match(tag,/preload="none"/);
@@ -47,7 +48,7 @@ async function open({store=new Map(),next,permalink}={}){
   assert(!ui.speed&&!ui.skip15&&!ui.readNow);
   if(permalink)ui.single=element();
   const document={querySelector:()=>element(),getElementById:id=>ui[id],createElement:element,head:{
-    appendChild(s){assert.match(s.src,/^assets\/text\/\d{4}-\d{2}\.js$/);run(s.src);s.onload()}
+    appendChild(s){assert.fail('播放器不应加载附加脚本 '+s.src)}
   }};
   const ctx=vm.createContext(Object.assign(win,{window:win,document,URLSearchParams,location:{search:permalink},
     localStorage:{getItem:k=>store.get(k)??null,setItem:(k,v)=>store.set(k,v)}}));
@@ -61,21 +62,17 @@ async function open({store=new Map(),next,permalink}={}){
   if(next)pie.episodes.push(next);
   for(const name of ['core','lines','progress','latest-wave'])run('assets/'+name+'.js');
   const historical=!next&&pie.wave.n!=='245';
-  if(!historical){
-    run('assets/onair.js');
-    assert.equal(pie.episodes.at(-1).v,next?.v,'打开首页无需下载整月字幕');
+  const current=pie.episodes.at(-1);
+  if(historical){
+    // Reconstruct the December waveform in Node without exposing cues in the browser VM.
+    const minutes=Array(Math.ceil(current.d/60)).fill(0);
+    for(const [ms] of archive(current).cues)minutes[Math.min(minutes.length-1,Math.floor(ms/60000))]++;
+    pie.wave={n:current.n,minutes};
   }
-  if(!next){
-    assert.equal(pie.load,undefined);
-    run('tests/archive.js');
-    await pie.load([pie.episodes.at(-1)]);
-    if(pie.wave.n!=='245'){
-      // When the real home page has moved on, derive the historical fixture from the archived cues.
-      const e=pie.episodes.at(-1),minutes=Array(Math.ceil(e.d/60)).fill(0);
-      for(const [ms] of e.v)minutes[Math.min(minutes.length-1,Math.floor(ms/60000))]++;
-      pie.wave={n:e.n,minutes};run('assets/onair.js');
-    }
-  }
+  run('assets/onair.js');
+  assert.equal(pie.load,undefined);
+  assert.equal(pie.register,undefined);
+  assert.equal(current.v,undefined,'打开首页不应读取字幕');
   await new Promise(resolve=>setImmediate(resolve));
   const e=permalink?pie.byId.get(new URLSearchParams(permalink).get('ep')):pie.episodes.at(-1);
   const seconds=()=>Array.from(ui.cuts.innerHTML.matchAll(/data-second="(\d+)"/g),m=>+m[1]);
@@ -120,8 +117,9 @@ async function test(){
     assert.match(ui.echo.innerHTML,/quotes\.html#/);
     assert.match(ui.selectorName.textContent,/本期三问/);
     assert.deepEqual(seconds(),[3005,3511,5642]);
+    const {cues}=archive(e);
     for(const [t,words] of [[3005,'软件跑之前'],[3511,'非歧视'],[5642,'出于兴趣']]){
-      const paragraph=e.v.filter(([ms])=>ms>=1000*(t-1)&&ms<1000*(t+80)).map(r=>r[2]).join('');
+      const paragraph=cues.filter(([ms])=>ms>=1000*(t-1)&&ms<1000*(t+80)).map(r=>r[2]).join('');
       assert.ok(paragraph.includes(words),'片段与文字稿不符 '+t);
     }
     assert.equal(ui.ticks.innerHTML.match(/<i /g).length,Math.ceil(e.d/60));
@@ -194,7 +192,7 @@ async function test(){
   }
   {
     const next={n:'SP99',title:'特别篇的长标题与动态更新',date:'2027-01-01',d:600,
-      audio:'special.m4a',homepage:'episode',v:[[0,1200,'开场']],
+      audio:'special.m4a',homepage:'episode',
       ch:[[0,'<开场>'],[90,'二'],[180,'三'],[270,'四'],[360,'五'],[450,'六']]};
     const {A,ui,position,seconds}=await open({next});
     assert.equal(ui.epNo.textContent,'特别篇 99');

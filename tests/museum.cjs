@@ -1,14 +1,14 @@
 'use strict';
 const assert=require('node:assert/strict'),fs=require('node:fs');
-process.chdir(__dirname+'/..');
+const path=require('node:path'),archive=require('./archive.js');
 global.window=global;
-for(const f of ['catalog','lines','stars/index','sound-art'])require('../assets/'+f+'.js');
-const data={};PIE.register=d=>Object.assign(data,d);
-for(const fn of fs.readdirSync('assets/text')) if(fn.endsWith('.js'))require('../assets/text/'+fn);
+for(const f of ['catalog','lines','stars/index','sound-art'])require('../site/assets/'+f+'.js');
+const data=new Map(PIE.episodes.map(e=>[e.n,archive(e)]));
+assert.equal([...data.values()].reduce((sum,a)=>sum+a.cues.length,0),PIE.total);
 const strip=s=>s.replace(/[\p{P}\s]/gu,'');
 assert.equal(PIE.lines.length,new Set(PIE.lines.map(a=>a[0])).size);
 for(const [key,n,t,category,quote,context,term] of PIE.lines){
- const [rows]=data[n],i=rows.findIndex(r=>Math.floor(r[0]/1000)===t);
+ const {cues:rows}=data.get(n),i=rows.findIndex(r=>Math.floor(r[0]/1000)===t);
  const test=strip(rows.slice(i,i+18).map(r=>r[2]).join('')).indexOf(strip(quote));
  assert(i>=0 && test>=0 && test<strip(rows[i][2]).length,key+' 缺失或起点错误');
  assert(PIE.sky.terms.find(w=>w[0]===term&&w[2].length),key+' 关联词无效');
@@ -16,10 +16,10 @@ for(const [key,n,t,category,quote,context,term] of PIE.lines){
 }
 console.log('Verified all '+PIE.lines.length+' excerpts in original time order within each clip');
 
-// Independently verify the anniversary itinerary against the monthly transcripts
+// Independently verify the anniversary itinerary against the archived subtitles
 // and the destination galleries. A cue need not be the first cue of a paragraph.
 {
- for(const file of ['exhibits','places','book-notes',...PIE.sky.years.map(y=>'stars/'+y)])require('../assets/'+file+'.js');
+ for(const file of ['exhibits','places','book-notes',...PIE.sky.years.map(y=>'stars/'+y)])require('../site/assets/'+file+'.js');
  const episodes=new Map(PIE.episodes.map(e=>[e.n,e]));
  const words=new Map(PIE.sky.terms.map(([name],i)=>[name,i]));
  const seenTerms=new Set(),seenStops=new Set(),galleries=new Set();
@@ -35,7 +35,7 @@ console.log('Verified all '+PIE.lines.length+' excerpts in original time order w
  };
  const active=name=>seenTerms.has(words.get(name));
  const anchor=(n,t)=>{
-   const [rows,starts]=data[n];
+   const {cues:rows,offsets:starts}=data.get(n);
    const cue=rows.findIndex(r=>Math.floor(r[0]/1000)===t);
    assert.ok(cue>=0,n+' '+t+' 未定位到字幕');
    const par=starts.findLastIndex(i=>i<=cue);
@@ -60,7 +60,7 @@ console.log('Verified all '+PIE.lines.length+' excerpts in original time order w
      assert.ok(strip(body).includes(keywords[tour.id][i]),at+' 片段主题可能已变化');
      const target=new URL(dest,PIE.site),page=dest.split(/[?#]/)[0],key=decodeURIComponent(target.hash.slice(1));
      const hash=new URLSearchParams(target.hash.slice(1)),q=target.searchParams;
-     assert.ok(fs.existsSync(page),at+' 未找到目标页面 '+dest);
+     assert.ok(fs.existsSync(path.join(__dirname,'..','site',page)),at+' 未找到目标页面 '+dest);
      galleries.add(page);
      switch(page){
        case 'quotes.html':

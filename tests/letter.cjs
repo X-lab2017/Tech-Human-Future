@@ -1,7 +1,7 @@
 /* Exercise the exhibition with a local preview spy. No posts, uploads or external requests. */
 'use strict';
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
-const root=path.join(__dirname,'..'),html=fs.readFileSync(path.join(root,'five.html'),'utf8');
+const root=path.join(__dirname,'..','site'),html=fs.readFileSync(path.join(root,'five.html'),'utf8');
 assert.match(html,/只收公开信/);
 assert.match(html,/href="community\.html#board"/);
 assert.doesNotMatch(html,/下载我的信|id="export"/);

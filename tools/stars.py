@@ -1,4 +1,4 @@
-"""Build the listener's atlas from the same timed paragraphs as listen.html."""
+"""Build topic indexes and listening links from the time-aligned archive."""
 import collections
 import json
 import re

@@ -5,7 +5,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const root = path.join(__dirname, '..');
 global.window = global;
-for (const file of ['catalog', 'core', 'book-notes', 'stars/index']) require('../assets/'+file+'.js');
+for (const file of ['catalog', 'core', 'book-notes', 'stars/index']) require('../site/assets/'+file+'.js');
 const {notes, early, desk, paths, titles} = PIE.reading;
 const unique = rows => assert.equal(new Set(rows.map(r=>r[0])).size, rows.length, '重复条目');
 [notes,early,paths,titles].forEach(unique);
@@ -15,17 +15,15 @@ const aliases = new Map([
 ]);
 const normalize = v=>v.normalize('NFKC').toLowerCase().replace(/[\p{P}\s]/gu,'');
 for (const file of ['library.html','assets/library.js','assets/book-notes.js']){
-  assert.doesNotMatch(fs.readFileSync(path.join(root,file),'utf8'),/PIE\.load\(|assets\/text\/|books\/|文字稿|读稿/);
+  assert.doesNotMatch(fs.readFileSync(path.join(root,'site',file),'utf8'),/PIE\.load\(|assets\/text\/|books\/|文字稿|读稿/);
 }
-const sourceRows = {};
-PIE.register = data => Object.assign(sourceRows,data);
+const archive=require('./archive.js');
 const byEp = new Map();
 function passage(n,t){
   const ep = PIE.byId.get(String(n));
   assert.ok(ep && Number.isInteger(t) && t>=0 && t<ep.d, n+' @ '+t+' 超出节目时长');
   if(!byEp.has(ep)){
-    if(!sourceRows[ep.n])require('../assets/text/'+ep.date.slice(0,7)+'.js');
-    const [v,par]=sourceRows[ep.n];
+    const {cues:v,offsets:par}=archive(ep);
     const paragraphs = new Map();
     par.forEach((i,j)=>{
       const second = Math.floor(v[i][0]/1000);
@@ -47,7 +45,7 @@ for(const name of desk.flat())assert.ok(names.has(name),name+' 缺书架导读')
 for(const [name,id,full=name] of early){
   assert.ok(names.has(name),name);
   assert.match(id,/^B\d+$/);
-  const caption=fs.readFileSync(path.join(root,'books',id+'.txt'),'utf8').split('\n')[0];
+  const caption=fs.readFileSync(path.join(root,'data','books',id+'.txt'),'utf8').split('\n')[0];
   assert.ok(caption.includes('《'+full+'》'),name+' 单篇书目不符');
 }
 for(const [name,display,url] of titles){
@@ -66,7 +64,7 @@ const group=PIE.sky.groups.indexOf('书籍线索');
 assert.ok(group>=0);
 let matches=0;
 for(const y of PIE.sky.years){
-  require('../assets/stars/'+y+'.js');
+  require('../site/assets/stars/'+y+'.js');
   for(const [n,rows] of Object.entries(PIE.sky.parts[y])){
     for(const [t,...ids] of rows){
       if(!ids.some(id=>Number.isInteger(id)&&PIE.sky.terms[id][1]===group))continue;

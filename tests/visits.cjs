@@ -5,7 +5,7 @@ const assert=require('node:assert/strict');
 const {readFileSync}=require('node:fs');
 const {join}=require('node:path');
 const {runInNewContext}=require('node:vm');
-const read=file=>readFileSync(join(__dirname,'..',file),'utf8');
+const read=file=>readFileSync(join(__dirname,'..','site',file),'utf8');
 const original=read('assets/visits.js');
 const enabled=original.replace(/const enabled\s*=\s*false\s*;/,'const enabled=true;');
 const origin='https://www.x-lab.info',base='/Tech-Human-Future/',key='thf.visit.choice.v1';

@@ -13,7 +13,7 @@ function element(){
 global.document={createElement:element,body:{append:x=>modal=x}};
 global.open=(...x)=>opened.push(x);
 Object.defineProperty(global,'navigator',{configurable:true,value:{clipboard:{writeText:async text=>copies.push(text)}}});
-require('../assets/post.js');
+require('../site/assets/post.js');
 const {literal,compose,preview}=THFPost;
 const el=id=>modal.querySelector('#post'+id);
 const approve=()=>{el('OK').checked=true;el('OK').onchange()};

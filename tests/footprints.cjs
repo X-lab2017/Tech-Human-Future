@@ -1,7 +1,7 @@
 'use strict';
 const assert=require('node:assert/strict');
 global.window=global;
-require('../assets/footprints.js');
+require('../site/assets/footprints.js');
 const F=Footprints,d=F.demo();
 assert(F.check(d));assert.match(F.csv(d,true),/模拟数据/);
 for(const breakIt of [s=>s.halls[0].pv++,s=>s.todayPV--,s=>s.heat[2][3]++,s=>s.sources[0].key='ip',s=>s.countries[1].key='123',s=>s.provinces[0].key='CN-82',s=>s.since='2027-30-80',s=>s.last30PV++,s=>s.days.reverse(),s=>s.countries.push({pv:4,key:'AA'})]){

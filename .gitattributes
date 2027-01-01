@@ -1,11 +1,19 @@
-# These are immutable byte-for-byte imports. Preserve their line endings at checkout.
-transcripts/**/*.txt -text
-subtitles/**/*.srt -text
+# Preserve the exact bytes used by the archive checks.
+data/**/*.txt -text
+data/**/*.srt -text
+data/review/*.csv -text
 *.md text eol=lf
 *.py text eol=lf
 *.json text eol=lf
 *.html text eol=lf
 *.js text eol=lf
 *.css text eol=lf
-originals/**/*.srt -text
-review/*.csv -text
+*.cjs text eol=lf
+*.mjs text eol=lf
+
+# Collapse build output by default in GitHub reviews. Keep editorial sources visible.
+site/listen.html linguist-generated=true
+site/assets/catalog.js linguist-generated=true
+site/assets/latest-wave.js linguist-generated=true
+site/assets/sound-facts.js linguist-generated=true
+site/assets/stars/*.js linguist-generated=true

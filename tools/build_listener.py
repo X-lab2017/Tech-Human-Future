@@ -2,7 +2,7 @@
 from pathlib import Path
 import re
 
-ROOT = Path(__file__).resolve().parents[1]
+SITE = Path(__file__).resolve().parents[1] / 'site'
 
 
 def render(html):
@@ -30,4 +30,4 @@ def render(html):
 
 
 if __name__ == '__main__':
-    (ROOT/'listen.html').write_text(render((ROOT/'index.html').read_text(encoding='utf-8')), encoding='utf-8')
+    (SITE / 'listen.html').write_text(render((SITE / 'index.html').read_text(encoding='utf-8')), encoding='utf-8')

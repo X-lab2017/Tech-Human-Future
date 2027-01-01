@@ -74,10 +74,9 @@ wrangler deploy
 
 ## 前端开关与发布检查
 
-1. 静态站可在 [来访足迹](https://www.x-lab.info/Tech-Human-Future/stats.html) 独立查看说明，`#demo` 只显示本地模拟数据。前端的 `assets/visits.js` 和后端的 `ENABLED` 初始均为关闭。前端关闭时不请求统计服务。后台仅处理官网特定路径，网页与统计程序必须通过同一域名对外提供服务。
+1. 静态站可在 [来访足迹](https://www.x-lab.info/Tech-Human-Future/stats.html) 独立查看说明，`#demo` 只显示本地模拟数据。前端的 [site/assets/visits.js](../site/assets/visits.js) 和后端的 `ENABLED` 初始均为关闭。前端关闭时不请求统计服务。后台仅处理官网特定路径，网页与统计程序必须通过同一域名对外提供服务。
 2. 大陆主机可参考 [thf-stats.service.example](thf-stats.service.example)。校对 Node.js 路径、应用目录和 Nginx 进程组。用临时测试库先通过 `THF_TEST_SOCKET=1 node --test test.mjs`。在主机的 `/etc/thf-stats.env` 设 `ENABLED=true`，如已配置本地地理库，再单列 `THF_GEO=geoip2`。勿把实际环境文件入库。应用只监听 Unix 套接字。Nginx 验证时应确认不会透传任意地理或客户端地址头。检查服务的日志、缓存和网络出口 IP 保留策略，别让其他层记录原始请求。
-3. 后端就绪并复核告知后，先检查 `GET /Tech-Human-Future/_stats/summary` 的北京时间、空库和低频合并。正式站前端最后一步是将 `assets/visits.js` 的 `const enabled=false;` 改成 true，更新所有引用该脚本的页面版本参数后同批发布。先在隔离环境验证拒绝、同意、刷新、撤回与 DNT/GPC。停用时先关闭后端，再恢复前端关闭值。浏览器中清除本站数据可删除参与选择。
+3. 后端就绪并复核告知后，先检查 `GET /Tech-Human-Future/_stats/summary` 的北京时间、空库和低频合并。正式站前端最后一步是将 [site/assets/visits.js](../site/assets/visits.js) 的 `const enabled=false;` 改成 true，更新所有引用该脚本的页面版本参数后同批发布。先在隔离环境验证拒绝、同意、刷新、撤回与 DNT/GPC。停用时先关闭后端，再恢复前端关闭值。浏览器中清除本站数据可删除参与选择。
 4. 统计按页面打开计数，切换同一页的锚点不新增。拒绝或未选择时不发 POST。仅在明确同意、当前文档可见且非预渲染时上报。统计页仅为呈现公开数据读取汇总。DNT/GPC 会阻止上报。浏览器本地设置不可用时，选择仅当页有效。
 5. 可在看板生成形如 `index.html?via=wechat` 的分享链接。仅按白名单渠道覆盖来源。没有标记时在浏览器中归类来源域名，内嵌应用和不传来源的链接可能记为“直接或未知”。链接转发也会保留原标记，因此反映的是分享入口。地区表示网络出口，不解释为实际居住地。
-6. 站点根目录运行 `node --test tests/visits.cjs tests/footprints.cjs analytics/test.mjs`。提交公开版本前还需在目标环境核对反向代理、服务目录权限和 Nginx 实际配置。
-
+6. 仓库根目录运行 `node --test tests/visits.cjs tests/footprints.cjs analytics/test.mjs`。提交公开版本前还需在目标环境核对反向代理、服务目录权限和 Nginx 实际配置。
