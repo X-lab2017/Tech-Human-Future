@@ -5,7 +5,7 @@
 **[去官网听节目](https://www.x-lab.info/Tech-Human-Future/)**　·　[带着问题找节目](https://www.x-lab.info/Tech-Human-Future/listen.html)　·　[逛逛博物馆](https://www.x-lab.info/Tech-Human-Future/index.html#halls)　·　[订阅 RSS](https://proxy.wavpub.com/pie.xml)
 
 <!-- latest:start -->
-最新一期　[第245期 人类公敌](https://www.x-lab.info/Tech-Human-Future/listen.html?ep=245&t=0)　·　2026-12-26　·　01:40:40　·　[全部 259 期](https://www.x-lab.info/Tech-Human-Future/index.html#archive)
+最新一期　[第246期 启发式学习](https://www.x-lab.info/Tech-Human-Future/listen.html?ep=246&t=0)　·　2027-01-02　·　02:03:56　·　[全部 260 期](https://www.x-lab.info/Tech-Human-Future/index.html#archive)
 <!-- latest:end -->
 
 ## 一起共建

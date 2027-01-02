@@ -58,3 +58,17 @@ assert.doesNotMatch(future.links,/BV1iPSjzEEYA|1000809469237/);
 PIE.shownotes.SP99={summary:'节目简介',chapters:[[0,'原始分章'],[36,'访谈']]};
 assert.equal(guide.edition(future.e).sections[1].name,'访谈');
 console.log('节目手册',stats,'小宇宙',ids.size,'B 站',videoIds.size);
+const newYear=guide.edition(byId.get('246'));
+assert.equal(newYear.sections.length,5);
+assert.match(newYear.links,/1000810448954/);
+assert.match(newYear.links,/6b37da72034c67841fff2d98/);
+assert.ok(newYear.summary.includes('启发式学习'));
+for(const [url,label] of PIE.programmes['246'].resources){
+ const target=new URL(url,PIE.site);
+ assert.ok(label && target.protocol==='https:');
+ if(target.searchParams.has('ep')){
+  const e=byId.get(target.searchParams.get('ep'));
+  const t=Number(target.searchParams.get('t'));
+  assert.ok(e && t>=0 && t<e.d);
+ }
+}

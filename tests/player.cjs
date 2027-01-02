@@ -202,7 +202,7 @@ async function test(){
     assert.match(ui.echo.innerHTML,/community\.html\?ep=SP99/);
     ui.cuts.click({second:'180'});A.metadata();position(180);
     assert.equal(A.src,next.audio);assert.equal(A.currentTime,180);
-    const short=await open({next:{...next,n:'246',ch:[[0,'开场']]}});
+    const short=await open({next:{...next,n:'99999',ch:[[0,'开场']]}});
     assert.ok(short.ui.allChapters.hidden);assert.deepEqual(short.seconds(),[0]);
     short.position(0);
   }

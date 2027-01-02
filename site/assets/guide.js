@@ -46,10 +46,12 @@ function related(e){
 }
 function info(g,home){
  const {e,links}=g,clips=related(e);
+ const resources=PIE.programmes?.[e.n]?.resources||[];
+ const extra=resources.length?'<strong>延伸收听与阅读</strong><div class="g-links">'+resources.map(([href,label])=>out(href,label)).join('')+'</div>':'';
  return '<div class="g-info"><div><strong>'+safe(PIE.label(e))+'</strong>　'+out(e.homepage,'声湃原页')+
   '<p>'+safe(e.title)+'</p></div><div>'+ (home&&clips?'':'<strong>在其他平台收听</strong><div class="g-links">'+links+
   '</div><small>「节目页」和「合集」可浏览往期。不同平台剪辑和时间码可能有差异。</small>')+
-  (!g.sections.length?'<p>这一期还没有分章。记得某个话题从哪里开始？欢迎附上时间点，帮大家补充目录。</p>'+out(speak(e),'提供时间点'):'')+clips+'</div></div>';
+  (!g.sections.length?'<p>这一期还没有分章。记得某个话题从哪里开始？欢迎附上时间点，帮大家补充目录。</p>'+out(speak(e),'提供时间点'):'')+clips+extra+'</div></div>';
 }
 function replies(g,here){
  const {e,talks}=g;

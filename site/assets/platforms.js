@@ -2,7 +2,7 @@
 window.PIE.platforms={
   season:'https://space.bilibili.com/760331/lists/276050?type=season',
   xyz:'https://www.xiaoyuzhoufm.com/podcast/6252b281d32de5100e54352d',
-  apple:{'245':'https://podcasts.apple.com/cn/podcast/%E7%AC%AC245%E6%9C%9F-%E4%BA%BA%E7%B1%BB%E5%85%AC%E6%95%8C/id1612014744?i=1000809469237'},
+  apple:{'246':'https://podcasts.apple.com/cn/podcast/%E7%AC%AC246%E6%9C%9F-%E5%90%AF%E5%8F%91%E5%BC%8F%E5%AD%A6%E4%B9%A0/id1612014744?i=1000810448954','245':'https://podcasts.apple.com/cn/podcast/%E7%AC%AC245%E6%9C%9F-%E4%BA%BA%E7%B1%BB%E5%85%AC%E6%95%8C/id1612014744?i=1000809469237'},
   videos:{
     '1':'BV16P4y1c7BZ','2':'BV1UP4y1g7iT','3':'BV1XS4y1S7TZ','4':'BV1ui4y1k7KX',
     'X01':'BV1AT4y1S7En','5':'BV1b94y1f7Ly','X02':'BV1J3411H7Fi','6':'BV16L4y1L7Td',

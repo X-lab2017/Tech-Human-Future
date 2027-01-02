@@ -1,0 +1,108 @@
+{
+  "year": 2027,
+  "show": "后互联网时代的乱弹",
+  "rss": "https://proxy.wavpub.com/pie.xml",
+  "zone": "Asia/Shanghai",
+  "groups": {
+    "ai": "人工智能与算力",
+    "software": "软件工程与开源",
+    "education": "教育与科研",
+    "business": "企业与产业",
+    "engineering": "科学与工程",
+    "society": "网络与社会",
+    "world": "国际关系与公共政策",
+    "culture": "文化与生活"
+  },
+  "episodes": [
+    {
+      "id": "246",
+      "title": "启发式学习",
+      "label": "第246期 启发式学习",
+      "date": "2027-01-02",
+      "duration": 7436,
+      "homepage": "https://wav.pub/e/WPTK_ytty2XSTVw6Q7R7E",
+      "audio": "https://tk.wavpub.com/WPTK_ytty2XSTVw6Q7R7E.m4a",
+      "source_url": null,
+      "original_sha256": "054e412deeb5ebada04e1c0972b0d2f42a2486d0ee4ad6541c7225ea9f081537",
+      "srt_sha256": "3c4eb75fed022dcceae139bc6d20e679d66ef26983aadbd39962c3b6088174c2",
+      "source_note": "声湃原音 · SenseVoice Small 自动转写，部分专名校订",
+      "cues": 1199,
+      "hanzi": 32768,
+      "chapters": [
+        {
+          "start": 0,
+          "label": "新年问候",
+          "group": "culture"
+        },
+        {
+          "start": 48,
+          "label": "古巴与美国",
+          "group": "world"
+        },
+        {
+          "start": 438,
+          "label": "叙事与现实",
+          "group": "world"
+        },
+        {
+          "start": 781,
+          "label": "密码标准迁移",
+          "group": "engineering"
+        },
+        {
+          "start": 1642,
+          "label": "人工智能法草案",
+          "group": "world"
+        },
+        {
+          "start": 2568,
+          "label": "开源、教育与立法",
+          "group": "education"
+        },
+        {
+          "start": 3165,
+          "label": "启发式学习",
+          "group": "ai"
+        },
+        {
+          "start": 3956,
+          "label": "智能体与代码复用",
+          "group": "software"
+        },
+        {
+          "start": 4406,
+          "label": "算法与编程的层次",
+          "group": "software"
+        },
+        {
+          "start": 5331,
+          "label": "日本推理文学史与书单",
+          "group": "culture"
+        },
+        {
+          "start": 5627,
+          "label": "松本清张与《点与线》",
+          "group": "culture"
+        },
+        {
+          "start": 5777,
+          "label": "年度盘点与预测 · 王老师",
+          "group": "society"
+        },
+        {
+          "start": 6446,
+          "label": "年度盘点与预测 · 老庄",
+          "group": "society"
+        },
+        {
+          "start": 6957,
+          "label": "年度盘点与预测 · 李老师",
+          "group": "society"
+        }
+      ],
+      "txt_sha256": "3af960edec72c2a83133a24b597b6589bbaa61ffcbd3c4400b376fae66e47e7d",
+      "paragraphs": 425,
+      "audio_sha256": "1614da6e711b54206a0ab519e715f3df4ac4fa80cfb17700311d9937c772af24"
+    }
+  ]
+}
