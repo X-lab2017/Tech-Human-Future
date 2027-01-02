@@ -83,7 +83,6 @@
   $('restart').hidden=sec===0||point>=e.d;
   $('talk').href='community.html?mode=write&ep='+encodeURIComponent(e.n)+'&t='+at;
   if($('talk').textContent!==(at?'聊这段':'聊本期'))$('talk').textContent=at?'聊这段':'聊本期';
-  if(!copyTimer&&$('share').textContent!==(at?'分享此刻':'分享本期'))$('share').textContent=at?'分享此刻':'分享本期';
   $('episodeTicket').href='soundprint.html'+path+'&at='+at+'#ticket';
   $('episodeQuote').href='community.html'+path+'&t='+at;
  }
@@ -115,13 +114,17 @@
  $('back15').onclick=()=>move(point-15,false);
  $('restart').onclick=()=>move(0,true);
  bar.oninput=()=>move(+bar.value,false);
+ if(PIE.poster){
+  $('makePoster').hidden=false;
+  $('makePoster').onclick=()=>PIE.poster(e,point>=e.d?0:Math.floor(point));
+ }
  let copyTimer;
  $('share').onclick=async()=>{
   const url=PIE.site+'listen.html'+path+'&t='+Math.min(e.d-1,Math.floor(point));
   try{
    await navigator.clipboard.writeText(url);
    clearTimeout(copyTimer);$('share').textContent='已复制';
-   copyTimer=setTimeout(()=>{copyTimer=null;$('share').textContent=point>=1?'分享此刻':'分享本期'},2000);
+   copyTimer=setTimeout(()=>{copyTimer=null;$('share').textContent='复制链接'},2000);
   }catch{window.prompt('复制回听链接',url)}
  };
  $('allChapters').onclick=()=>{expanded=!expanded;showTopics()};

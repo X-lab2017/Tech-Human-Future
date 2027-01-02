@@ -69,6 +69,8 @@ async function open({store=new Map(),next,permalink}={}){
     for(const [ms] of archive(current).cues)minutes[Math.min(minutes.length-1,Math.floor(ms/60000))]++;
     pie.wave={n:current.n,minutes};
   }
+  const posters=[];
+  pie.poster=(ep,t)=>posters.push([ep.n,t]);
   run('assets/onair.js');
   assert.equal(pie.load,undefined);
   assert.equal(pie.register,undefined);
@@ -92,18 +94,23 @@ async function open({store=new Map(),next,permalink}={}){
   assert.equal(ui.original.href,e.homepage);
   assert.equal(ui.episodeSky.href,'stars.html#ep='+e.n);
   assert.equal(+ui.seek.max,e.d);
-  return {A,ui,win,pie,e,seconds,seek,position,saved};
+  return {A,ui,win,pie,e,posters,seconds,seek,position,saved};
 }
 
 async function test(){
   {
     const store=new Map([[key,JSON.stringify([{n:'244',t:320}])]]);
     const page=await open({store,permalink:'?ep=244&t=98'});
+    page.ui.makePoster.click();
+    assert.deepEqual(page.posters,[['244',98]]);
+    assert.equal(page.A.plays,0);
     page.position(98);assert.match(page.ui.start.innerHTML,/从这里听/);
     assert.deepEqual(page.saved(),[['244',320]]);
     const resume=await open({store,permalink:'?ep=244'});
     resume.position(320);assert.match(resume.ui.start.innerHTML,/继续收听/);
     const fromStart=await open({store,permalink:'?ep=244&t=0'});
+    fromStart.ui.makePoster.click();
+    assert.deepEqual(fromStart.posters,[['244',0]]);
     fromStart.position(0);assert.match(fromStart.ui.start.innerHTML,/从头听/);
     page.ui.start.click();page.A.metadata();page.A.fire('playing');
     assert.equal(page.A.currentTime,98);

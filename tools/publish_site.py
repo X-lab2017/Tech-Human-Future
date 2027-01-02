@@ -12,7 +12,7 @@ PAGES = frozenset(name + '.html' for name in
 SCRIPTS = frozenset('assets/' + name + '.js' for name in '''
     board book-notes catalog coasts community conversations core cosmos discussions
     exhibits find five footprints guide home journey lab latest-wave library lines
-    museum onair places platforms post programmes progress quotes shownotes sound-art
+    museum onair places platforms post poster programmes progress quotes shownotes sound-art
     sound-facts sound-stats soundprint star-index stars visitors visits
 '''.split())
 SKY = 'assets/stars/index.js'
@@ -24,7 +24,7 @@ def manifest(read):
     paths = set(REQUIRED)
     for page in PAGES:
         for asset in re.findall(r'(?:src|href)="(assets/[^"?#]+)', read(page)):
-            if asset == SKY or asset in SCRIPTS or re.fullmatch(r'assets/(?:[a-z0-9-]+\.css|mark\.svg|museum\.webp)', asset):
+            if asset == SKY or asset in SCRIPTS or re.fullmatch(r'assets/(?:[a-z0-9-]+\.css|mark\.svg|poster-(?:museum|246)\.webp|museum\.webp)', asset):
                 paths.add(asset)
             else:
                 raise ValueError(f'Unexpected asset in {page}: {asset}')

@@ -7,7 +7,7 @@
 <title>找节目 · 后互联网时代的乱弹</title>
 <meta name="description" content="听我们仨聊科技、人与未来。从最新一期听起，也可以带着一个问题，走进这座持续生长的思想博物馆。">
 <link rel="stylesheet" href="assets/guide.css?v=sound1">
-<link rel="stylesheet" href="assets/home.css?v=sound1">
+<link rel="stylesheet" href="assets/home.css?v=poster1">
 <script src="assets/catalog.js?v=sound1" defer></script><script src="assets/core.js?v=sound1" defer></script><script src="assets/lines.js?v=sound1" defer></script>
 <script src="assets/progress.js?v=sound1" defer></script><script src="assets/book-notes.js?v=sound1" defer></script>
 <script src="assets/programmes.js?v=sound1" defer></script>
@@ -17,7 +17,8 @@
 <script src="assets/guide.js?v=sound1" defer></script>
 <script src="assets/stars/index.js?v=sound1" defer></script>
 <script src="assets/home.js?v=sound1" defer></script><script src="assets/latest-wave.js?v=sound1" defer></script>
-<script src="assets/onair.js?v=sound1" defer></script>
+<script src="assets/sound-art.js?v=1" defer></script><script src="assets/poster.js?v=1" defer></script>
+<script src="assets/onair.js?v=poster1" defer></script>
 <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
 <script defer src="assets/museum.js?v=sound1"></script>
 <script defer src="assets/visits.js?v=sound1"></script><script src="assets/find.js?v=sound1" defer></script></head>
@@ -111,7 +112,7 @@
   <span id="selectorName" hidden>本期三问</span>
    </section>
   </details>
-  <div class="moment"><button type="button" id="share">分享本期</button><a id="talk" target="_blank" rel="noopener">聊本期</a></div>
+  <div class="moment"><button type="button" id="makePoster" aria-haspopup="dialog" hidden>做海报</button><button type="button" id="share">复制链接</button><a id="talk" target="_blank" rel="noopener">聊本期</a></div>
  </div>
  <nav class="bound neighbours" aria-label="相邻节目"></nav>
  </div>
@@ -130,6 +131,21 @@
   <a href="#latest" id="miniTitle"></a><span id="miniTime"></span>
   <button id="dismiss" type="button" aria-label="暂停并关闭迷你播放器">×</button>
 </div>
+<template id="posterArt"><img data-art="246" src="assets/poster-246.webp" alt=""><img data-art="museum" src="assets/poster-museum.webp" alt=""></template>
+<dialog id="posterDialog" aria-labelledby="posterTitle">
+ <div class="posterForm">
+  <header><h2 id="posterTitle">做一张海报</h2><button type="button" id="posterClose" aria-label="关闭海报">×</button></header>
+  <div class="posterModes" role="group" aria-label="扫码去哪里">
+   <button data-mode="episode">整期</button><button data-mode="moment">此刻</button><button data-mode="museum">博物馆</button>
+  </div>
+  <img id="posterPreview" alt="海报预览" width="1200" height="1600">
+  <input id="posterWords" aria-label="我的推荐语，选填，最多 28 字" maxlength="28" placeholder="写一句推荐语（选填，限 28 字）" autocomplete="off">
+  <div class="posterActions">
+   <a id="posterSave" download>保存海报</a><button id="posterSend" hidden>分享图片</button><button id="posterCopy">复制链接</button>
+  </div>
+  <small id="posterNotice" role="status"></small>
+ </div>
+</dialog>
 <noscript>请启用 JavaScript，或到 <a href="https://wav.pub/p/pie">声湃收听节目</a>。</noscript>
 </body>
 </html>
