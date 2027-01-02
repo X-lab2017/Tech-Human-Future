@@ -4,7 +4,7 @@
  const $=id=>document.getElementById(id),A=$('air'),bar=$('seek');
  const single=$('single'),params=single?new URLSearchParams(location.search):null;
  const e=single?PIE.byId.get(params.get('ep')?.toUpperCase()):PIE.episodes.at(-1);
- const themes=PIE.questions={'245':[[3005,'代码还没跑，能先发现错误吗？'],[3511,'点名限制一家公司使用，还算开源吗？'],[5642,'眼下用不上的东西，值得学吗？']]};
+ const themes=PIE.questions={'246':[[3183,'打砖块的诀窍，AI 能自己试出来吗？'],[3956,'AI 写完的代码，用一次就扔？'],[5777,'去年的预测，谁还敢认领？']],'245':[[3005,'代码还没跑，能先发现错误吗？'],[3511,'点名限制一家公司使用，还算开源吗？'],[5642,'眼下用不上的东西，值得学吗？']]};
  if(!e)return;
  const atLink=params?.get('t');
  const explicit=/^\d+(?:\.\d+)?$/.test(atLink);
